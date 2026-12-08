@@ -498,8 +498,7 @@ describe("canvas dock tab", () => {
     await plain.unmount();
 
     const screen = await mountDock(true);
-    const indicator = () =>
-      tab("Spark Design").querySelector('[data-canvas-page-activity="work"]');
+    const indicator = () => tab("Spark Design").querySelector('[data-canvas-page-activity="work"]');
     try {
       // Idle, both tabs draw exactly what they always do.
       expect(glyph("Spark Design")).toBe(plainGlyphs.canvas);

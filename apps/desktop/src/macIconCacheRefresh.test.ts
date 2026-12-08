@@ -57,9 +57,9 @@ describe("shouldRefreshIconCache", () => {
 
 describe("resolveMacAppBundlePath", () => {
   it("resolves the .app bundle from the Electron executable on macOS", () => {
-    expect(
-      resolveMacAppBundlePath("/Applications/Spark.app/Contents/MacOS/Spark", "darwin"),
-    ).toBe("/Applications/Spark.app");
+    expect(resolveMacAppBundlePath("/Applications/Spark.app/Contents/MacOS/Spark", "darwin")).toBe(
+      "/Applications/Spark.app",
+    );
   });
 
   it("returns null off macOS", () => {
