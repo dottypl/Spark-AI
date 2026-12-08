@@ -38,7 +38,7 @@ describe("desktopIdentity", () => {
     const remote = synaraSourceDesktopIdentity(synaraDesktopIdentity("remote"));
     expect(remote).toEqual({
       ...synaraDesktopIdentity("remote"),
-      displayName: "Synara Remote (Source)",
+      displayName: "Spark Remote (Source)",
       bundleId: `${SYNARA_REMOTE_BUNDLE_ID}.source`,
     });
     expect(synaraSourceDesktopIdentity(synaraDesktopIdentity("beta")).bundleId).toBe(
@@ -70,7 +70,7 @@ describe("desktopIdentity", () => {
     expect(SYNARA_CANARY_DESKTOP_ENTRY_URL).toBe("synara-canary://app/index.html");
     expect(synaraDesktopIdentity("canary")).toEqual({
       flavor: "canary",
-      displayName: "Synara Canary",
+      displayName: "Spark Canary",
       bundleId: SYNARA_CANARY_BUNDLE_ID,
       scheme: "synara-canary",
       origin: SYNARA_CANARY_DESKTOP_ORIGIN,
@@ -87,7 +87,7 @@ describe("desktopIdentity", () => {
     expect(SYNARA_CUA_DESKTOP_ENTRY_URL).toBe("synara-cua://app/index.html");
     expect(synaraDesktopIdentity("cua")).toEqual({
       flavor: "cua",
-      displayName: "Synara Cua",
+      displayName: "Spark Cua",
       bundleId: SYNARA_CUA_BUNDLE_ID,
       scheme: "synara-cua",
       origin: SYNARA_CUA_DESKTOP_ORIGIN,
@@ -104,7 +104,7 @@ describe("desktopIdentity", () => {
     expect(SYNARA_BETA_DESKTOP_ENTRY_URL).toBe("synara-beta://app/index.html");
     expect(synaraDesktopIdentity("beta")).toEqual({
       flavor: "beta",
-      displayName: "Synara Beta",
+      displayName: "Spark Beta",
       bundleId: SYNARA_BETA_BUNDLE_ID,
       scheme: "synara-beta",
       origin: SYNARA_BETA_DESKTOP_ORIGIN,
@@ -118,7 +118,7 @@ describe("desktopIdentity", () => {
   it("gives Remote its own app, account service, protocol, storage and updater identity", () => {
     expect(synaraDesktopIdentity("remote")).toEqual({
       flavor: "remote",
-      displayName: "Synara Remote",
+      displayName: "Spark Remote",
       bundleId: "com.emanueledipietro.synara.remote",
       scheme: "synara-remote",
       origin: "synara-remote://app",
@@ -228,7 +228,7 @@ describe("desktopIdentity", () => {
           isDevelopment: false,
           packagedFlavor,
         }),
-      ).toThrow("packaged Synara desktop flavor is invalid");
+      ).toThrow("packaged Spark desktop flavor is invalid");
     },
   );
 

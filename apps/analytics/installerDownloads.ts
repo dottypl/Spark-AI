@@ -89,7 +89,7 @@ async function fetchAssets(): Promise<SourceAsset[]> {
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2026-03-10",
-        "User-Agent": "Synara-public-installer-counts",
+        "User-Agent": "Spark-public-installer-counts",
       },
       redirect: "error",
       signal,

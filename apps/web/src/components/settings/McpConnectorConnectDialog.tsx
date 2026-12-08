@@ -1,5 +1,5 @@
 // FILE: McpConnectorConnectDialog.tsx
-// Purpose: Consent dialog shown before Synara signs in to a connector: what the user
+// Purpose: Consent dialog shown before Spark signs in to a connector: what the user
 //   controls, the risk, and what data flows where, then a capsule to continue.
 // Layer: Settings UI components
 // Exports: McpConnectorConnectDialog, McpConnectorTarget

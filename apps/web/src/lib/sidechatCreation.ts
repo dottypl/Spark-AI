@@ -280,7 +280,7 @@ export async function createSidechatThread(input: {
     new TextEncoder().encode(JSON.stringify(command)).byteLength >=
       LEGACY_SIDECHAT_COMMAND_MAX_BYTES
   ) {
-    throw new Error("Update the Synara host to create a Side chat with this much history.");
+    throw new Error("Update the Spark host to create a Side chat with this much history.");
   }
   await input.api.orchestration.dispatchCommand(command);
 

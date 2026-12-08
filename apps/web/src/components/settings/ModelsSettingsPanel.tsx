@@ -372,10 +372,10 @@ export function ModelsSettingsPanel({
           updateSettings={updateSettings}
           id="setting-synara-attribution"
           settingKey="gitAttributionEnabled"
-          title="settings:addSynaraAttribution"
-          description="settings:addsCreatedWithSynaraToTheEndOfPullRequests"
-          resetLabel="settings:addSynaraAttribution2"
-          ariaLabel="settings:addSynaraAttributionToPullRequests"
+          title="settings:addSparkAttribution"
+          description="settings:addsCreatedWithSparkToTheEndOfPullRequests"
+          resetLabel="settings:addSparkAttribution2"
+          ariaLabel="settings:addSparkAttributionToPullRequests"
         />
         <SettingsRow
           id="setting-git-writing-model"

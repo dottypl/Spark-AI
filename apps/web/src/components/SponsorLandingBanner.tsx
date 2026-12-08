@@ -1,4 +1,4 @@
-// Purpose: Dismissible empty-landing promotion that opens Synara's sponsorship page.
+// Purpose: Dismissible empty-landing promotion that opens Spark's sponsorship page.
 
 import { Schema } from "effect";
 

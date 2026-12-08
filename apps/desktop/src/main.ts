@@ -390,7 +390,7 @@ if (
   requestedSourceBuildMarker !== undefined &&
   requestedSourceBuildMarker !== SYNARA_SOURCE_DESKTOP_BUILD_MARKER
 ) {
-  throw new Error("The source desktop launcher and built main are incompatible. Rebuild Synara.");
+  throw new Error("The source desktop launcher and built main are incompatible. Rebuild Spark.");
 }
 
 // Capture the real archive identity before any explicit app.asar lookup. Static
@@ -608,7 +608,7 @@ const DESKTOP_MENU_ZOOM_FACTOR_STEP = 1.1;
 let desktopMenuAccelerators: DesktopMenuAccelerators = DEFAULT_DESKTOP_MENU_ACCELERATORS;
 const DESKTOP_MENU_MIN_ZOOM_FACTOR = 0.25;
 const DESKTOP_MENU_MAX_ZOOM_FACTOR = 5;
-const SYNARA_BROWSER_LABEL = "Synara browser";
+const SYNARA_BROWSER_LABEL = "Spark browser";
 const browserPerfLoggingEnabled = process.env.SYNARA_BROWSER_PERF === "1";
 
 type DesktopUpdateErrorContext = DesktopUpdateState["errorContext"];
@@ -1554,7 +1554,7 @@ async function handleDesktopMigrationRecovery(): Promise<DesktopMigrationRecover
       productAnalytics.trackReliability({
         code: previousFailure === null ? "migration.startup_blocked" : "migration.recovery_failed",
       });
-      // The user is here because Synara cannot open its database, so the
+      // The user is here because Spark cannot open its database, so the
       // in-app update button is unreachable by definition. A newer build is
       // often the actual fix, and this dialog is the only surface left to
       // offer it from: installing it in place when the updater can reach the
@@ -2435,7 +2435,7 @@ function showDesktopNotification(input: {
  * Resolve the Electron userData directory path.
  *
  * Electron derives the default userData path from `productName` in
- * package.json. We override it to a clean lowercase Synara name.
+ * package.json. We override it to a clean lowercase Spark name.
  */
 function resolveUserDataPath(): string {
   const appDataBase = resolveDesktopAppDataBase();
@@ -2454,13 +2454,13 @@ function resolveUserDataPath(): string {
 function repairBrowserProfileBeforeElectronReady(userDataPath: string): void {
   const browserProfileRepair = repairBrowserProfileFromBridgeManifest(userDataPath);
   if (browserProfileRepair.status === "repaired") {
-    console.info("[desktop] Completed Synara browser profile bridge repair", {
+    console.info("[desktop] Completed Spark browser profile bridge repair", {
       sourcePath: browserProfileRepair.sourcePath,
       targetPath: browserProfileRepair.targetPath,
       copiedEntries: browserProfileRepair.copiedEntries,
     });
   } else if (browserProfileRepair.status === "repair-failed") {
-    console.warn("[desktop] Failed to complete Synara browser profile bridge repair", {
+    console.warn("[desktop] Failed to complete Spark browser profile bridge repair", {
       sourcePath: browserProfileRepair.sourcePath,
       targetPath: browserProfileRepair.targetPath,
       error: browserProfileRepair.error,
@@ -4009,7 +4009,7 @@ function configureAutoUpdater(): void {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
   // The dedicated channel keeps the permanent compatibility release on the
-  // default feed while Synara versions advance independently.
+  // default feed while Spark versions advance independently.
   autoUpdater.channel = desktopUpdateChannel(desktopFlavor);
   autoUpdater.allowPrerelease = DESKTOP_UPDATE_ALLOW_PRERELEASE;
   autoUpdater.allowDowngrade = false;
@@ -4192,7 +4192,7 @@ function backendCompileCacheDir(): string {
   return resolveBackendCompileCacheDir(STATE_DIR, app.getVersion());
 }
 
-// Builds process-local Node args so provider/tool children do not inherit Synara's heap guard.
+// Builds process-local Node args so provider/tool children do not inherit Spark's heap guard.
 function backendNodeArgs(): string[] {
   const configuredMaxOldSpaceMb =
     BACKEND_MAX_OLD_SPACE_ENV_KEYS.map((key) => process.env[key]).find(
@@ -6055,7 +6055,7 @@ function registerIpcHandlers(): void {
             "Secure browser session persistence failed.",
           ];
           console.warn(
-            "[Synara browser]",
+            "[Spark browser]",
             error instanceof Error && allowed.includes(error.message)
               ? error.message
               : "Browser session checkpoint failed.",
@@ -6542,7 +6542,7 @@ function configureMediaPermissions(): void {
     },
     {
       // Browser pages are untrusted web origins. They must never inherit the
-      // microphone grant used by Synara's own voice-composer renderer.
+      // microphone grant used by Spark's own voice-composer renderer.
       targetSession: session.fromPartition(BROWSER_SESSION_PARTITION),
       trustedRequester: () => null,
     },
@@ -6642,8 +6642,8 @@ async function runBrowserSessionOperation(
   } catch {
     console.warn(
       operation === "initialize"
-        ? "[Synara browser] Secure session restoration did not complete."
-        : "[Synara browser] Could not save session cookies for the next launch.",
+        ? "[Spark browser] Secure session restoration did not complete."
+        : "[Spark browser] Could not save session cookies for the next launch.",
     );
   } finally {
     clearTimeout(timer);
@@ -6712,7 +6712,7 @@ async function bootstrap(browserNetworkGuardReady: Promise<void>): Promise<void>
   try {
     await ensureBrowserHostPipeServer(browserToolsReady);
   } catch (error) {
-    console.warn("[Synara browser] Failed to start browser host pipe", error);
+    console.warn("[Spark browser] Failed to start browser host pipe", error);
   }
   await startCuaHost();
   startBackend();

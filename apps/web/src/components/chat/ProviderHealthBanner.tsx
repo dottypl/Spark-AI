@@ -1,6 +1,6 @@
 // FILE: ProviderHealthBanner.tsx
 // Purpose: Surfaces provider availability warnings above the active chat. A signed-out
-//          provider gets a Sign in action that runs the CLI's login inside Synara.
+//          provider gets a Sign in action that runs the CLI's login inside Spark.
 // Layer: Chat status presentation
 // Exports: ProviderHealthBanner
 

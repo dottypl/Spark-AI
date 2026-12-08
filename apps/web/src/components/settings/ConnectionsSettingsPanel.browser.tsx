@@ -563,7 +563,7 @@ describe("Connections settings", () => {
       await vi.waitFor(() => expect(fixture.billingStatus).toHaveBeenCalledOnce());
       await expect.element(page.getByRole("button", { name: "Connect a device" })).toBeVisible();
       if (access === "none") {
-        await expect.element(page.getByText("Synara Alto (Pro)", { exact: true })).toBeVisible();
+        await expect.element(page.getByText("Spark Alto (Pro)", { exact: true })).toBeVisible();
         await page.getByRole("button", { name: "View Alto plans" }).click();
         expect(fixture.navigate).toHaveBeenCalledWith({
           to: "/settings",

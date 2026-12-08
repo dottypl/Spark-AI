@@ -1,5 +1,5 @@
 // FILE: betaInstaller.ts
-// Purpose: Download, verify, and install Synara Beta on macOS from a
+// Purpose: Download, verify, and install Spark Beta on macOS from a
 //          generic update feed (beta-mac.yml + the zip it lists).
 // Layer: Desktop platform adapter (no Electron imports; I/O is injectable for tests).
 //
@@ -27,7 +27,7 @@ import { BETA_RELEASE_TAG_PATTERN, SYNARA_BETA_RELEASES_API_URL } from "@synara/
 import { SYNARA_BETA_BUNDLE_ID } from "@synara/shared/desktopIdentity";
 
 export const BETA_MAC_MANIFEST_NAME = "beta-mac.yml";
-export const BETA_MAC_APP_NAME = "Synara Beta.app";
+export const BETA_MAC_APP_NAME = "Spark Beta.app";
 
 export interface BetaFeedFile {
   readonly url: string;
@@ -339,7 +339,7 @@ const readCommandDefault: ReadCommand = (command, args) => {
 };
 
 const TEAM_ID_LINE_PATTERN = /^TeamIdentifier=(\S+)$/m;
-const UNSIGNED_BETA_MESSAGE = "The beta download isn't signed by Synara. It wasn't installed.";
+const UNSIGNED_BETA_MESSAGE = "The beta download isn't signed by Spark. It wasn't installed.";
 const TEAM_ID_LOOKUP_FAILED_MESSAGE =
   "Couldn't check the beta download's signature. Try the download page instead.";
 
@@ -386,7 +386,7 @@ export function verifyBetaAppBundle(appPath: string): void {
   }
   const bundleId = plist.match(/<key>CFBundleIdentifier<\/key>\s*<string>([^<]+)<\/string>/)?.[1];
   if (bundleId !== SYNARA_BETA_BUNDLE_ID) {
-    throw new Error(`Downloaded app is not Synara Beta (bundle id ${bundleId ?? "missing"}).`);
+    throw new Error(`Downloaded app is not Spark Beta (bundle id ${bundleId ?? "missing"}).`);
   }
 }
 

@@ -638,8 +638,8 @@ export const AppSettingsSchema = Schema.Struct({
     withDefaults(() => "repository" as const),
   ),
   sourceControlCustomInstructions: SourceControlCustomInstructions.pipe(withDefaults(() => "")),
-  // Server-backed: end the description of a pull request Synara creates with a
-  // "Created with Synara" link.
+  // Server-backed: end the description of a pull request Spark creates with a
+  // "Created with Spark" link.
   gitAttributionEnabled: Schema.Boolean.pipe(withDefaults(() => true)),
   uiFontFamily: Schema.String.check(Schema.isMaxLength(256)).pipe(withDefaults(() => "")),
   defaultProvider: PersistedProviderKind.pipe(withDefaults(() => "codex" as const)),

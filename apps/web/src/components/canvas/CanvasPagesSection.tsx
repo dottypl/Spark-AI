@@ -142,7 +142,7 @@ export function CanvasPagesSection({
     const at = items.findIndex((item) => item.id === id);
     const item = items[at];
     if (!item) return;
-    // Alt+↑/↓ moves the focused page or divider one step (Synara's keyboard reorder).
+    // Alt+↑/↓ moves the focused page or divider one step (Spark's keyboard reorder).
     if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
       event.preventDefault();
       if (!writable) return;

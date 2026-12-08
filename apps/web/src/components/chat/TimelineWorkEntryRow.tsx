@@ -409,11 +409,11 @@ function isGitHubMcpToolCall(workEntry: TimelineWorkEntry): boolean {
   return Boolean(toolName?.startsWith("mcp__codex_apps__github"));
 }
 
-// Synara's own agent-gateway tools (synara_list_threads, synara_create_thread,
-// ...) get the Synara mark instead of the generic MCP glyph. Providers report
+// Spark's own agent-gateway tools (synara_list_threads, synara_create_thread,
+// ...) get the Spark mark instead of the generic MCP glyph. Providers report
 // the call differently: Claude prefixes the MCP server (mcp__synara__*), ACP
 // agents surface the bare tool name (synara_*), and Codex reports server/tool
-// pairs that the label humanizer renders as "Synara: ...".
+// pairs that the label humanizer renders as "Spark: ...".
 function toolWorkEntryStatus(workEntry: TimelineWorkEntry): SynaraMcpToolStatus {
   if (workEntry.toolStatus) return workEntry.toolStatus;
   if (workEntry.liveActivity && isLiveActivityInProgress(workEntry.liveActivity)) return "running";
@@ -454,7 +454,7 @@ function toolWorkEntryHeading(workEntry: TimelineWorkEntry, translate: typeof t)
   if (workEntry.displayToolTitle) return capitalizePhrase(workEntry.displayToolTitle);
   if (computerToolName(workEntry.toolName)) {
     // Work-log projection already resolves the action and target. The generic
-    // MCP presentation would replace that with "Synara clicked the desktop".
+    // MCP presentation would replace that with "Spark clicked the desktop".
     const title = normalizeCompactToolLabel(workEntry.toolTitle ?? "");
     if (title && !isGenericToolTitle(title) && !computerToolName(title))
       return capitalizePhrase(title);

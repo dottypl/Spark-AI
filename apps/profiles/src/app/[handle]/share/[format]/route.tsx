@@ -218,7 +218,7 @@ function Poster({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <SynaraMark edge={30} color={INK} />
-          <span>Synara</span>
+          <span>Spark</span>
         </div>
         <span style={{ color: MUTED }}>trysynara.com/@{profile.handle}</span>
       </div>

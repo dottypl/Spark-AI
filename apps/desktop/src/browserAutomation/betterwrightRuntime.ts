@@ -18,7 +18,7 @@ export interface BetterwrightRunOptions {
   readonly expectAgentInput?: BrowserAutomationVisibleRuntime["expectAgentInput"];
 }
 
-/** The caller must hold Synara's tab, human-control and download-denial leases. */
+/** The caller must hold Spark's tab, human-control and download-denial leases. */
 export async function runBetterwright<T>(options: BetterwrightRunOptions): Promise<T> {
   options.signal.throwIfAborted();
   const throttled = options.contents.getBackgroundThrottling();

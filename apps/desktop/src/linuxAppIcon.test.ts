@@ -35,7 +35,7 @@ function temporaryDirectory(): string {
 function desktopEntry(iconLine: string): string {
   // Mirrors the installed Beta entry: the icon belongs to the desktop entry group, while the
   // trailing Uninstall action carries the trash icon.
-  return `[Desktop Entry]\nType=Application\nName=Synara Beta\n${iconLine}\n[Desktop Action Uninstall]\nName=Move to Trash\nIcon=user-trash\n`;
+  return `[Desktop Entry]\nType=Application\nName=Spark Beta\n${iconLine}\n[Desktop Action Uninstall]\nName=Move to Trash\nIcon=user-trash\n`;
 }
 
 function writeDesktopEntry(directory: string, fileName: string, contents: string): void {
@@ -58,7 +58,7 @@ describe("desktopEntryIconName", () => {
     expect(desktopEntryIconName(desktopEntry("Icon=/home/gabriel/.icons/synara.png"))).toBeNull();
     expect(desktopEntryIconName(desktopEntry("Icon=./synara.png"))).toBeNull();
     expect(desktopEntryIconName(desktopEntry("Icon=icons/synara"))).toBeNull();
-    expect(desktopEntryIconName(desktopEntry("Name=Synara Beta"))).toBeNull();
+    expect(desktopEntryIconName(desktopEntry("Name=Spark Beta"))).toBeNull();
   });
 });
 
@@ -226,7 +226,7 @@ describe("persistLinuxAppIcon", () => {
 });
 
 describe("syncLinuxAppImageDesktopEntry", () => {
-  function launchedAppImage(fileName = "Synara-1.7.0-x86_64.AppImage") {
+  function launchedAppImage(fileName = "Spark-1.7.0-x86_64.AppImage") {
     const downloads = temporaryDirectory();
     const appImage = Path.join(downloads, fileName);
     FS.writeFileSync(appImage, "");
@@ -252,7 +252,7 @@ describe("syncLinuxAppImageDesktopEntry", () => {
 
     expect(result).toEqual({ status: "written", path: entryPath(launch.dataHome, "synara") });
     const contents = FS.readFileSync(entryPath(launch.dataHome, "synara"), "utf8");
-    expect(contents).toContain("[Desktop Entry]\nType=Application\nName=Synara\n");
+    expect(contents).toContain("[Desktop Entry]\nType=Application\nName=Spark\n");
     expect(contents).toContain(`Exec="${launch.appImage}" %U\n`);
     expect(contents).toContain("Icon=synara\nStartupWMClass=synara\n");
     expect(contents).toContain("NoDisplay=true\n");
@@ -272,7 +272,7 @@ describe("syncLinuxAppImageDesktopEntry", () => {
   it("follows the AppImage when it moves, as after an update", () => {
     const launch = launchedAppImage();
     syncLinuxAppImageDesktopEntry({ ...launch, flavor: "production" });
-    const moved = Path.join(Path.dirname(launch.appImage), "Synara-1.7.1-x86_64.AppImage");
+    const moved = Path.join(Path.dirname(launch.appImage), "Spark-1.7.1-x86_64.AppImage");
     FS.renameSync(launch.appImage, moved);
 
     const result = syncLinuxAppImageDesktopEntry({
@@ -290,9 +290,9 @@ describe("syncLinuxAppImageDesktopEntry", () => {
   it("keeps each flavor in its own entry", () => {
     const launch = launchedAppImage();
     const flavors = [
-      ["production", "synara", "Synara"],
-      ["beta", "synara-beta", "Synara Beta"],
-      ["remote", "synara-remote", "Synara Remote"],
+      ["production", "synara", "Spark"],
+      ["beta", "synara-beta", "Spark Beta"],
+      ["remote", "synara-remote", "Spark Remote"],
     ] as const;
     for (const [flavor] of flavors) {
       expect(syncLinuxAppImageDesktopEntry({ ...launch, flavor }).status).toBe("written");
@@ -314,9 +314,9 @@ describe("syncLinuxAppImageDesktopEntry", () => {
     const cases = [
       { ...launch, env: { ...launch.env, APPIMAGE: undefined } },
       { ...launch, env: { ...launch.env, APPDIR: undefined } },
-      { ...launch, env: { ...launch.env, APPIMAGE: "relative/Synara.AppImage" } },
-      // An APPIMAGE inherited from another AppImage while Synara runs from elsewhere.
-      { ...launch, execPath: "/opt/Synara/synara" },
+      { ...launch, env: { ...launch.env, APPIMAGE: "relative/Spark.AppImage" } },
+      // An APPIMAGE inherited from another AppImage while Spark runs from elsewhere.
+      { ...launch, execPath: "/opt/Spark/synara" },
       { ...launch, env: { ...launch.env, APPIMAGE: `${launch.appImage}.missing` } },
     ];
     for (const input of cases) {
@@ -344,7 +344,7 @@ describe("syncLinuxAppImageDesktopEntry", () => {
     const integrated = launchedAppImage();
     syncLinuxAppImageDesktopEntry({ ...integrated, flavor: "production" });
     // AppImage integrators rename the entry but keep the packaged StartupWMClass.
-    const integratorEntry = `[Desktop Entry]\nType=Application\nName=Synara\nIcon=/home/u/.local/share/icons/synara.png\nStartupWMClass=synara\n`;
+    const integratorEntry = `[Desktop Entry]\nType=Application\nName=Spark\nIcon=/home/u/.local/share/icons/synara.png\nStartupWMClass=synara\n`;
     writeDesktopEntry(integrated.dataHome, "gearlever_synara_8f3a1c.desktop", integratorEntry);
     writeDesktopEntry(
       integrated.dataHome,
@@ -394,7 +394,7 @@ describe("syncLinuxAppImageDesktopEntry", () => {
   });
 
   it("refuses an AppImage path that would break the entry onto a new line", () => {
-    const launch = launchedAppImage("Synara\nExec=evil.AppImage");
+    const launch = launchedAppImage("Spark\nExec=evil.AppImage");
     expect(syncLinuxAppImageDesktopEntry({ ...launch, flavor: "production" })).toEqual({
       status: "skipped",
       reason: "unsafe-path",
@@ -404,11 +404,11 @@ describe("syncLinuxAppImageDesktopEntry", () => {
 
 describe("desktopExecArgument", () => {
   it("quotes reserved characters and escapes percent signs", () => {
-    expect(desktopExecArgument("/home/u/My Apps/Synara.AppImage")).toBe(
-      '"/home/u/My Apps/Synara.AppImage"',
+    expect(desktopExecArgument("/home/u/My Apps/Spark.AppImage")).toBe(
+      '"/home/u/My Apps/Spark.AppImage"',
     );
     // Exec quoting escapes `"`, backquote, `$` and `\`; the value escape then doubles each `\`.
     expect(desktopExecArgument('/a"b`c$d\\e')).toBe('"/a\\\\"b\\\\`c\\\\$d\\\\\\\\e"');
-    expect(desktopExecArgument("/apps/100%/Synara.AppImage")).toBe('"/apps/100%%/Synara.AppImage"');
+    expect(desktopExecArgument("/apps/100%/Spark.AppImage")).toBe('"/apps/100%%/Spark.AppImage"');
   });
 });

@@ -102,7 +102,7 @@ function shouldKeepBuiltInSlashCommandDespiteNativeCollision(
     command === "computer-use" ||
     command === "export" ||
     command === "feedback" ||
-    // /fork is app-owned everywhere: it creates a Synara thread with fork
+    // /fork is app-owned everywhere: it creates a Spark thread with fork
     // lineage (native session forking per provider), which a provider-native
     // "fork" text command cannot do.
     command === "fork" ||
@@ -231,7 +231,7 @@ const COMPOSER_SLASH_COMMAND_DEFINITIONS: Record<
   "computer-use": {
     command: "computer-use",
     label: "/computer-use",
-    description: "Use Synara Computer for this request only",
+    description: "Use Spark Computer for this request only",
     source: "app",
   },
   fast: {
@@ -261,7 +261,7 @@ const COMPOSER_SLASH_COMMAND_DEFINITIONS: Record<
   feedback: {
     command: "feedback",
     label: "/feedback",
-    description: "Send feedback to the Synara team",
+    description: "Send feedback to the Spark team",
     source: "app",
   },
   automation: {
@@ -523,10 +523,10 @@ export function getAvailableComposerSlashCommands(input: {
         ]
       : [
           // Claude owns most slash-command UX natively; sidechat remains app-level because it
-          // creates a Synara split/context clone before the provider sees the first turn.
-          // /fork is app-level for the same reason — it creates a Synara thread with fork
+          // creates a Spark split/context clone before the provider sees the first turn.
+          // /fork is app-level for the same reason — it creates a Spark thread with fork
           // lineage (native session forking under the hood), not a provider text command.
-          // /export is app-level too — Synara owns the thread transcript, so the download
+          // /export is app-level too — Spark owns the thread transcript, so the download
           // happens in the app rather than being forwarded to Claude's native /export.
           ...(input.canOfferForkCommand ? (["fork"] as const) : []),
           ...(input.canOfferSideCommand ? (["side"] as const) : []),

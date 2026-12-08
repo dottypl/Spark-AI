@@ -36,7 +36,7 @@ it("keeps the full missing-token disclosure inside the exported card", async () 
         unavailableProviders,
       })}
       initials="S"
-      displayName="Synara"
+      displayName="Spark"
       handle="@synara"
       avatarColor="#2563eb"
       avatarImage={null}

@@ -1,4 +1,4 @@
--- Synara Beta diagnostics event store.
+-- Spark Beta diagnostics event store.
 -- Columns match the allowlist in worker.ts normalizeEvent; free-text columns
 -- (message, stack, log_tail) hold already-redacted text.
 CREATE TABLE IF NOT EXISTS events (

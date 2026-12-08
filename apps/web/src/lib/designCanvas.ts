@@ -82,7 +82,7 @@ export type DesignRenderContext = {
   fonts: ReadonlyMap<string, string>;
 };
 
-// Frames render inside Synara's own document, so anything that would reach outside the frame
+// Frames render inside Spark's own document, so anything that would reach outside the frame
 // (network, host variables, viewport units, pointer capture) is rewritten or dropped.
 const BLOCKED_PROPERTIES = new Set([
   "pointer-events",
@@ -131,7 +131,7 @@ function rewriteValue(value: string, context: DesignRenderContext): string | nul
       .replace(/(-?\d*\.?\d+)(?:d|s|l)?vw\b/g, "$1cqw")
       .replace(/(-?\d*\.?\d+)vmin\b/g, "$1cqmin")
       .replace(/(-?\d*\.?\d+)vmax\b/g, "$1cqmax")
-      // Design variables never see (or override) Synara's own custom properties.
+      // Design variables never see (or override) Spark's own custom properties.
       .replace(/var\(\s*--/g, `var(${CUSTOM_PREFIX}`)
   );
 }

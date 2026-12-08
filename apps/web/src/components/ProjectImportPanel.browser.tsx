@@ -37,7 +37,7 @@ vi.mock("../store", () => ({
   ) =>
     select({
       syncServerShellSnapshot: api.syncSnapshot,
-      projects: [{ id: "synara", name: "Synara app" }],
+      projects: [{ id: "synara", name: "Spark app" }],
     }),
 }));
 
@@ -183,7 +183,7 @@ describe("project import panel", () => {
       threadLimit: 20,
     });
     await expect.element(page.getByRole("checkbox", { name: "Select old-tool" })).not.toBeChecked();
-    await expect.element(page.getByText("Adds to Synara app")).toBeVisible();
+    await expect.element(page.getByText("Adds to Spark app")).toBeVisible();
     await expect.element(page.getByText("Older", { exact: true })).toBeVisible();
     await expect.element(page.getByText("1 project · 2 conversations")).toBeVisible();
 

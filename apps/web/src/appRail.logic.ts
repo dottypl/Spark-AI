@@ -80,7 +80,7 @@ export interface RailAvailability {
 /** Whether an item exists on this host at all: the rail and its Customize list agree. */
 export function isRailItemAvailable(id: RailOrderableItemId, availability: RailAvailability) {
   if (id === "studio") return availability.studioAvailable;
-  // Canvas ships in Stable and Beta; without Synara Pro it stays listed, marked "Pro".
+  // Canvas ships in Stable and Beta; without Spark Pro it stays listed, marked "Pro".
   if (id === "inbox") return availability.inboxAvailable;
   return true;
 }

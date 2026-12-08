@@ -80,7 +80,7 @@ function makeSidebarThreadSummary(
 
 function makeBoardInput(overrides: Partial<BuildKanbanBoardInput> = {}): BuildKanbanBoardInput {
   return {
-    projects: [{ id: ProjectId.makeUnsafe("project-1"), kind: "project", name: "Synara" }],
+    projects: [{ id: ProjectId.makeUnsafe("project-1"), kind: "project", name: "Spark" }],
     threads: [],
     draftThreads: [],
     composerDraftByThreadId: {},
@@ -976,7 +976,7 @@ describe("overviewVisibleKanbanCards", () => {
     const done = columns.done ?? [];
     return {
       projectId: PROJECT_1,
-      projectName: "Synara",
+      projectName: "Spark",
       projectKind: "project" as const,
       draft,
       inProgress,

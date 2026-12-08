@@ -85,7 +85,7 @@ function fixture(
       state = { ...state, downloadedVersion: "1.0.2-remote.1" };
     },
     requireRelaunch: () => {
-      installBlockedReason = "Restart Synara on the Mac before trying again.";
+      installBlockedReason = "Restart Spark on the Mac before trying again.";
     },
     resumeDownload: () => {
       state = { ...state, status: "downloading" };
@@ -175,7 +175,7 @@ describe("desktop updater control", () => {
   it("refuses an updater recovery blocker and a payload that resumes downloading before handoff", () => {
     const blocked = fixture();
     blocked.requireRelaunch();
-    expect(blocked.request({})?.status.message).toContain("Restart Synara on the Mac");
+    expect(blocked.request({})?.status.message).toContain("Restart Spark on the Mac");
     expect(blocked.request({})?.accepted).toBe(false);
     const downloading = fixture();
     const token = downloading.request({})?.restartToken;

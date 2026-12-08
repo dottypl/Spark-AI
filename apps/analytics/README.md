@@ -1,4 +1,4 @@
-# Synara analytics and Beta diagnostics
+# Spark analytics and Beta diagnostics
 
 This workspace owns the Cloudflare receiving Worker, private dashboard, D1
 migrations, legacy ingestion forwarder and their tests. It includes Product
@@ -9,7 +9,7 @@ Overview, Providers, Tokens and Reliability, plus Beta release/crash diagnostics
 - Metrics and historical deployments: [ANALYTICS.md](ANALYTICS.md).
 - Previous account migration: [MIGRATION.md](MIGRATION.md) (historical, not a setup requirement).
 
-## From the Synara repository root
+## From the Spark repository root
 
 ```bash
 bun install --frozen-lockfile
@@ -37,7 +37,7 @@ Choose an unused port; local fixtures never belong in the production database.
 
 ## Deployment
 
-From the root, with an authorized Synara Orgs Wrangler session:
+From the root, with an authorized Spark Orgs Wrangler session:
 
 ```bash
 bun run --cwd apps/analytics deploy

@@ -1,5 +1,5 @@
 // FILE: BillingSettingsPanel.tsx
-// Purpose: The "Synara Alto" section of the Usage Billing tab — monthly and yearly
+// Purpose: The "Spark Alto" section of the Usage Billing tab — monthly and yearly
 //          plan cards that each open their checkout plus what Alto includes, or the
 //          current plan with Manage and links to the features it unlocks. Checkout and
 //          the customer portal open in the browser through Polar, using the
@@ -51,7 +51,7 @@ const ALTO_FEATURES: ReadonlyArray<{
 }> = [
   {
     icon: DeviceComputerIcon,
-    title: "Remote from any computer running Synara",
+    title: "Remote from any computer running Spark",
     description: "Steer, approve and ship from another computer.",
   },
   {
@@ -65,7 +65,7 @@ const ALTO_FEATURES: ReadonlyArray<{
     description: "Share the activity, models and streaks from your usage.",
   },
   { icon: DeviceMobileIcon, title: "Remote from iPhone and iPad", soon: true },
-  { icon: BotIcon, title: "Synara Bots", soon: true },
+  { icon: BotIcon, title: "Spark Bots", soon: true },
 ];
 
 /** Deep-link target for "See plans" / plan links elsewhere in Settings. */
@@ -82,7 +82,7 @@ export function useOpenSynaraPlan() {
 }
 
 /**
- * The signed-in account's Synara plan for Settings › Profile. Null until the plan is
+ * The signed-in account's Spark plan for Settings › Profile. Null until the plan is
  * known — and in builds without billing, where it is never asked for — so the profile
  * never flashes a guess.
  */

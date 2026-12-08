@@ -173,7 +173,7 @@ describe("useProvisionComputer", () => {
     }).provision();
 
     // Synchronously, because the call's visible effect is a macOS dialog
-    // appearing over Synara and the user needs to know Synara asked for it.
+    // appearing over Spark and the user needs to know Spark asked for it.
     expect(toastAdd).toHaveBeenCalledTimes(1);
     await vi.waitFor(() => expect(toastAdd).toHaveBeenCalledTimes(2));
   });

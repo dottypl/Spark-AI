@@ -237,7 +237,7 @@ describe("evaluateRecordedShortcut", () => {
     ).toBe("ready");
   });
 
-  it("refuses the chords Synara handles before any binding", () => {
+  it("refuses the chords Spark handles before any binding", () => {
     const source = sourceWith();
 
     expect(record(source, "terminal.toggle", shortcut(",", { modKey: true })).recording).toEqual({

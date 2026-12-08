@@ -1,5 +1,5 @@
 // Shared page chrome for every route this app serves (profile, not-found): the
-// full-width top nav with the Synara lockup and the hairline footer. Pure SSR.
+// full-width top nav with the Spark lockup and the hairline footer. Pure SSR.
 
 import type { ReactNode } from "react";
 import { SynaraLogo } from "@synara/profile-ui/logo";
@@ -9,8 +9,8 @@ export function SiteNav() {
   return (
     <nav className="flex w-full items-center justify-between px-6 py-5 sm:px-8">
       <a href="https://trysynara.com" className="flex items-center gap-2.5">
-        <SynaraLogo className="h-[22px] w-auto" aria-label="Synara" />
-        <span className="font-display text-lg leading-none">Synara</span>
+        <SynaraLogo className="h-[22px] w-auto" aria-label="Spark" />
+        <span className="font-display text-lg leading-none">Spark</span>
       </a>
       <div className="flex items-center gap-2">
         <ThemeToggle />
@@ -20,7 +20,7 @@ export function SiteNav() {
           rel="noopener"
           className="text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          Get Synara
+          Get Spark
         </a>
       </div>
     </nav>
@@ -35,7 +35,7 @@ export function SiteFooter({ width = "max-w-[720px]" }: { width?: string }) {
       >
         <p className="flex min-w-0 items-center gap-2 text-xs leading-relaxed text-muted-foreground/80">
           <SynaraLogo className="h-3.5 w-auto shrink-0 opacity-60" />
-          <span>Built with Synara — the open workspace for coding agents</span>
+          <span>Built with Spark — the open workspace for coding agents</span>
         </p>
         <a
           href="https://trysynara.com"

@@ -115,7 +115,7 @@ export function resolveSynaraDesktopRuntimeFlavor(input: {
     ) {
       return flavor;
     }
-    throw new Error("The packaged Synara desktop flavor is invalid. Rebuild the application.");
+    throw new Error("The packaged Spark desktop flavor is invalid. Rebuild the application.");
   }
   // Source launchers also use an app bundle on macOS. Their build marker keeps
   // the existing environment-based routing, while legacy packaged apps remain
@@ -143,7 +143,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   if (flavor === "cua") {
     return {
       flavor,
-      displayName: "Synara Cua",
+      displayName: "Spark Cua",
       bundleId: SYNARA_CUA_BUNDLE_ID,
       scheme: SYNARA_CUA_DESKTOP_SCHEME,
       origin: SYNARA_CUA_DESKTOP_ORIGIN,
@@ -156,7 +156,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   if (flavor === "canary") {
     return {
       flavor,
-      displayName: "Synara Canary",
+      displayName: "Spark Canary",
       bundleId: SYNARA_CANARY_BUNDLE_ID,
       scheme: SYNARA_CANARY_DESKTOP_SCHEME,
       origin: SYNARA_CANARY_DESKTOP_ORIGIN,
@@ -169,7 +169,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   if (flavor === "beta") {
     return {
       flavor,
-      displayName: "Synara Beta",
+      displayName: "Spark Beta",
       bundleId: SYNARA_BETA_BUNDLE_ID,
       scheme: SYNARA_BETA_DESKTOP_SCHEME,
       origin: SYNARA_BETA_DESKTOP_ORIGIN,
@@ -182,7 +182,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   if (flavor === "remote") {
     return {
       flavor,
-      displayName: "Synara Remote",
+      displayName: "Spark Remote",
       bundleId: SYNARA_REMOTE_BUNDLE_ID,
       scheme: SYNARA_REMOTE_DESKTOP_SCHEME,
       origin: SYNARA_REMOTE_DESKTOP_ORIGIN,
@@ -196,7 +196,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   if (flavor === "development") {
     return {
       flavor,
-      displayName: "Synara (Dev)",
+      displayName: "Spark (Dev)",
       bundleId: SYNARA_DEVELOPMENT_BUNDLE_ID,
       scheme: SYNARA_DESKTOP_SCHEME,
       origin: SYNARA_DESKTOP_ORIGIN,
@@ -208,7 +208,7 @@ export function synaraDesktopIdentity(flavor: SynaraDesktopFlavor): SynaraDeskto
   }
   return {
     flavor,
-    displayName: "Synara",
+    displayName: "Spark",
     bundleId: SYNARA_PRODUCTION_BUNDLE_ID,
     scheme: SYNARA_DESKTOP_SCHEME,
     origin: SYNARA_DESKTOP_ORIGIN,

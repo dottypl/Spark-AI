@@ -1,5 +1,5 @@
 // FILE: api/feedback/route.ts
-// Purpose: Receives explicit Synara feedback and delivers it to the maintainer through Resend.
+// Purpose: Receives explicit Spark feedback and delivers it to the maintainer through Resend.
 // Layer: App Router route handler (Node.js runtime)
 // Depends on: Server-only Resend, recipient, and verified sender configuration.
 
@@ -8,7 +8,7 @@ import { consumeFeedbackRateLimit } from "@/lib/feedbackRateLimit";
 export const runtime = "nodejs";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
-const DEFAULT_FROM_EMAIL = "Synara Feedback <feedback@trysynara.com>";
+const DEFAULT_FROM_EMAIL = "Spark Feedback <feedback@trysynara.com>";
 const MAX_REQUEST_BYTES = 64 * 1024;
 const MAX_DETAILS_LENGTH = 5_000;
 const SEND_TIMEOUT_MS = 15_000;
@@ -164,7 +164,7 @@ function escapeHtml(value: string): string {
 
 function diagnosticSummary(feedback: ParsedFeedback): string {
   const diagnostics = feedback.diagnostics;
-  return `I had this issue in Synara: version(${String(diagnostics.appVersion)}), provider: ${String(diagnostics.provider)}, model: ${String(diagnostics.model)}, runtime mode: ${String(diagnostics.runtimeMode)}, interaction mode: ${String(diagnostics.interactionMode)}, session: ${String(diagnostics.sessionStatus)}, latest turn: ${String(diagnostics.latestTurnState)}.`;
+  return `I had this issue in Spark: version(${String(diagnostics.appVersion)}), provider: ${String(diagnostics.provider)}, model: ${String(diagnostics.model)}, runtime mode: ${String(diagnostics.runtimeMode)}, interaction mode: ${String(diagnostics.interactionMode)}, session: ${String(diagnostics.sessionStatus)}, latest turn: ${String(diagnostics.latestTurnState)}.`;
 }
 
 function diagnosticsLines(diagnostics: Record<string, DiagnosticValue>): string[] {
@@ -203,7 +203,7 @@ async function sendEmail(feedback: ParsedFeedback): Promise<string> {
       body: JSON.stringify({
         from: process.env.SYNARA_FEEDBACK_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
         to: [toEmail],
-        subject: `[Synara Feedback] ${categoryLabel} · v${String(feedback.diagnostics.appVersion)}`,
+        subject: `[Spark Feedback] ${categoryLabel} · v${String(feedback.diagnostics.appVersion)}`,
         text,
         html,
       }),

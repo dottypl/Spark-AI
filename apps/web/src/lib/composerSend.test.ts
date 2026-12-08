@@ -21,7 +21,7 @@ import {
 } from "./composerSend";
 
 describe("Computer command with provider prompt formatting", () => {
-  it("keeps the Synara command first when Claude uses a prompt-injected effort", () => {
+  it("keeps the Spark command first when Claude uses a prompt-injected effort", () => {
     expect(
       formatOutgoingComposerPrompt({
         provider: "claudeAgent",

@@ -58,7 +58,7 @@ export function linuxCuaAdmissionRefusal(
     )
       return undefined;
     if (name === "browser_prepare") {
-      // Headless/windowed is a Synara patch extension. The current Linux
+      // Headless/windowed is a Spark patch extension. The current Linux
       // artifact ignores windowed:false and would open a visible Chromium.
       if (!browserInputControlVerified && args.allow_launch === true && args.windowed !== true)
         return refusal(

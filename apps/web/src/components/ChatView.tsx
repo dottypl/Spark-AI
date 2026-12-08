@@ -658,7 +658,7 @@ function countTaskIdsOutside(
 
 // Builds an ephemeral transcript bubble for the conversational automation-setup
 // exchange. These never reach a provider and are not persisted; they render the
-// back-and-forth (user request, Synara's clarifying questions) inline like Codex.
+// back-and-forth (user request, Spark's clarifying questions) inline like Codex.
 
 export default function ChatView({
   threadId,
@@ -713,7 +713,7 @@ export default function ChatView({
   } = useComposerOverlayHeight();
   const composerTranscriptInsetPx = composerTranscriptBottomInsetPx(composerOverlayHeightPx);
   const navigate = useNavigate();
-  // Without Synara Pro the header's Canvas button opens the locked view instead.
+  // Without Spark Pro the header's Canvas button opens the locked view instead.
   const designCanvasAccess = useDesignCanvasAccess();
   const { handleNewThread } = useHandleNewThread();
   const { handleNewChat } = useHandleNewChat();
@@ -3071,7 +3071,7 @@ export default function ChatView({
     }
     // A disabled editor (dispatch connecting, pending approval) cannot
     // take focus either. Never ask the renderer to focus while another app owns
-    // the desktop; on macOS that can activate Synara and switch Spaces.
+    // the desktop; on macOS that can activate Spark and switch Spaces.
     const editor = composerEditorRef.current;
     if (
       !editor ||
@@ -6867,7 +6867,7 @@ export default function ChatView({
                                 ? t("chat:placeholder_followUp")
                                 : standaloneSidechatContext
                                   ? t("chat:askAboutItem", { item: standaloneSidechatItemNoun })
-                                  : t("chat:doAnythingInSynara")
+                                  : t("chat:doAnythingInSpark")
                   }
                   prediction={composerPrediction.ghost}
                   disabled={

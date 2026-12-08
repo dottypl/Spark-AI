@@ -150,7 +150,7 @@ function resolveAccountTabState(input: {
     unavailableLabel: describeUnavailableAccount(label, status),
     blocked: false,
     setupMessage: needsSignIn
-      ? "Sign in here and Synara opens the login for you, no terminal needed."
+      ? "Sign in here and Spark opens the login for you, no terminal needed."
       : status.authStatus === "unauthenticated"
         ? "Open provider setup to sign in to this account."
         : (status.message?.trim() ?? `${label} is unavailable right now.`),

@@ -1,6 +1,6 @@
 // FILE: ProviderRing.tsx
 // Purpose: The onboarding hero illustration: every visible provider on a ring around the
-//          Synara app icon. Agents detected as connected on this machine get a live (blue)
+//          Spark app icon. Agents detected as connected on this machine get a live (blue)
 //          link with a halo; the rest stay dashed until they are set up.
 // Layer: Web UI illustration (aria-hidden)
 //

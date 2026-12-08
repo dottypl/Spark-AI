@@ -79,6 +79,6 @@ export function shareIntentUrl(target: ShareTarget, linkUrl: string = SHARE_URL)
     case "reddit":
       return `https://www.reddit.com/submit?url=${encodeURIComponent(
         linkUrl,
-      )}&title=${encodeURIComponent("My Synara dev stats")}`;
+      )}&title=${encodeURIComponent("My Spark dev stats")}`;
   }
 }

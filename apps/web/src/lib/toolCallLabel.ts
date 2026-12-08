@@ -162,7 +162,7 @@ const SYNARA_BROWSER_TOOL_PRESENTATIONS = Object.fromEntries(
  * The desktop tools, spoken. Every browser tool had a curated presentation and
  * every computer tool had none, so the most consequential rows in the
  * transcript — an agent moving a pointer on the user's own machine — fell
- * through to the invented "Synara is handling computer click" fallback.
+ * through to the invented "Spark is handling computer click" fallback.
  *
  * The wording deliberately keeps the machine in the sentence ("this computer's
  * desktop") rather than saying "the desktop", because on the backends that
@@ -276,192 +276,192 @@ const SYNARA_COMPUTER_TOOL_PRESENTATIONS = {
 
 function presentComputerTool(present: string, past: string): SynaraMcpToolSourcePresentation {
   return {
-    running: `Synara is ${present}`,
-    completed: `Synara ${past}`,
-    failed: `Synara couldn't finish ${present}`,
+    running: `Spark is ${present}`,
+    completed: `Spark ${past}`,
+    failed: `Spark couldn't finish ${present}`,
   };
 }
 
 const SYNARA_MCP_TOOL_PRESENTATIONS = {
   synara_context: {
-    running: "Synara is checking its context",
-    completed: "Synara checked its context",
-    failed: "Synara couldn't check its context",
+    running: "Spark is checking its context",
+    completed: "Spark checked its context",
+    failed: "Spark couldn't check its context",
   },
   synara_capabilities: {
-    running: "Synara is checking available agents",
-    completed: "Synara checked available agents",
-    failed: "Synara couldn't check available agents",
+    running: "Spark is checking available agents",
+    completed: "Spark checked available agents",
+    failed: "Spark couldn't check available agents",
   },
   synara_overview: {
-    running: "Synara is gathering an overview",
-    completed: "Synara gathered an overview",
-    failed: "Synara couldn't gather an overview",
+    running: "Spark is gathering an overview",
+    completed: "Spark gathered an overview",
+    failed: "Spark couldn't gather an overview",
   },
   synara_list_allowed_projects: {
-    running: "Synara is listing allowed projects",
-    completed: "Synara listed allowed projects",
-    failed: "Synara couldn't list allowed projects",
+    running: "Spark is listing allowed projects",
+    completed: "Spark listed allowed projects",
+    failed: "Spark couldn't list allowed projects",
   },
   synara_create_task: {
-    running: "Synara is creating a task",
-    completed: "Synara created a task",
-    failed: "Synara couldn't create a task",
+    running: "Spark is creating a task",
+    completed: "Spark created a task",
+    failed: "Spark couldn't create a task",
   },
   synara_wait_for_task: {
-    running: "Synara is waiting for a task",
-    completed: "Synara finished waiting for a task",
-    failed: "Synara couldn't wait for a task",
+    running: "Spark is waiting for a task",
+    completed: "Spark finished waiting for a task",
+    failed: "Spark couldn't wait for a task",
   },
   synara_read_task: {
-    running: "Synara is reading a task",
-    completed: "Synara read a task",
-    failed: "Synara couldn't read a task",
+    running: "Spark is reading a task",
+    completed: "Spark read a task",
+    failed: "Spark couldn't read a task",
   },
   synara_list_projects: {
-    running: "Synara is listing projects",
-    completed: "Synara listed projects",
-    failed: "Synara couldn't list projects",
+    running: "Spark is listing projects",
+    completed: "Spark listed projects",
+    failed: "Spark couldn't list projects",
   },
   synara_list_threads: {
-    running: "Synara is listing threads",
-    completed: "Synara listed threads",
-    failed: "Synara couldn't list threads",
+    running: "Spark is listing threads",
+    completed: "Spark listed threads",
+    failed: "Spark couldn't list threads",
   },
   synara_read_thread: {
-    running: "Synara is reading a thread",
-    completed: "Synara read a thread",
-    failed: "Synara couldn't read a thread",
+    running: "Spark is reading a thread",
+    completed: "Spark read a thread",
+    failed: "Spark couldn't read a thread",
   },
   synara_read_thread_activity: {
-    running: "Synara is reading thread activity",
-    completed: "Synara read thread activity",
-    failed: "Synara couldn't read thread activity",
+    running: "Spark is reading thread activity",
+    completed: "Spark read thread activity",
+    failed: "Spark couldn't read thread activity",
   },
   synara_read_thread_events: {
-    running: "Synara is reading thread events",
-    completed: "Synara read thread events",
-    failed: "Synara couldn't read thread events",
+    running: "Spark is reading thread events",
+    completed: "Spark read thread events",
+    failed: "Spark couldn't read thread events",
   },
   synara_read_thread_runtime_events: {
-    running: "Synara is reading thread runtime events",
-    completed: "Synara read thread runtime events",
-    failed: "Synara couldn't read thread runtime events",
+    running: "Spark is reading thread runtime events",
+    completed: "Spark read thread runtime events",
+    failed: "Spark couldn't read thread runtime events",
   },
   synara_diagnose_thread: {
-    running: "Synara is diagnosing a thread",
-    completed: "Synara diagnosed a thread",
-    failed: "Synara couldn't diagnose a thread",
+    running: "Spark is diagnosing a thread",
+    completed: "Spark diagnosed a thread",
+    failed: "Spark couldn't diagnose a thread",
   },
   synara_create_thread: {
-    running: "Synara is creating a thread",
-    completed: "Synara created a thread",
-    failed: "Synara couldn't create a thread",
+    running: "Spark is creating a thread",
+    completed: "Spark created a thread",
+    failed: "Spark couldn't create a thread",
   },
   synara_create_threads: {
-    running: "Synara is creating threads",
-    completed: "Synara created threads",
-    failed: "Synara couldn't create threads",
+    running: "Spark is creating threads",
+    completed: "Spark created threads",
+    failed: "Spark couldn't create threads",
   },
   synara_wait_for_threads: {
-    running: "Synara is waiting for threads",
-    completed: "Synara finished waiting for threads",
-    failed: "Synara couldn't wait for threads",
+    running: "Spark is waiting for threads",
+    completed: "Spark finished waiting for threads",
+    failed: "Spark couldn't wait for threads",
   },
   synara_send_message: {
-    running: "Synara is sending a message",
-    completed: "Synara sent a message",
-    failed: "Synara couldn't send a message",
+    running: "Spark is sending a message",
+    completed: "Spark sent a message",
+    failed: "Spark couldn't send a message",
   },
   synara_read_kanban_board: {
-    running: "Synara is reading the board",
-    completed: "Synara read the board",
-    failed: "Synara couldn't read the board",
+    running: "Spark is reading the board",
+    completed: "Spark read the board",
+    failed: "Spark couldn't read the board",
   },
   synara_read_kanban_card: {
-    running: "Synara is reading a board card",
-    completed: "Synara read a board card",
-    failed: "Synara couldn't read a board card",
+    running: "Spark is reading a board card",
+    completed: "Spark read a board card",
+    failed: "Spark couldn't read a board card",
   },
   synara_create_kanban_task: {
-    running: "Synara is creating a board task",
-    completed: "Synara created a board task",
-    failed: "Synara couldn't create a board task",
+    running: "Spark is creating a board task",
+    completed: "Spark created a board task",
+    failed: "Spark couldn't create a board task",
   },
   synara_move_kanban_card: {
-    running: "Synara is moving a board card",
-    completed: "Synara moved a board card",
-    failed: "Synara couldn't move a board card",
+    running: "Spark is moving a board card",
+    completed: "Spark moved a board card",
+    failed: "Spark couldn't move a board card",
   },
   synara_show_visual: {
-    running: "Synara is showing a visual",
-    completed: "Synara showed a visual",
-    failed: "Synara couldn't show a visual",
+    running: "Spark is showing a visual",
+    completed: "Spark showed a visual",
+    failed: "Spark couldn't show a visual",
   },
   synara_create_todo: {
-    running: "Synara is adding a to-do",
-    completed: "Synara added a to-do",
-    failed: "Synara couldn't add a to-do",
+    running: "Spark is adding a to-do",
+    completed: "Spark added a to-do",
+    failed: "Spark couldn't add a to-do",
   },
   synara_list_todos: {
-    running: "Synara is reading your to-dos",
-    completed: "Synara read your to-dos",
-    failed: "Synara couldn't read your to-dos",
+    running: "Spark is reading your to-dos",
+    completed: "Spark read your to-dos",
+    failed: "Spark couldn't read your to-dos",
   },
   synara_update_todo: {
-    running: "Synara is updating a to-do",
-    completed: "Synara updated a to-do",
-    failed: "Synara couldn't update a to-do",
+    running: "Spark is updating a to-do",
+    completed: "Spark updated a to-do",
+    failed: "Spark couldn't update a to-do",
   },
   synara_interrupt_thread: {
-    running: "Synara is interrupting a thread",
-    completed: "Synara interrupted a thread",
-    failed: "Synara couldn't interrupt a thread",
+    running: "Spark is interrupting a thread",
+    completed: "Spark interrupted a thread",
+    failed: "Spark couldn't interrupt a thread",
   },
   synara_set_thread_title: {
-    running: "Synara is renaming a thread",
-    completed: "Synara renamed a thread",
-    failed: "Synara couldn't rename a thread",
+    running: "Spark is renaming a thread",
+    completed: "Spark renamed a thread",
+    failed: "Spark couldn't rename a thread",
   },
   synara_set_thread_archived: {
-    running: "Synara is updating a thread",
-    completed: "Synara updated a thread",
-    failed: "Synara couldn't update a thread",
+    running: "Spark is updating a thread",
+    completed: "Spark updated a thread",
+    failed: "Spark couldn't update a thread",
   },
   synara_create_automation: {
-    running: "Synara is creating an automation",
-    completed: "Synara created an automation",
-    failed: "Synara couldn't create an automation",
+    running: "Spark is creating an automation",
+    completed: "Spark created an automation",
+    failed: "Spark couldn't create an automation",
   },
   synara_list_automations: {
-    running: "Synara is listing automations",
-    completed: "Synara listed automations",
-    failed: "Synara couldn't list automations",
+    running: "Spark is listing automations",
+    completed: "Spark listed automations",
+    failed: "Spark couldn't list automations",
   },
   synara_view_automation: {
-    running: "Synara is viewing an automation",
-    completed: "Synara viewed an automation",
-    failed: "Synara couldn't view an automation",
+    running: "Spark is viewing an automation",
+    completed: "Spark viewed an automation",
+    failed: "Spark couldn't view an automation",
   },
   synara_update_automation: {
-    running: "Synara is updating an automation",
-    completed: "Synara updated an automation",
-    failed: "Synara couldn't update an automation",
+    running: "Spark is updating an automation",
+    completed: "Spark updated an automation",
+    failed: "Spark couldn't update an automation",
   },
   synara_update_automation_memory: {
-    running: "Synara is updating automation memory",
-    completed: "Synara updated automation memory",
-    failed: "Synara couldn't update automation memory",
+    running: "Spark is updating automation memory",
+    completed: "Spark updated automation memory",
+    failed: "Spark couldn't update automation memory",
   },
   synara_report_automation_result: {
-    running: "Synara is reporting an automation result",
-    completed: "Synara reported an automation result",
-    failed: "Synara couldn't report an automation result",
+    running: "Spark is reporting an automation result",
+    completed: "Spark reported an automation result",
+    failed: "Spark couldn't report an automation result",
   },
   synara_cancel_automation: {
-    running: "Synara is stopping an automation",
-    completed: "Synara stopped an automation",
-    failed: "Synara couldn't stop an automation",
+    running: "Spark is stopping an automation",
+    completed: "Spark stopped an automation",
+    failed: "Spark couldn't stop an automation",
   },
   ...SYNARA_BROWSER_TOOL_PRESENTATIONS,
   ...SYNARA_COMPUTER_TOOL_PRESENTATIONS,
@@ -1223,7 +1223,7 @@ function resolveSynaraMcpToolPresentation(
       );
     }
     // Free-text summaries (e.g. reconciler activity lines) can begin with the
-    // word "Synara" and normalize into a fake tool identifier; only
+    // word "Spark" and normalize into a fake tool identifier; only
     // identifier-shaped candidates may take an invented fallback presentation.
     if (/\s/.test(candidate.trim())) {
       continue;
@@ -1267,7 +1267,7 @@ export function isSynaraBrowserToolCall(input: SynaraMcpToolTitleInput): boolean
   return resolveSynaraBrowserToolName([input.toolName, input.title, input.fallbackLabel]) !== null;
 }
 
-// Every provider exposes Synara's MCP tools differently: MCP, dynamic, and even
+// Every provider exposes Spark's MCP tools differently: MCP, dynamic, and even
 // file-change rows can all represent the same gateway action. Normalize by tool
 // identity instead of provider item type so transport details never reach the UI.
 export function deriveSynaraMcpToolTitle(

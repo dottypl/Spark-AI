@@ -1022,8 +1022,8 @@ describe("SidebarActivityView", () => {
       expect(localFooter.querySelector('[aria-label="Worktree"]')).toBeNull();
 
       // A chat keeps its folder and name, and its PR.
-      expect(activityRowFooter(chatWithPr).textContent).toBe("Synara#2187");
-      expect(activityRowFooter(chat).textContent).toBe("Synara");
+      expect(activityRowFooter(chatWithPr).textContent).toBe("Spark#2187");
+      expect(activityRowFooter(chat).textContent).toBe("Spark");
     } finally {
       await mounted.unmount();
     }

@@ -37,7 +37,7 @@ const isoDate = (at) => new Date(at).toISOString();
 const sourceAssetFixture = (
   id,
   downloads,
-  name = "Synara.dmg",
+  name = "Spark.dmg",
   createdAt = "2026-01-01T00:00:00Z",
 ) => ({
   id,
@@ -1973,10 +1973,10 @@ describe("analytics ingest and D1 storage", () => {
       await snapshot(at, [
         releaseFixture("v1.2.3", [
           sourceAssetFixture(1, 100),
-          sourceAssetFixture(2, 50, "Synara.exe"),
+          sourceAssetFixture(2, 50, "Spark.exe"),
           sourceAssetFixture(3, 999, "latest.yml"),
         ]),
-        releaseFixture("v1.2.4-beta.1", [sourceAssetFixture(4, 20, "Synara.AppImage")]),
+        releaseFixture("v1.2.4-beta.1", [sourceAssetFixture(4, 20, "Spark.AppImage")]),
         releaseFixture("v1.2.4-remote.1", [sourceAssetFixture(5, 5)]),
         releaseFixture("historic-custom-tag", [sourceAssetFixture(6, 2)]),
       ]);
@@ -2023,7 +2023,7 @@ describe("analytics ingest and D1 storage", () => {
       await snapshot(second, [
         releaseFixture("v1.2.3", [
           sourceAssetFixture(1, 107),
-          sourceAssetFixture(2, 3, "Synara.exe", isoDate(first + DAY).slice(0, 19) + "Z"),
+          sourceAssetFixture(2, 3, "Spark.exe", isoDate(first + DAY).slice(0, 19) + "Z"),
         ]),
       ]);
       expect((await readDownloads()).history).toEqual([
@@ -2083,7 +2083,7 @@ describe("analytics ingest and D1 storage", () => {
       fetch
         .mockResolvedValueOnce(Response.json(fullPage))
         .mockResolvedValueOnce(
-          Response.json([releaseFixture("v1.2.3", [sourceAssetFixture(2, 50, "Synara.exe")])]),
+          Response.json([releaseFixture("v1.2.3", [sourceAssetFixture(2, 50, "Spark.exe")])]),
         );
       await captureInstallerDownloads(db);
       expect(

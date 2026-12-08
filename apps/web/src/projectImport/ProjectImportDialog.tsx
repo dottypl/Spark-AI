@@ -43,7 +43,7 @@ export function ProjectImportDialog() {
               <>
                 <DialogTitle className="shrink-0">{t("workspace:importProjects")}</DialogTitle>
                 <DialogDescription className="min-w-0 truncate text-ui">
-                  {summary ?? t("workspace:continueYourCodexAndClaudeCodeProjectsInSynara")}
+                  {summary ?? t("workspace:continueYourCodexAndClaudeCodeProjectsInSpark")}
                 </DialogDescription>
               </>
             )}

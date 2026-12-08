@@ -20,7 +20,7 @@ const KNOWN_BUTTONS: ReadonlySet<string> = new Set<DesktopWindowButton>([
  * Parse a GNOME `button-layout` value (`left-buttons:right-buttons`, each side comma
  * separated), as printed by `gsettings get` (wrapped in single quotes) or bare.
  *
- * Tokens Synara does not draw (`appmenu`, `menu`, `icon`, `spacer`, ...) are skipped,
+ * Tokens Spark does not draw (`appmenu`, `menu`, `icon`, `spacer`, ...) are skipped,
  * and a button listed twice keeps its first position. Returns `null` for anything that
  * is not exactly one `left:right` pair, so callers keep their default layout.
  */

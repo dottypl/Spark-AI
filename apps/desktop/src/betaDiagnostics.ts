@@ -1,5 +1,5 @@
 // FILE: betaDiagnostics.ts
-// Purpose: Diagnostics queue for Synara Beta and Synara Remote desktop builds.
+// Purpose: Diagnostics queue for Spark Beta and Spark Remote desktop builds.
 // Layer: Desktop telemetry (runs only when the baked build flavor is "beta" or
 // "remote"; Remote follows the user's usage-sharing switch).
 //

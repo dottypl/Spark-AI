@@ -67,7 +67,7 @@ describe("UsageAnalyticsPanel", () => {
     expect(markup).toContain("This Device");
     expect(markup).not.toContain("This Mac");
     expect(markup).toContain(
-      "Chats in Synara and Claude Code or Codex sessions on this device show up here.",
+      "Chats in Spark and Claude Code or Codex sessions on this device show up here.",
     );
   });
 
@@ -130,7 +130,7 @@ describe("UsageAnalyticsPanel", () => {
     expect(markup).toContain("This Mac");
     expect(markup).not.toContain("This Device");
     expect(markup).toContain(
-      "Chats in Synara and Claude Code or Codex sessions on this Mac show up here.",
+      "Chats in Spark and Claude Code or Codex sessions on this Mac show up here.",
     );
   });
 });

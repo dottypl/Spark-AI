@@ -12,10 +12,9 @@ import type {
   ThreadId,
 } from "@synara/contracts";
 
-import { ResetIcon } from "~/lib/icons";
+import { ResetIcon, TriangleAlertIcon } from "~/lib/icons";
 import { cn } from "~/lib/utils";
 import type { ProviderOptions } from "../../providerModelOptions";
-import { Slider } from "../ui/slider";
 import type { FastModeNotice } from "~/lib/fastModeState";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import {
@@ -46,6 +45,14 @@ type ComposerEffortSliderCardProps = {
 
 const CARD_ICON_BUTTON_CLASS_NAME =
   "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--color-border-focus)]/60 disabled:pointer-events-none disabled:opacity-35";
+
+type EffortVisualTier = "muted" | "high" | "max";
+
+function resolveEffortVisualTier(value: string | undefined): EffortVisualTier {
+  if (value === "max" || value === "ultra" || value === "ultrathink") return "max";
+  if (value === "high" || value === "xhigh") return "high";
+  return "muted";
+}
 
 // Effort ladder as a stepped slider. Every level the model exposes is one stop
 // (including prompt-injected ones such as Ultrathink), so the ladder matches the
@@ -85,6 +92,10 @@ export function ComposerEffortSliderCard(props: ComposerEffortSliderCardProps) {
   const canReset = !speedIsDefault || !effortIsDefault;
 
   const lastIndex = Math.max(effortLevels.length - 1, 0);
+  const activeTier = resolveEffortVisualTier(
+    ultrathinkPromptControlled ? "ultrathink" : activeLevel?.value,
+  );
+  const showEffortWarning = activeTier === "max" || activeLevel?.value === "xhigh";
 
   const handleSliderChange = (nextIndex: number) => {
     if (nextIndex === ladderIndex) return;
@@ -164,20 +175,77 @@ export function ComposerEffortSliderCard(props: ComposerEffortSliderCardProps) {
           </TooltipPopup>
         </Tooltip>
       </div>
-      <div ref={sliderWheelRef} className="mt-1 px-0.5">
-        <Slider
-          value={ladderIndex}
-          min={0}
-          max={lastIndex}
-          step={1}
-          size="large"
-          showStepMarks
-          magnetic
-          disabled={ultrathinkPromptControlled}
-          aria-label={t("chat:reasoningEffort")}
-          getAriaValueText={(index) => effortLevels[index]?.label ?? String(index)}
-          onValueChange={handleSliderChange}
-        />
+      <div ref={sliderWheelRef} className="mt-1.5 px-0.5">
+        <div
+          className={cn(
+            "effort-pill-track relative grid items-center rounded-lg p-0.5 focus-within:ring-1 focus-within:ring-[color:var(--color-border-focus)]/60",
+            ultrathinkPromptControlled && "opacity-65",
+          )}
+          style={{
+            gridTemplateColumns: `repeat(${Math.max(effortLevels.length, 1)}, minmax(0, 1fr))`,
+          }}
+        >
+          <input
+            type="range"
+            min={0}
+            max={lastIndex}
+            step={1}
+            value={ladderIndex}
+            disabled={ultrathinkPromptControlled}
+            aria-label={t("chat:reasoningEffort")}
+            aria-valuetext={activeLevel?.label ?? String(ladderIndex)}
+            onChange={(event) => handleSliderChange(Number(event.target.value))}
+            className="sr-only"
+          />
+          {effortLevels.length > 0 ? (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0.5">
+              <div
+                data-slot="effort-active-pill"
+                data-effort-tier={activeTier}
+                className="effort-pill-active relative h-full rounded-[calc(var(--radius)-2px)]"
+                style={{
+                  width: `calc(100% / ${effortLevels.length})`,
+                  transform: `translateX(${ladderIndex * 100}%)`,
+                }}
+              >
+                {activeTier === "max" ? (
+                  <span className="effort-pill-max-sweep pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" />
+                ) : null}
+                {showEffortWarning ? (
+                  <span className="effort-pill-warning-sign pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <TriangleAlertIcon className="size-3.5" aria-hidden="true" />
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+          {effortLevels.map((level, index) => {
+            const isActive = index === ladderIndex;
+            const isMaxActive = isActive && activeTier === "max";
+            return (
+              <button
+                key={level.value}
+                type="button"
+                tabIndex={-1}
+                disabled={ultrathinkPromptControlled}
+                aria-pressed={isActive}
+                onClick={() => handleSliderChange(index)}
+                className={cn(
+                  "relative z-10 flex h-6 min-w-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)-2px)] px-1.5 font-medium text-ui-xs leading-none transition-colors duration-150 motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-45",
+                  isMaxActive
+                    ? "text-neutral-100"
+                    : isActive
+                      ? activeTier === "high"
+                        ? "text-[var(--warning-foreground)]"
+                        : "text-[var(--color-text-foreground)]"
+                      : "text-muted-foreground hover:text-[var(--color-text-foreground)]",
+                )}
+              >
+                <span className="truncate">{level.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       {ultrathinkPromptControlled ? (
         <div className="px-1 pt-1 text-muted-foreground/80 text-ui leading-snug">

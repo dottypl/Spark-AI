@@ -305,7 +305,7 @@ function AccountAdvanced() {
   const unlink = async () => {
     if (
       !(await confirmAction(
-        "Unlink this machine?\n\nIts key is removed from your account and other devices' sessions to it end. Synara keeps working locally.",
+        "Unlink this machine?\n\nIts key is removed from your account and other devices' sessions to it end. Spark keeps working locally.",
       ))
     )
       return;
@@ -385,7 +385,7 @@ function AccountAdvanced() {
         <SettingsSection title="This machine on your account">
           <SettingsListRow
             title={remote.enrollment.host.name}
-            description="Signing out unlinks it automatically. Synara keeps working locally."
+            description="Signing out unlinks it automatically. Spark keeps working locally."
             actions={
               <Button
                 size="xs"

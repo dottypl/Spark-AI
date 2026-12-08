@@ -1,6 +1,6 @@
 import { readExecutionContext } from "~/lib/hosts/executionContext";
 // FILE: AppSnapCoordinator.tsx
-// Purpose: Routes native macOS AppSnaps into the correct Synara composer draft.
+// Purpose: Routes native macOS AppSnaps into the correct Spark composer draft.
 // Layer: Root web coordinator
 // Depends on: Desktop bridge, focused chat context, and existing composer attachment intake.
 
@@ -393,7 +393,7 @@ function LocalAppSnapCoordinator() {
           // fresh-thread creation: the user actively went somewhere else, so
           // follow them there instead of failing the capture.
           const focused = focusedTargetRef.current;
-          if (!focused) throw new Error("Synara could not create a task for this AppSnap.");
+          if (!focused) throw new Error("Spark could not create a task for this AppSnap.");
           target = focused;
           openChatThreadPage(target.threadId);
         }

@@ -1,12 +1,12 @@
 import { t, useTranslation } from "~/i18n";
 // FILE: MonacoEditorSurface.tsx
 // Purpose: The editable code surface (single file or diff) over the shared
-//          native document model, with Synara's command picker, rename dialog,
+//          native document model, with Spark's command picker, rename dialog,
 //          context menu, problems strip and debug controls around the engine's
 //          own in-editor widgets (peek, lightbulb, hover, suggestions).
 // Layer: Web editor UI
 // Depends on: editorRuntime (engine + appearance), editorModels (shared
-//             models, language service), editorDebugStore, Synara keybindings.
+//             models, language service), editorDebugStore, Spark keybindings.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent } from "react";
@@ -95,7 +95,7 @@ type EditorCommand =
   | "debugBreakpoint"
   | (string & {});
 
-/** Configured Synara shortcuts → the surface command they run. */
+/** Configured Spark shortcuts → the surface command they run. */
 const SHORTCUT_COMMANDS: Record<EditorShortcutCommand, EditorCommand> = {
   "editor.commands": "commands",
   "editor.rename": "rename",
@@ -637,7 +637,7 @@ export default function MonacoEditorSurface(props: SurfaceProps) {
         history();
         subscriptions.push(entry.model.onDidChangeContent(() => queueMicrotask(history)));
         // Each diff side clips and scrolls on its own; only a horizontally
-        // scrolled gutter takes the dense Synara glass backing.
+        // scrolled gutter takes the dense Spark glass backing.
         const editors =
           "getOriginalEditor" in active.instance
             ? [active.instance.getOriginalEditor(), editor]
@@ -660,7 +660,7 @@ export default function MonacoEditorSurface(props: SurfaceProps) {
             showContextMenu({ x: event.event.posx, y: event.event.posy });
           }),
           // Ctrl/Cmd-click definitions: same file reveals in place, other
-          // workspace files open through Synara's file opener. Claim every
+          // workspace files open through Spark's file opener. Claim every
           // workspace URI so the engine never swaps this surface's model.
           monaco.editor.registerEditorOpener({
             openCodeEditor(source, resource, selection) {
@@ -753,7 +753,7 @@ export default function MonacoEditorSurface(props: SurfaceProps) {
     props.fileName,
   ]);
 
-  // Theme and typography follow Synara's settings, not an engine theme switch.
+  // Theme and typography follow Spark's settings, not an engine theme switch.
   useEffect(() => {
     const container = containerRef.current;
     if (!controller || !container) return;

@@ -54,7 +54,7 @@ describe("ComputerSetupRequiredCard", () => {
   });
 
   it("explains a locally built copy's stale grant, and says nothing of it on a signed build", () => {
-    // The case that looks like a Synara bug: System Settings shows Synara
+    // The case that looks like a Spark bug: System Settings shows Spark
     // switched on, because the grant it lists belongs to a binary a rebuild
     // replaced. Without this the card tells the user to flip a switch that is
     // already flipped.
@@ -82,7 +82,7 @@ describe("ComputerSetupRequiredCard", () => {
   });
 
   it("names the responsible app in the tccutil fallback, and withholds it when unknown", () => {
-    // The command has to repair *this* Synara's TCC row. `.dev` and `.canary`
+    // The command has to repair *this* Spark's TCC row. `.dev` and `.canary`
     // are separate bundle identifiers, so a guessed production id would revoke a
     // separately installed release build's working grants and fix nothing here.
     const known = renderToStaticMarkup(

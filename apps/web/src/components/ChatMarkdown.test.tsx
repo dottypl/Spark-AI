@@ -193,7 +193,7 @@ describe("ChatMarkdown", () => {
       "$$\n x^2 \n$$",
       "> [!NOTE]\n> Searchable alert",
       "[local notes](file:///tmp/notes.md)",
-      "[thread link](thread://thread-abc) and [Synara link](synara://thread/thread-def)",
+      "[thread link](thread://thread-abc) and [Spark link](synara://thread/thread-def)",
       "- [ ] Task",
     ].join("\n\n");
     const rendered = renderWithQueryClient(
@@ -553,11 +553,11 @@ $$
   ])("joins relative chip %s onto a directory declared in the same message", async (chip, file) => {
     const markup = await renderMarkdown(
       ["**Dir:** `/Users/tester/.agents/skills/annotate-pr`", "", `- \`${chip}\``].join("\n"),
-      "/Users/tester/Documents/Synara/thread",
+      "/Users/tester/Documents/Spark/thread",
     );
 
     expect(markup).toContain(`title="/Users/tester/.agents/skills/annotate-pr/${file}"`);
-    expect(markup).not.toContain(`href="/Users/tester/Documents/Synara/thread/${file}"`);
+    expect(markup).not.toContain(`href="/Users/tester/Documents/Spark/thread/${file}"`);
   });
 });
 

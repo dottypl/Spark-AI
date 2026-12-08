@@ -192,7 +192,7 @@ const ALL_SETTINGS_NAV_ITEMS: readonly SettingsNavItem[] = [
   {
     id: "usage",
     group: "agents",
-    // The Synara plan is the Billing tab here, so builds that ship it say so.
+    // The Spark plan is the Billing tab here, so builds that ship it say so.
     label: ACCOUNT_BILLING_ENABLED ? "settings:usageAndBilling" : "settings:nav_usage",
     description: "settings:seeRemainingQuotaAndCreditsForEverySignedIn",
     icon: "gauge",

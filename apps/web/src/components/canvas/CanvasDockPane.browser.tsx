@@ -247,7 +247,7 @@ describe("canvas side pane", () => {
       await vi.waitFor(() => expect(headerStatus("archived")).toBeTruthy());
       expect(headerStatus("archived")!.textContent).toBe("Archived");
       expect(headerStatus("disconnected")!.textContent).toBe(
-        "Synara Design updates unavailable. Reconnecting…",
+        "Spark Design updates unavailable. Reconnecting…",
       );
       expect(headerStatus("disconnected")!.getAttribute("role")).toBe("status");
       const pageName = document.querySelector('button[aria-haspopup="menu"]')!;
@@ -265,7 +265,7 @@ describe("canvas side pane", () => {
     const loading = await mountPane(760);
     try {
       await vi.waitFor(() => expect(paneHeader()).toBeTruthy());
-      expect(paneHeader().textContent).toContain("Synara Design");
+      expect(paneHeader().textContent).toContain("Spark Design");
       expect(paneHeader().querySelector('button[aria-label="Close panel"]')).toBeTruthy();
       expect(document.querySelector('[role="status"]')!.textContent).toBe("Loading canvas…");
       // Open full size works before the work has loaded.
@@ -494,15 +494,15 @@ describe("canvas dock tab", () => {
   it("shows the agent indicator on the canvas tab from behind another tab, its glyph otherwise", async () => {
     // The dock as every other host draws it, without the canvas icon.
     const plain = await mountDock(false);
-    const plainGlyphs = { canvas: glyph("Synara Design"), browser: glyph("Browser") };
+    const plainGlyphs = { canvas: glyph("Spark Design"), browser: glyph("Browser") };
     await plain.unmount();
 
     const screen = await mountDock(true);
     const indicator = () =>
-      tab("Synara Design").querySelector('[data-canvas-page-activity="work"]');
+      tab("Spark Design").querySelector('[data-canvas-page-activity="work"]');
     try {
       // Idle, both tabs draw exactly what they always do.
-      expect(glyph("Synara Design")).toBe(plainGlyphs.canvas);
+      expect(glyph("Spark Design")).toBe(plainGlyphs.canvas);
       expect(glyph("Browser")).toBe(plainGlyphs.browser);
       expect(indicator()).toBeNull();
 
@@ -522,7 +522,7 @@ describe("canvas dock tab", () => {
       // The turn ends: after the fade the tab has its glyph back, unchanged.
       agentWrites("page2", true);
       await vi.waitFor(() => expect(indicator()).toBeNull());
-      expect(glyph("Synara Design")).toBe(plainGlyphs.canvas);
+      expect(glyph("Spark Design")).toBe(plainGlyphs.canvas);
     } finally {
       await screen.unmount();
     }

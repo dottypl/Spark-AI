@@ -33,7 +33,7 @@ function renderCard() {
     <ShareCard
       cardStats={selectDeviceShareCardStats(baseStats, queryState.tokenStats)}
       initials="S"
-      displayName="Synara"
+      displayName="Spark"
       handle="@synara"
       avatarColor="#000000"
       avatarImage={null}

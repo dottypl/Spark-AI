@@ -77,9 +77,9 @@ function makeServerConfig(providers: readonly ServerProviderStatus[]): ServerCon
   return {
     cwd: "G:\\synara",
     homeDir: "C:\\Users\\tester",
-    chatWorkspaceRoot: "C:\\Users\\tester\\Documents\\Synara",
-    studioWorkspaceRoot: "C:\\Users\\tester\\Documents\\Synara\\Studio",
-    groupsWorkspaceRoot: "C:\\Users\\tester\\Documents\\Synara\\Groups",
+    chatWorkspaceRoot: "C:\\Users\\tester\\Documents\\Spark",
+    studioWorkspaceRoot: "C:\\Users\\tester\\Documents\\Spark\\Studio",
+    groupsWorkspaceRoot: "C:\\Users\\tester\\Documents\\Spark\\Groups",
     worktreesDir: "C:\\SynaraDev\\worktrees",
     keybindingsConfigPath: "C:\\SynaraDev\\keybindings.json",
     keybindings: [],
@@ -669,7 +669,7 @@ describe("sidebarLocalServersQueryOptions", () => {
     expect(options.refetchOnWindowFocus).toBe(true);
   });
 
-  it("uses visible polling while a Synara-owned project run is active", () => {
+  it("uses visible polling while a Spark-owned project run is active", () => {
     const options = sidebarLocalServersQueryOptions({
       hasActiveProjectRun: true,
       hasProjects: true,

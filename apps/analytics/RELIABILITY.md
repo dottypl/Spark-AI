@@ -7,7 +7,7 @@ identities or chat content belong in this dataset.
 
 ## Rollout
 
-1. Verify the target is the Synara Orgs account and the `synara-beta-diagnostics`
+1. Verify the target is the Spark Orgs account and the `synara-beta-diagnostics`
    Worker/D1 binding. Inspect the applied migration ledger and schema read-only.
 2. Obtain deployment authorization and a D1 recovery point/export. Apply only
    the reviewed additive `0013_reliability.sql`, and record its completion using

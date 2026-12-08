@@ -1,5 +1,5 @@
 // FILE: SynaraThreadCreationCard.tsx
-// Purpose: Live card for threads created through the Synara MCP harness. A wave starts
+// Purpose: Live card for threads created through the Spark MCP harness. A wave starts
 //          as one compact line (stacked provider logos with their status, counts, elapsed
 //          time) and opens into a row per thread; a single thread is just its row.
 // Layer: Chat transcript UI

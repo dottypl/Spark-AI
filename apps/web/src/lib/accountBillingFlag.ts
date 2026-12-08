@@ -1,5 +1,5 @@
 // FILE: accountBillingFlag.ts
-// Purpose: Whether this build ships the Synara billing UI. Kept apart from the billing
+// Purpose: Whether this build ships the Spark billing UI. Kept apart from the billing
 //          workflows so light modules (the settings taxonomy) can read it.
 // Exports: ACCOUNT_BILLING_ENABLED
 

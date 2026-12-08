@@ -165,7 +165,7 @@ export interface UsageAnalyticsView {
   readonly unavailableProviders: ReadonlyArray<ProviderKind>;
   readonly pricing: StatsGetUsageAnalyticsResult["pricing"];
   readonly scope: StatsUsageAnalyticsScope;
-  /** Providers read from their own session files rather than Synara's records. */
+  /** Providers read from their own session files rather than Spark's records. */
   readonly sessionFileProviders: ReadonlyArray<ProviderKind>;
   /** Tokens in this period that needed an estimate and got none. */
   readonly unpriced: {

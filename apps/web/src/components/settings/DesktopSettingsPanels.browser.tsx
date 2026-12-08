@@ -80,7 +80,7 @@ const READY_STATE: DesktopAppSnapState = {
   inputMonitoringPermission: "granted",
   screenRecordingPermission: "granted",
   message: null,
-  appDisplayName: "Synara (Dev)",
+  appDisplayName: "Spark (Dev)",
 };
 
 const DENIED_STATE: DesktopAppSnapState = {
@@ -304,14 +304,14 @@ describe("AppSnapSettingsPanel", () => {
     await expect
       .element(mounted.getByRole("button", { name: "Open Input Monitoring settings" }))
       .toBeVisible();
-    expect(mounted.getByText("Find Synara (Dev) in the list and turn on its toggle.")).toBeTruthy();
+    expect(mounted.getByText("Find Spark (Dev) in the list and turn on its toggle.")).toBeTruthy();
 
     await vi.waitFor(() => {
       expect(openPermissionSettings).toHaveBeenCalledWith("input-monitoring");
       expect(showPermissionGuide).toHaveBeenCalledWith("input-monitoring");
     });
 
-    await mounted.getByRole("button", { name: "Restart Synara (Dev)" }).click();
+    await mounted.getByRole("button", { name: "Restart Spark (Dev)" }).click();
     await vi.waitFor(() => {
       expect(restartApp).toHaveBeenCalledOnce();
     });

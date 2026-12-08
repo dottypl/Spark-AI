@@ -764,7 +764,7 @@ export function SingleChatSurface(props: {
         : null,
   });
   // An agent's canvas work opens the canvas beside its chat, like its browser and device work;
-  // never without Synara Pro (the host sends no canvas activity then either).
+  // never without Spark Pro (the host sends no canvas activity then either).
   const canvasAccess = useDesignCanvasAccess();
   useCanvasPaneOpenRequests({
     onOpenPaneRequested:
@@ -1038,7 +1038,7 @@ export function SingleChatSurface(props: {
       case "subagents":
         return <SubagentsDockPane hostThreadId={props.threadId} />;
       case "canvas":
-        // Without Synara Pro the pane shows the locked view; the canvas itself never mounts.
+        // Without Spark Pro the pane shows the locked view; the canvas itself never mounts.
         if (canvasAccess !== "granted")
           return (
             <CanvasDockPaneLocked

@@ -13,7 +13,7 @@ export default async function Navbar() {
       <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-2 sm:gap-6">
         <Link
           href="/"
-          aria-label="Synara home"
+          aria-label="Spark home"
           className="flex shrink-0 items-center gap-2 text-[14px] font-medium tracking-[-0.02em] text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-link)]"
         >
           <Image
@@ -23,7 +23,7 @@ export default async function Navbar() {
             height={22}
             className="rounded-[5px] border border-[var(--divide)]"
           />
-          <span className="hidden sm:inline">Synara</span>
+          <span className="hidden sm:inline">Spark</span>
         </Link>
 
         {/*

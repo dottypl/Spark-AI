@@ -27,7 +27,7 @@ describe("computerToolName", () => {
   it("recovers the gateway tool through whatever wrapping a provider applied", () => {
     expect(computerToolName("mcp__synara__computer_click")).toBe("computer_click");
     expect(computerToolName("computer_click")).toBe("computer_click");
-    expect(computerToolName("MCP__Synara__Computer_Type_Text")).toBe("computer_type_text");
+    expect(computerToolName("MCP__Spark__Computer_Type_Text")).toBe("computer_type_text");
     expect(computerToolName("browser_click")).toBeNull();
     expect(computerToolName(undefined)).toBeNull();
   });

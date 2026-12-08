@@ -670,7 +670,7 @@ describe("dashboard API", () => {
       id: 9,
       event: "beta.installed",
       issueKey: null,
-      title: "New install (copied from Synara)",
+      title: "New install (copied from Spark)",
       appVersion: "0.9.4-beta.1",
       platform: "darwin",
     });

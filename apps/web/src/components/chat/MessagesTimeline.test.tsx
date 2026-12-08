@@ -491,9 +491,9 @@ describe("MessagesTimeline", () => {
     );
 
     expect(markup.match(/data-cross-task-origin="true"/g)).toHaveLength(1);
-    expect(markup).toContain("Sent by Synara from another thread");
+    expect(markup).toContain("Sent by Spark from another thread");
     expect(markup).toContain('aria-label="Open source thread"');
-    expect(markup.indexOf("Sent by Synara from another thread")).toBeLessThan(
+    expect(markup.indexOf("Sent by Spark from another thread")).toBeLessThan(
       markup.indexOf("Inspect the repository"),
     );
   });
@@ -528,7 +528,7 @@ describe("MessagesTimeline", () => {
       />,
     );
 
-    expect(markup).toContain("Sent by Synara from another thread");
+    expect(markup).toContain("Sent by Spark from another thread");
     expect(markup).not.toContain("Sent by agent");
   });
 
@@ -540,7 +540,7 @@ describe("MessagesTimeline", () => {
         crossTaskOrigin={{
           sourceThreadId: ThreadId.makeUnsafe("source-thread"),
           sourceProvider: "codex",
-          coordinatorGroupName: "Release Synara",
+          coordinatorGroupName: "Release Spark",
         }}
         timelineEntries={[
           {
@@ -563,9 +563,9 @@ describe("MessagesTimeline", () => {
       />,
     );
 
-    expect(markup).toContain("Sent by the Release Synara coordinator");
+    expect(markup).toContain("Sent by the Release Spark coordinator");
     expect(markup).toContain('aria-label="Open coordinator"');
-    expect(markup).not.toContain("Sent by Synara from another thread");
+    expect(markup).not.toContain("Sent by Spark from another thread");
   });
 
   it("keeps edit available and hides undo before a revert checkpoint exists", async () => {
@@ -1261,7 +1261,7 @@ describe("MessagesTimeline", () => {
     expect(markup).not.toContain('data-tool-details-inline="true"');
   });
 
-  it("shows the Synara mark for every provider-specific tool row shape", async () => {
+  it("shows the Spark mark for every provider-specific tool row shape", async () => {
     const { MessagesTimeline } = await import("./MessagesTimeline");
     const baseProps = makeTimelineBaseProps();
 
@@ -1280,9 +1280,9 @@ describe("MessagesTimeline", () => {
               label: "MCP tool call",
               tone: "tool",
               itemType: "dynamic_tool_call",
-              toolTitle: "Synara__synara_create_thread",
-              toolName: "Synara__synara_create_thread",
-              detail: "Synara__synara_create_thread",
+              toolTitle: "Spark__synara_create_thread",
+              toolName: "Spark__synara_create_thread",
+              detail: "Spark__synara_create_thread",
               activityKind: "tool.started",
             },
           },
@@ -1291,8 +1291,8 @@ describe("MessagesTimeline", () => {
     );
     expect(claudeMarkup).toContain('data-tool-icon="synara"');
     expect(claudeMarkup).not.toContain('data-tool-icon="mcp"');
-    expect(claudeMarkup).toContain("Synara is creating a thread");
-    expect(claudeMarkup).not.toContain("Synara__synara_create_thread");
+    expect(claudeMarkup).toContain("Spark is creating a thread");
+    expect(claudeMarkup).not.toContain("Spark__synara_create_thread");
 
     // A provider may misclassify an MCP action containing "create" or "list"
     // as a file change. Tool identity still wins over that transport category.
@@ -1310,16 +1310,16 @@ describe("MessagesTimeline", () => {
               label: "MCP tool call",
               tone: "tool",
               itemType: "file_change",
-              toolTitle: "mcp__Synara__synara_list_threads",
-              detail: "mcp__Synara__synara_list_threads",
+              toolTitle: "mcp__Spark__synara_list_threads",
+              detail: "mcp__Spark__synara_list_threads",
             },
           },
         ]}
       />,
     );
     expect(codexMarkup).toContain('data-tool-icon="synara"');
-    expect(codexMarkup).toContain("Synara listed threads");
-    expect(codexMarkup).not.toContain("mcp__Synara__synara_list_threads");
+    expect(codexMarkup).toContain("Spark listed threads");
+    expect(codexMarkup).not.toContain("mcp__Spark__synara_list_threads");
 
     const failedMarkup = renderToStaticMarkup(
       <MessagesTimeline
@@ -1344,7 +1344,7 @@ describe("MessagesTimeline", () => {
         ]}
       />,
     );
-    expect(failedMarkup).toContain("Synara couldn&#x27;t create threads");
+    expect(failedMarkup).toContain("Spark couldn&#x27;t create threads");
     expect(failedMarkup).toContain("Claude rejected reasoningEffort");
   });
 
@@ -1384,7 +1384,7 @@ describe("MessagesTimeline", () => {
       expect(markup).toContain(
         toolName.includes("browser") ? "Click in the browser" : "Click on “Search” in Safari",
       );
-      expect(markup).not.toContain("Synara clicked the desktop");
+      expect(markup).not.toContain("Spark clicked the desktop");
       expect(markup).not.toContain("123, 456");
       expect(markup).not.toContain('data-tool-icon="mcp"');
     },
@@ -1419,7 +1419,7 @@ describe("MessagesTimeline", () => {
       detail: 'mcp__synara__synara_read_thread: {"threadId":"c357d8c5-b4c1-47d0"}',
       activityKind: "tool.completed",
     });
-    expect(readThreadMarkup).toContain("Synara read a thread");
+    expect(readThreadMarkup).toContain("Spark read a thread");
     expect(readThreadMarkup).not.toContain("mcp__synara__synara_read_thread:");
     expect(readThreadMarkup).not.toContain("threadId");
 
@@ -1433,7 +1433,7 @@ describe("MessagesTimeline", () => {
       detail: 'mcp__synara__synara_diagnose_thread: {"threadId":"09a1615d-084f-40b9"}',
       activityKind: "tool.completed",
     });
-    expect(diagnoseMarkup).toContain("Synara diagnosed a thread");
+    expect(diagnoseMarkup).toContain("Spark diagnosed a thread");
     expect(diagnoseMarkup).not.toContain("mcp__synara__synara_diagnose_thread:");
     expect(diagnoseMarkup).not.toContain("threadId");
 
@@ -1464,11 +1464,11 @@ describe("MessagesTimeline", () => {
       detail: 'McpError: {"code":-32602,"message":"Invalid params"}',
       activityKind: "tool.completed",
     });
-    expect(failedArgsMarkup).toContain("Synara couldn&#x27;t create threads");
+    expect(failedArgsMarkup).toContain("Spark couldn&#x27;t create threads");
     expect(failedArgsMarkup).toContain("Invalid params");
   });
 
-  it("keeps Synara tool calls and shows the created threads while the turn runs, after it stops and at its end", async () => {
+  it("keeps Spark tool calls and shows the created threads while the turn runs, after it stops and at its end", async () => {
     const { MessagesTimeline } = await import("./MessagesTimeline");
     const assistantMessageId = MessageId.makeUnsafe("message-synara-recap");
     const workEntries = [
@@ -1483,7 +1483,7 @@ describe("MessagesTimeline", () => {
           tone: "tool",
           itemType: "mcp_tool_call",
           toolName: "mcp__synara__synara_create_threads",
-          toolTitle: "Synara created threads",
+          toolTitle: "Spark created threads",
           activityKind: "tool.completed",
         },
       },
@@ -1494,7 +1494,7 @@ describe("MessagesTimeline", () => {
         entry: {
           id: "work-synara-create-recap",
           createdAt: "2026-03-17T19:12:29.000Z",
-          label: "Created 2 Synara threads",
+          label: "Created 2 Spark threads",
           tone: "info",
           activityKind: "synara.threads.created",
           synaraThreadCreation: {
@@ -1627,7 +1627,7 @@ describe("MessagesTimeline", () => {
               message: {
                 id: MessageId.makeUnsafe("message-computer-setup"),
                 role: "assistant",
-                text: "Synara needs macOS permissions first.",
+                text: "Spark needs macOS permissions first.",
                 createdAt: "2026-03-17T19:12:30.000Z",
                 completedAt: "2026-03-17T19:12:31.000Z",
                 streaming: false,
@@ -1640,7 +1640,7 @@ describe("MessagesTimeline", () => {
 
     expect(markup).toContain(TURN_HEADER_MARKER);
     expect(markup.match(/Computer control needs Screen Recording/g)).toHaveLength(1);
-    expect(markup.indexOf("Synara needs macOS permissions first.")).toBeLessThan(
+    expect(markup.indexOf("Spark needs macOS permissions first.")).toBeLessThan(
       markup.indexOf("Computer control needs Screen Recording"),
     );
   });

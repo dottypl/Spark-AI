@@ -140,7 +140,7 @@ it.each<{
       ...(setupError
         ? { permissionSetupErrorCode: "permission_setup_registration_unresolved" as const }
         : {}),
-      appDisplayName: "Synara",
+      appDisplayName: "Spark",
     };
     const appSnap = {
       getState: vi.fn(async () => appSnapState),

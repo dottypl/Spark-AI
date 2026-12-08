@@ -1,6 +1,6 @@
 // FILE: RemoteConnectionsAnnouncement.tsx
 // Purpose: One-time launch for Remote Connections: a sheet, then a hint on the sidebar
-//          account button. Without Synara Alto the sheet opens the plans in Usage &
+//          account button. Without Spark Alto the sheet opens the plans in Usage &
 //          limits; with Alto (or where billing is off) it opens Connections.
 // Layer: Root web overlay
 // Exports: RemoteConnectionsAnnouncement, RemoteConnectionsCoachmark,
@@ -121,8 +121,8 @@ export function RemoteConnectionsAnnouncement({ deferred = false }: { deferred?:
       title="Introducing Remote Connections"
       description={
         offerPlans
-          ? "Control Synara on one computer from another with Synara Alto. The iPhone app is now in beta."
-          : "Control Synara on one computer from another. Pair a device to start. The iPhone app is now in beta."
+          ? "Control Spark on one computer from another with Spark Alto. The iPhone app is now in beta."
+          : "Control Spark on one computer from another. Pair a device to start. The iPhone app is now in beta."
       }
       dismissLabel="Not now"
       confirmLabel={offerPlans ? "View Alto plans" : "Connect a device"}

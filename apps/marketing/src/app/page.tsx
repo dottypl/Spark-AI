@@ -1,5 +1,5 @@
 // FILE: page.tsx
-// Purpose: Public marketing homepage for Synara.
+// Purpose: Public marketing homepage for Spark.
 // Layer: App Router page (server component)
 
 import { SiGithub, SiOpenai } from "react-icons/si";
@@ -120,13 +120,13 @@ export default async function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/synara-ui-light.png"
-                  alt="Synara — local-first command center for parallel coding agents, terminals, previews, diffs, and Git worktrees"
+                  alt="Spark — local-first command center for parallel coding agents, terminals, previews, diffs, and Git worktrees"
                   className="block h-auto w-full rounded-lg dark:hidden sm:rounded-xl"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/synara-ui-dark.png"
-                  alt="Synara — local-first command center for parallel coding agents, terminals, previews, diffs, and Git worktrees"
+                  alt="Spark — local-first command center for parallel coding agents, terminals, previews, diffs, and Git worktrees"
                   className="hidden h-auto w-full rounded-lg dark:block sm:rounded-xl"
                 />
               </div>

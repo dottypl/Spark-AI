@@ -1,5 +1,5 @@
 // FILE: apps/analytics/worker.ts
-// Purpose: Cloudflare Worker ingest + dashboard API for Synara Beta diagnostics.
+// Purpose: Cloudflare Worker ingest + dashboard API for Spark Beta diagnostics.
 //
 // Endpoints:
 //   POST /v1/events   — NDJSON diagnostics events -> D1 `events` table
@@ -1741,7 +1741,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
         title:
           row.event === "beta.installed"
             ? row.outcome === "imported"
-              ? "New install (copied from Synara)"
+              ? "New install (copied from Spark)"
               : row.outcome === "import-failed"
                 ? "New install (import failed)"
                 : "New install"

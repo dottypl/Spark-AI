@@ -3,7 +3,7 @@
 //          (completion, hover, signature help, navigation, peek, symbols, code
 //          actions, inlay hints, formatting, folding) to the server's
 //          project-aware TypeScript service. Rename and workspace-symbol search
-//          go through Synara's own dialog and picker in MonacoEditorSurface.
+//          go through Spark's own dialog and picker in MonacoEditorSurface.
 // Layer: Web editor runtime
 // Exports: registerEditorProviders, INTELLIGENCE_LANGUAGES, APPLY_EDITS_COMMAND
 
@@ -241,7 +241,7 @@ export function registerEditorProviders() {
       },
     }),
     // Ctrl/Cmd-click, F12, peek definition/references and Alt+F12 resolve
-    // through these; other workspace files open through Synara's file opener.
+    // through these; other workspace files open through Spark's file opener.
     monaco.languages.registerDefinitionProvider(selector, {
       provideDefinition: navigation("definition"),
     }),
@@ -254,7 +254,7 @@ export function registerEditorProviders() {
     }),
     // Outline for sticky headers, diff breadcrumbs and the symbol picker.
     monaco.languages.registerDocumentSymbolProvider(selector, {
-      displayName: "Synara TypeScript",
+      displayName: "Spark TypeScript",
       async provideDocumentSymbols(model, token) {
         const entry = editorEntry(model);
         if (!entry) return [];
@@ -325,7 +325,7 @@ export function registerEditorProviders() {
       },
     }),
     monaco.languages.registerDocumentFormattingEditProvider(selector, {
-      displayName: "Synara TypeScript",
+      displayName: "Spark TypeScript",
       async provideDocumentFormattingEdits(model, _options, token) {
         const entry = editorEntry(model);
         if (!entry) return [];

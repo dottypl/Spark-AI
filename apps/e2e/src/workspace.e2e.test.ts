@@ -78,7 +78,7 @@ it
         "-C",
         root,
         "-c",
-        "user.name=Synara fixture",
+        "user.name=Spark fixture",
         "-c",
         "user.email=fixture@example.invalid",
         "-c",
@@ -213,7 +213,7 @@ it
       await page.getByText("LOCAL checkout", { exact: true }).first().waitFor();
       if (scenario === "surfaces") {
         await using local = await workspaceRpc(controller.origin);
-        const remotePage = page.frameLocator('iframe[title^="Synara workspace on"]');
+        const remotePage = page.frameLocator('iframe[title^="Spark workspace on"]');
         // Browse owner-scoped surfaces through their actual UI, never a handcrafted remote URL.
         for (const [label, route] of [
           ["Inbox", "/inbox"],
@@ -305,7 +305,7 @@ it
       }
       if (scenario === "automations") {
         await using automationLocal = await workspaceRpc(controller.origin);
-        const remotePage = page.frameLocator('iframe[title^="Synara workspace on"]');
+        const remotePage = page.frameLocator('iframe[title^="Spark workspace on"]');
         // Create through the controller UI, but persist on the selected computer.
         await page.getByRole("button", { name: "Automations", exact: true }).click();
         await page.getByRole("button", { name: "New automation", exact: true }).last().click();
@@ -350,7 +350,7 @@ it
         expect((await listAutomations(automationLocal)).definitions).toEqual([]);
         await page.getByRole("button", { name: /Remote scheduled fixture/ }).waitFor();
         await page.getByRole("button", { name: /Remote scheduled fixture/ }).click();
-        await remotePage.getByText(/Keep Synara running on that computer/).waitFor();
+        await remotePage.getByText(/Keep Spark running on that computer/).waitFor();
         expect(new URL(page.url()).searchParams.get("environment")).toBe(linked.row.environmentId);
         // Bring the one-shot deadline forward without waiting for a wall-clock UI minute.
         await initialRemote.request("automation.update", {
@@ -406,7 +406,7 @@ it
           () => (globalThis as unknown as { workspaceSentinel: string }).workspaceSentinel,
         ),
       ).toBe("same-renderer");
-      const remotePage = page.frameLocator('iframe[title^="Synara workspace on"]');
+      const remotePage = page.frameLocator('iframe[title^="Spark workspace on"]');
       // The remote frame is hidden when creation begins: activating its old Home route
       // must not supersede the project-specific draft navigation.
       await page.getByText("LOCAL checkout", { exact: true }).first().hover();

@@ -35,7 +35,7 @@ vi.mock("~/lib/productAnalytics", async (importOriginal) => ({
   productAnalyticsBridge: () => fixture.bridge,
 }));
 
-const TITLE = "Synara shares anonymous usage data";
+const TITLE = "Spark shares anonymous usage data";
 const clients: QueryClient[] = [];
 const acknowledged = () =>
   JSON.parse(localStorage.getItem(PRODUCT_ANALYTICS_ANNOUNCEMENT_STORAGE_KEY) ?? "null");

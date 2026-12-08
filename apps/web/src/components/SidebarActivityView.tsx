@@ -742,7 +742,7 @@ function ActivityScopeMenu({
     scopeSelection === null
       ? t("workspace:allActivity")
       : scopeSelection === "chats"
-        ? "Synara"
+        ? "Spark"
         : resolveThreadProjectLabel(projectById.get(scopeSelection));
 
   return (
@@ -795,7 +795,7 @@ function ActivityScopeMenu({
                 <span className="min-w-0 flex-1 truncate">
                   {option.kind === "project"
                     ? resolveThreadProjectLabel(projectById.get(option.projectId))
-                    : "Synara"}
+                    : "Spark"}
                 </span>
                 <span className="ml-2 shrink-0 tabular-nums text-muted-foreground/60">
                   {option.threadCount}
@@ -1513,7 +1513,7 @@ export function SidebarActivityView({
     activeScope === null
       ? t("workspace:noActivityYet")
       : activeScope === "chats"
-        ? t("workspace:noActivityInSynaraChats")
+        ? t("workspace:noActivityInSparkChats")
         : t("workspace:noActivityForThisProject");
 
   return (
@@ -1580,7 +1580,7 @@ export function SidebarActivityView({
             <SidebarSectionLabel
               label={
                 group.kind === "chats"
-                  ? "Synara"
+                  ? "Spark"
                   : resolveThreadProjectLabel(projectById.get(group.projectId))
               }
               {...(group.kind === "project" &&

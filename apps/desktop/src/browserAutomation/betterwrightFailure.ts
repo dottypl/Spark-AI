@@ -161,7 +161,7 @@ const ENGINE_MESSAGE_SHAPES: ReadonlyArray<readonly [RegExp, ScriptErrorName]> =
     "SyntaxError",
   ],
 ];
-// Fixed Betterwright and Synara host messages that carry no page data.
+// Fixed Betterwright and Spark host messages that carry no page data.
 const FIXED_RUNTIME_MESSAGES: ReadonlyArray<RegExp> = [
   /^human\.type did not change the field\. The target may ignore synthetic key events \(common in Draft\.js and other rich-text editors\)\.$/,
   /^human\.type needs about \d{1,9} ms to type \d{1,9} characters at human pace, but about \d{1,9} ms remain in this call\. Nothing was typed\. Use locator\.fill\(text\) or page\.keyboard\.insertText\(text\) for long text, or raise timeoutMs\.$/,

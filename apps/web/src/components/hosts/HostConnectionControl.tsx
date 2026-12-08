@@ -45,7 +45,7 @@ export function HostConnectionControl({ compact = false }: { compact?: boolean }
   const label = context.remote ? context.execution.label : "This computer";
   const channel = context.remote?.channel ?? context.controller.channel;
   const destination = channel
-    ? `${label} · ${channel === "dev" ? "Development" : `Synara ${channel[0]!.toUpperCase()}${channel.slice(1)}`}`
+    ? `${label} · ${channel === "dev" ? "Development" : `Spark ${channel[0]!.toUpperCase()}${channel.slice(1)}`}`
     : label;
   const status =
     state === "open"

@@ -50,7 +50,7 @@ interface BuildShortcutSheetSectionsOptions {
   projectScripts: ReadonlyArray<ProjectScript>;
   platform: string;
   context: ShortcutSheetContext;
-  /** List the canvas's own keys: only where the host serves the canvas (Synara Pro). */
+  /** List the canvas's own keys: only where the host serves the canvas (Spark Pro). */
   canvas?: boolean;
 }
 

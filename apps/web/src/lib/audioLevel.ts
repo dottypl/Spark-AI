@@ -53,7 +53,7 @@ function sameRequest(left: AudioLevelRequest | null, right: AudioLevelRequest | 
 }
 
 // The desktop only reads audio while a visible window wants it, so a hidden or
-// minimized Synara releases the audio tap and microphone (and their indicators).
+// minimized Spark releases the audio tap and microphone (and their indicators).
 function syncDesktopSubscription(): void {
   if (!window.desktopBridge?.audioLevel) return;
   const wanted = wantedRequest();

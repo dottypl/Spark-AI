@@ -30,7 +30,7 @@ export const remoteHostQueryKeys = {
  */
 export class HostsUnsupportedError extends Error {
   constructor() {
-    super("This Synara server does not support hosts yet.");
+    super("This Spark server does not support hosts yet.");
     this.name = "HostsUnsupportedError";
   }
 }

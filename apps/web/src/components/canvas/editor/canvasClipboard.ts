@@ -1,6 +1,6 @@
 // FILE: canvasClipboard.ts
 // Purpose: Copy and paste on the canvas: copied frames and layers go on the clipboard as HTML source, with the
-//          copied tree embedded in an HTML comment of the `text/html` flavour in Synara's own
+//          copied tree embedded in an HTML comment of the `text/html` flavour in Spark's own
 //          format, so a paste after a reload or in another window recreates them. What a paste
 //          turns into (image files, the embedded tree, HTML source, else text) and where it
 //          lands (inside or on top of the selection, or in its place), and image files prepared

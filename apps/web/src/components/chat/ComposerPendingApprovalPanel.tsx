@@ -75,7 +75,7 @@ const WITHOUT_SESSION_APPROVAL = APPROVAL_ACTIONS.filter(
   (action) => action.decision !== "acceptForSession",
 );
 
-// Synara-owned Computer consent: never session-wide, and each scope names its
+// Spark-owned Computer consent: never session-wide, and each scope names its
 // own decision. Visible use is separate from routine consent: allowing desktop
 // actions never covers taking the user's screen.
 const COMPUTER_SCOPES: Record<

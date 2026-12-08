@@ -493,7 +493,7 @@ interface MessagesTimelineProps {
    * the anchored slide settles; ChatView's auto-follow re-snaps pause while set.
    */
   tailAnchorScrollInFlightRef?: RefObject<boolean> | undefined;
-  /** Provenance for a conversation created from another Synara task. */
+  /** Provenance for a conversation created from another Spark task. */
   crossTaskOrigin?: CrossTaskOrigin | null;
   /** Set on a subagent's own thread: its brief renders as a card from the parent. */
   subagentThread?: SubagentThreadPresentation | null;
@@ -1862,7 +1862,7 @@ export const MessagesTimeline = memo(function MessagesTimeline({
         (() => {
           const groupId = row.id;
           // Creation milestones render as their card after this list.
-          // The provider's actual Synara MCP tool rows remain visible here.
+          // The provider's actual Spark MCP tool rows remain visible here.
           // Handoff boundaries render as the divider above, not as work rows.
           // The call the working indicator wears is left to it; the rest of its
           // run stays here, folded into a summary the reader can open.
@@ -2154,7 +2154,7 @@ export const MessagesTimeline = memo(function MessagesTimeline({
                   )}
                 >
                   {/* Keep user-message chrome outside the bubble so the message reads as one simple block. */}
-                  {/* The cross-task origin label already attributes this turn to another Synara thread,
+                  {/* The cross-task origin label already attributes this turn to another Spark thread,
                       so suppress the dispatch chip here to avoid a duplicate "Sent by …" marker. */}
                   {showCrossTaskOrigin ? null : (
                     <UserDispatchModeChip

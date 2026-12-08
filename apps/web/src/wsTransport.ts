@@ -1,7 +1,7 @@
 import { type CanvasStreamEvent, WS_CANVAS_LIBRARY_CAPABILITY } from "@synara/contracts";
 import { readWorkspaceFrame } from "./lib/hosts/workspaceFrame";
 // FILE: wsTransport.ts
-// Purpose: Browser-side Effect RPC transport over the Synara WebSocket endpoint.
+// Purpose: Browser-side Effect RPC transport over the Spark WebSocket endpoint.
 // Layer: Web transport
 // Exports: WsTransport plus stream-selection helpers used by tests.
 
@@ -1500,7 +1500,7 @@ export class WsTransport {
           !this.compatibility?.capabilities.includes(WS_PROJECT_IMPORT_LOOKUP_CAPABILITY)
         ) {
           throw new WsTransportRpcError({
-            message: "Update the Synara host to search its importable conversations.",
+            message: "Update the Spark host to search its importable conversations.",
           });
         }
 

@@ -1,5 +1,5 @@
 // FILE: ChatMarkdown.fileContextMenu.browser.tsx
-// Purpose: Verifies assistant file links replace the browser menu with Synara's file actions.
+// Purpose: Verifies assistant file links replace the browser menu with Spark's file actions.
 // Layer: Web chat browser tests
 
 import type { NativeApi } from "@synara/contracts";
@@ -148,7 +148,7 @@ describe("ChatMarkdown file context menu", () => {
       <QueryClientProvider client={makeQueryClient()}>
         <ChatMarkdown
           text="See `scripts/upsert_pr_proof.py`."
-          cwd="/Users/tester/Documents/Synara/thread"
+          cwd="/Users/tester/Documents/Spark/thread"
           isStreaming={false}
         />
       </QueryClientProvider>,

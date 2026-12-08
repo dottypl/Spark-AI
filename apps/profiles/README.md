@@ -18,7 +18,7 @@ UI reads the server's `accountProfileSync` capability; old servers default off.
 
 Enabling the feature starts the existing reporter for signed-in accounts, including the
 initial backfill of historical aggregate usage to the account service recorded
-at sign-in. Use an isolated Synara home and a test account for qualification.
+at sign-in. Use an isolated Spark home and a test account for qualification.
 This is separate from making a profile public: new profiles are private, and
 Edit profile controls publication. No chat text is part of the usage buckets.
 Set `SYNARA_ACCOUNT_PROFILE_SYNC=0` and restart to disable it without deleting data.
@@ -84,7 +84,7 @@ The secret command is needed only when the matching API uses that secret.
 The manual **Deploy Profiles** workflow deploys this same trial configuration;
 it requires an explicit HTTPS account API origin plus repository/environment
 `CLOUDFLARE_API_TOKEN` and `SYNARA_PROFILE_PROXY_SECRET` secrets. The account ID
-is pinned to Synara, and the workflow installs `PROFILE_PROXY_SECRET` from the
+is pinned to Spark, and the workflow installs `PROFILE_PROXY_SECRET` from the
 same repository secret used by the API workflow. It uses the verified Webpack
 build followed by OpenNext packaging. Application release tags do not deploy profiles.
 
@@ -107,7 +107,7 @@ profile's public 404 does not mean its handle is available.
 
 ## Current branded routing
 
-The 2026-10-08 layout/social-links update is live on Synara Orgs: account API
+The 2026-10-08 layout/social-links update is live on Spark Orgs: account API
 `32df5e8e-42f7-40de-8a8d-2cf33d9f8146` and profiles
 `a96a0193-b61c-4ff3-bfb7-bba8d05b9271`, built from `19d2595`.
 Drizzle migration `0019_profile_social_links` adds a nullable JSONB column;
@@ -158,7 +158,7 @@ bunx opennextjs-cloudflare build --skipNextBuild --config wrangler.trial.jsonc
 bunx wrangler deploy --config wrangler.trial.jsonc --var ACCOUNT_API_URL:https://synara-account-api-trial.synara-orgs.workers.dev
 ```
 
-The 2026-10-07 profile update is deployed on Synara Orgs: account API version
+The 2026-10-07 profile update is deployed on Spark Orgs: account API version
 `55d349a9-48ad-47ea-923e-a5980d07c425` and profiles version
 `877cee19-6383-4306-8781-7db26d27a295`. API startup applied Drizzle migration
 `0018_profile_theme_accent`; its nullable light/dark columns preserve existing
@@ -180,10 +180,10 @@ As of 2026-10-07, the live marketing site is a separate Vercel project from
 this checkout's `apps/marketing`. Two project-level rewrites serve profiles
 from Cloudflare without sending the browser to workers.dev:
 
-- **Synara public profile links** (`afea1383-b1c5-4103-9a73-e02827960732`):
+- **Spark public profile links** (`afea1383-b1c5-4103-9a73-e02827960732`):
   `/@handle` (also URL-encoded `%40`) and its subpaths, including social previews.
   It respects the origin's cache policy; profile HTML and previews remain private/no-store.
-- **Synara public profile assets** (`4324d500-9080-4a34-a8cb-654c36b71e31`):
+- **Spark public profile assets** (`4324d500-9080-4a34-a8cb-654c36b71e31`):
   `/profiles-assets/_next/static/*` and `/profiles-assets/favicon.ico` map to the
   corresponding paths at the Worker root.
 
@@ -199,7 +199,7 @@ available directly, with its assets loaded through the branded asset path.
 `apps/marketing/vercel.json` describes a different deployment and is not the
 configuration for this live website.
 
-For a full rollback, first restore **Synara public profile links** to its former
+For a full rollback, first restore **Spark public profile links** to its former
 307 redirect and publish in Vercel CDN → Routing Rules. Then restore the previous
 Worker version before disabling the asset rewrite; the new Worker needs that
 rewrite even when opened directly. The previous Worker version was

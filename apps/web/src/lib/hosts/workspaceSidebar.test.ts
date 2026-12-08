@@ -14,8 +14,8 @@ import {
 const project = (id = "same-project"): Project => ({
   id: ProjectId.makeUnsafe(id),
   kind: "project",
-  name: "Synara",
-  remoteName: "Synara",
+  name: "Spark",
+  remoteName: "Spark",
   folderName: "synara",
   localName: null,
   cwd: "/workspace/synara",

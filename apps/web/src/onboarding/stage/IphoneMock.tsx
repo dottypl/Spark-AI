@@ -1,5 +1,5 @@
 // FILE: IphoneMock.tsx
-// Purpose: An iPhone showing Synara for iOS as it really looks: the Inbox (agent cards,
+// Purpose: An iPhone showing Spark for iOS as it really looks: the Inbox (agent cards,
 //          today's recap, projects, the floating composer) and the pairing scanner. Values
 //          follow SynaraIOS (InboxView, InboxAgentCards, QRScannerView) at device points,
 //          with sample data in place of a real account.
@@ -156,7 +156,7 @@ const SAMPLE_PROJECTS = [
   { name: "design-system", count: 1 },
 ] as const;
 
-/** Synara for iOS: Inbox. `needsYou` lights the card an approval is waiting in. */
+/** Spark for iOS: Inbox. `needsYou` lights the card an approval is waiting in. */
 export function IosInboxScreen(props: {
   readonly host: string;
   readonly needsYou?: number;
@@ -283,7 +283,7 @@ export function IosInboxScreen(props: {
   );
 }
 
-/** An iOS notification banner from Synara, as it lands over the Inbox. */
+/** An iOS notification banner from Spark, as it lands over the Inbox. */
 export function IosNotificationBanner(props: { readonly title: string; readonly body: string }) {
   const { t } = useTranslation();
   return (
@@ -300,7 +300,7 @@ export function IosNotificationBanner(props: { readonly title: string; readonly 
   );
 }
 
-/** Synara for iOS: the pairing scanner (QRScannerView) looking at this computer's code. */
+/** Spark for iOS: the pairing scanner (QRScannerView) looking at this computer's code. */
 export function IosScannerScreen(props: { readonly viewfinder: ReactNode }) {
   const { t } = useTranslation();
   return (

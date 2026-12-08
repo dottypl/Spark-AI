@@ -1,5 +1,5 @@
 // FILE: betaChannel.ts
-// Purpose: Stable-side probe + handoff into a parallel Synara Beta install.
+// Purpose: Stable-side probe + handoff into a parallel Spark Beta install.
 // Layer: Desktop platform adapter (no Electron imports; every path is injectable for tests).
 //
 // Flow: stable writes `<betaHome>/import-requested.json` and launches the beta
@@ -51,13 +51,13 @@ import { installBetaFromFeed, type BetaInstallDeps, type ExpectedTeamId } from "
 // electron-builder registers the uninstall key under the raw NSIS guid (no
 // braces); the value itself lives in @synara/shared/betaChannel.
 export const BETA_WINDOWS_UNINSTALL_GUID = SYNARA_BETA_WINDOWS_INSTALLER_GUID;
-const BETA_MAC_APP_NAME = "Synara Beta.app";
-const BETA_MAC_EXECUTABLE_NAME = "Synara Beta";
-const BETA_WINDOWS_EXE_NAME = "Synara Beta.exe";
+const BETA_MAC_APP_NAME = "Spark Beta.app";
+const BETA_MAC_EXECUTABLE_NAME = "Spark Beta";
+const BETA_WINDOWS_EXE_NAME = "Spark Beta.exe";
 const BETA_LINUX_DESKTOP_FILE = `${synaraDesktopIdentity("beta").userDataDirectoryName}.desktop`;
-const STABLE_MAC_APP_NAME = "Synara.app";
-const STABLE_MAC_EXECUTABLE_NAME = "Synara";
-const STABLE_WINDOWS_EXE_NAME = "Synara.exe";
+const STABLE_MAC_APP_NAME = "Spark.app";
+const STABLE_MAC_EXECUTABLE_NAME = "Spark";
+const STABLE_WINDOWS_EXE_NAME = "Spark.exe";
 
 export interface BetaInstallDetection {
   readonly installed: boolean;
@@ -83,7 +83,7 @@ interface BetaChannelDeps {
   /** Stable's own executable and data home, handed to beta for the way back. */
   readonly stableExecutablePath?: string | undefined;
   readonly stableHomeDir?: string | undefined;
-  /** Beta only: the running bundle is a packaged `Synara Beta.app` main may trash. */
+  /** Beta only: the running bundle is a packaged `Spark Beta.app` main may trash. */
   readonly canTrashOwnBundle?: boolean | undefined;
   /** Environment beta was launched with; read for the stable handoff (tests). */
   readonly env?: NodeJS.ProcessEnv | undefined;
@@ -401,7 +401,7 @@ export async function launchBetaInstall(
   env?: NodeJS.ProcessEnv,
 ): Promise<void> {
   if (!detection.installed || !detection.executablePath) {
-    throw new Error("Synara Beta is not installed");
+    throw new Error("Spark Beta is not installed");
   }
   const executable =
     platform === "darwin"
@@ -449,16 +449,16 @@ export class DesktopBetaChannel {
   }
 
   /**
-   * Beta side of "Switch back to Synara": opens stable with its own data home.
+   * Beta side of "Switch back to Spark": opens stable with its own data home.
    * Beta data is never copied back; the caller quits beta once this succeeds.
    */
   async leave(): Promise<DesktopBetaActionResult> {
     if (this.deps.flavor !== "beta") {
-      return action(false, "not-supported", "Switching back is only available from Synara Beta.");
+      return action(false, "not-supported", "Switching back is only available from Spark Beta.");
     }
     const executable = this.detectStable();
     if (!executable) {
-      return action(false, "not-installed", "Synara isn't installed on this computer.");
+      return action(false, "not-installed", "Spark isn't installed on this computer.");
     }
     try {
       await spawnDetached(executable, stableLaunchEnvironment(this.deps.env ?? process.env));
@@ -495,11 +495,11 @@ export class DesktopBetaChannel {
   /** Launch beta as-is; refuses only when the install is missing. */
   async launch(): Promise<DesktopBetaActionResult> {
     if (this.deps.flavor !== "production") {
-      return action(false, "not-supported", "Beta handoff is only available from stable Synara.");
+      return action(false, "not-supported", "Beta handoff is only available from stable Spark.");
     }
     const detection = this.detect();
     if (!detection.installed || !detection.executablePath) {
-      return action(false, "not-installed", "Synara Beta is not installed yet.");
+      return action(false, "not-installed", "Spark Beta is not installed yet.");
     }
     try {
       await launchBetaInstall(detection, this.deps.platform, this.launchEnv());
@@ -516,7 +516,7 @@ export class DesktopBetaChannel {
   private async ensureInstalled(): Promise<DesktopBetaActionResult> {
     if (this.detect().installed) return action(true);
     if (!this.canInstall) {
-      return action(false, "not-installed", "Synara Beta is not installed yet.");
+      return action(false, "not-installed", "Spark Beta is not installed yet.");
     }
     this.installInFlight ??= (async () => {
       const install =
@@ -561,7 +561,7 @@ export class DesktopBetaChannel {
    */
   async install(): Promise<DesktopBetaActionResult> {
     if (this.deps.flavor !== "production") {
-      return action(false, "not-supported", "Beta handoff is only available from stable Synara.");
+      return action(false, "not-supported", "Beta handoff is only available from stable Spark.");
     }
     const installed = await this.ensureInstalled();
     if (!installed.ok) return installed;
@@ -576,19 +576,19 @@ export class DesktopBetaChannel {
    */
   async importAndLaunch(sourceHomeDir: string): Promise<DesktopBetaActionResult> {
     if (this.deps.flavor !== "production") {
-      return action(false, "not-supported", "Beta handoff is only available from stable Synara.");
+      return action(false, "not-supported", "Beta handoff is only available from stable Spark.");
     }
     const installed = await this.ensureInstalled();
     if (!installed.ok) return installed;
     const detection = this.detect();
     if (!detection.installed || !detection.executablePath) {
-      return action(false, "not-installed", "Synara Beta is not installed yet.");
+      return action(false, "not-installed", "Spark Beta is not installed yet.");
     }
     if (isBetaServerRunning(this.deps.betaHomeDir)) {
       return action(
         false,
         "beta-running",
-        "Quit Synara Beta first so it can pick up the import on its next launch.",
+        "Quit Spark Beta first so it can pick up the import on its next launch.",
       );
     }
     try {

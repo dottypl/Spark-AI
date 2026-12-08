@@ -1,9 +1,9 @@
 ---
 title: Headless server
-description: Install Synara’s release tarball, run the web workspace without Electron, verify readiness, and expose it remotely only with deliberate authentication and transport controls.
+description: Install Spark’s release tarball, run the web workspace without Electron, verify readiness, and expose it remotely only with deliberate authentication and transport controls.
 ---
 
-Synara releases include `synara-server-<version>.tar.gz` for running the same local server and web client without the Electron desktop shell. Use it for a supervised local service, a dedicated development machine, or an environment where the desktop package is not appropriate.
+Spark releases include `synara-server-<version>.tar.gz` for running the same local server and web client without the Electron desktop shell. Use it for a supervised local service, a dedicated development machine, or an environment where the desktop package is not appropriate.
 
 The tarball is not a single static binary. It contains the built application, package metadata, and the source-shipped iOS device helper; install its production Node dependencies before starting it.
 
@@ -12,9 +12,9 @@ The tarball is not a single static binary. It contains the built application, pa
 - Node.js `22.19` or newer in the supported engine range
 - `npm` for installing the production dependencies
 - At least one supported provider CLI installed and authenticated for the service account
-- A private directory for Synara state
+- A private directory for Spark state
 
-Provider credentials and model access still belong to the provider runtime. Running the headless package does not create a Synara-hosted account or move provider authentication into the tarball.
+Provider credentials and model access still belong to the provider runtime. Running the headless package does not create a Spark-hosted account or move provider authentication into the tarball.
 
 ## Install the release tarball
 
@@ -23,7 +23,7 @@ Provider credentials and model access still belong to the provider runtime. Runn
 
 ### Download the matching release asset
 
-Open the official [GitHub release](https://github.com/Emanuele-web04/synara/releases) and download `synara-server-<version>.tar.gz` for the exact Synara version you intend to run.
+Open the official [GitHub release](https://github.com/Emanuele-web04/synara/releases) and download `synara-server-<version>.tar.gz` for the exact Spark version you intend to run.
 
 </Step>
 <Step>
@@ -58,7 +58,7 @@ Keep the generated dependency directory beside the extracted `package.json` and 
 node dist/index.mjs --no-browser --home-dir /absolute/path/to/synara-data
 ```
 
-Synara binds to `127.0.0.1` unless you explicitly choose a different host. The data directory stores server state separately from the extracted application, which makes replacing the release files safer.
+Spark binds to `127.0.0.1` unless you explicitly choose a different host. The data directory stores server state separately from the extracted application, which makes replacing the release files safer.
 
 </Step>
 </Steps>
@@ -71,7 +71,7 @@ From the extracted directory, probe the runtime associated with the same data di
 node dist/index.mjs server status --home-dir /absolute/path/to/synara-data
 ```
 
-The status command discovers the persisted runtime origin, verifies that it is the Synara process recorded for that data directory, calls `/health`, and reports whether startup and projection are ready. It exits non-zero when discovery, identity verification, reachability, or readiness fails.
+The status command discovers the persisted runtime origin, verifies that it is the Spark process recorded for that data directory, calls `/health`, and reports whether startup and projection are ready. It exits non-zero when discovery, identity verification, reachability, or readiness fails.
 
 For machine-readable output:
 
@@ -89,9 +89,9 @@ An explicit URL must use HTTP or HTTPS and cannot contain embedded credentials.
 
 ## Choose the data directory deliberately
 
-Pass `--home-dir` consistently to the server, status checks, and any External MCP bridge. Different data directories are different Synara installations: they have separate projects, tasks, settings, runtime identity, and integration credentials.
+Pass `--home-dir` consistently to the server, status checks, and any External MCP bridge. Different data directories are different Spark installations: they have separate projects, tasks, settings, runtime identity, and integration credentials.
 
-Do not point two live Synara servers at the same data directory. Do not store the data directory inside a repository an agent can rewrite.
+Do not point two live Spark servers at the same data directory. Do not store the data directory inside a repository an agent can rewrite.
 
 ## Remote access is opt-in
 
@@ -107,7 +107,7 @@ Prefer service-manager environment variables for secrets instead of placing a to
   authentication and trusted TLS termination before changing the bind host.
 </Callout>
 
-Remote access disables Synara’s loopback-only External MCP HTTP endpoint. External MCP clients should normally remain local and use their paired stdio launcher; see [External MCP](/docs/workflows/external-mcp).
+Remote access disables Spark’s loopback-only External MCP HTTP endpoint. External MCP clients should normally remain local and use their paired stdio launcher; see [External MCP](/docs/workflows/external-mcp).
 
 ## Updating a headless installation
 
@@ -119,7 +119,7 @@ Remote access disables Synara’s loopback-only External MCP HTTP endpoint. Exte
 6. Start it with the same `--home-dir` and access policy.
 7. Run `server status` and complete one small task before removing the previous application directory.
 
-Do not overwrite the state directory with files from the tarball. Application files and Synara data have separate lifecycles.
+Do not overwrite the state directory with files from the tarball. Application files and Spark data have separate lifecycles.
 
 ## Completion checklist
 

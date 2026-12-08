@@ -10,7 +10,7 @@ import { persistMacAppIcon } from "./macAppIcon";
 describe.skipIf(process.platform !== "darwin")("native macOS custom icon persistence", () => {
   it("keeps a custom icon after the writer exits and removes it for Default", async () => {
     const root = await FS.mkdtemp(Path.join(OS.tmpdir(), "synara-native-icon-"));
-    const bundlePath = Path.join(root, "Synara's Icon Probe.app");
+    const bundlePath = Path.join(root, "Spark's Icon Probe.app");
     const cacheDirectory = Path.join(root, "cache");
     try {
       await FS.mkdir(bundlePath);

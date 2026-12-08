@@ -153,7 +153,7 @@ describe("usage-limit card", () => {
       },
       { ...DEFAULT_SERVER_SETTINGS_VIEW, autoResumeAfterUsageLimits: true },
     );
-    await expect.element(card()).toHaveTextContent("Synara will continue this task");
+    await expect.element(card()).toHaveTextContent("Spark will continue this task");
     const thisTask = switchNamed("Resume this task at reset");
     expect(thisTask.element().getAttribute("aria-checked")).toBe("true");
     expect(onCancelRecovery).not.toHaveBeenCalled();

@@ -152,7 +152,7 @@ export function readHostsApi(): HostsApi | null {
 export function ensureHostsApi(): HostsApi {
   const hosts = readHostsNamespace(ensureNativeApi());
   if (!hosts) {
-    throw new Error("This Synara server does not support hosts yet.");
+    throw new Error("This Spark server does not support hosts yet.");
   }
   return hosts;
 }

@@ -37,8 +37,8 @@ function makeWindow({ destroyed = false, visible = true }: FakeWindowState = {})
 
 const identity = {
   appId: SYNARA_PRODUCTION_BUNDLE_ID,
-  relaunchCommand: "C:\\Program Files\\Synara\\Synara.exe",
-  relaunchDisplayName: "Synara",
+  relaunchCommand: "C:\\Program Files\\Spark\\Spark.exe",
+  relaunchDisplayName: "Spark",
 } as const;
 
 const iconPath = "C:\\Users\\synara\\userdata\\taskbar-icons\\taskbar-icon.ico";
@@ -79,7 +79,7 @@ describe("windowsShellIconCachePath", () => {
   it("prefers the packaged executable directory over userdata so Explorer loads a trusted ICO", () => {
     expect(
       resolveWindowsShellIconCacheDirectory({
-        executablePath: Path.join("Programs", "synara-desktop", "Synara.exe"),
+        executablePath: Path.join("Programs", "synara-desktop", "Spark.exe"),
         fallbackDirectory: Path.join("userdata", "taskbar-icons"),
       }),
     ).toBe(Path.join("Programs", "synara-desktop"));
@@ -95,8 +95,8 @@ describe("windowsShellIconCachePath", () => {
 describe("collectWindowsShortcutPaths", () => {
   it("includes Start Menu and nested program-folder shortcuts while skipping missing roots", () => {
     const files: Record<string, string[]> = {
-      [Path.join("Start Menu", "Programs")]: ["Synara.lnk", "Other", "Readme.txt"],
-      [Path.join("Start Menu", "Programs", "Other")]: ["Synara Dev.lnk"],
+      [Path.join("Start Menu", "Programs")]: ["Spark.lnk", "Other", "Readme.txt"],
+      [Path.join("Start Menu", "Programs", "Other")]: ["Spark Dev.lnk"],
     };
 
     expect(
@@ -110,8 +110,8 @@ describe("collectWindowsShortcutPaths", () => {
         isDirectory: (path) => path === Path.join("Start Menu", "Programs", "Other"),
       }),
     ).toEqual([
-      Path.join("Start Menu", "Programs", "Synara.lnk"),
-      Path.join("Start Menu", "Programs", "Other", "Synara Dev.lnk"),
+      Path.join("Start Menu", "Programs", "Spark.lnk"),
+      Path.join("Start Menu", "Programs", "Other", "Spark Dev.lnk"),
     ]);
   });
 });
@@ -123,14 +123,14 @@ describe("syncWindowsShortcutIcons", () => {
     const result = syncWindowsShortcutIcons({
       iconPath: Path.join("cache", "taskbar-icon.ico"),
       appId: SYNARA_PRODUCTION_BUNDLE_ID,
-      executablePath: Path.join("Program Files", "Synara", "Synara.exe"),
+      executablePath: Path.join("Program Files", "Spark", "Spark.exe"),
       shortcutPaths: ["synara.lnk", "other.lnk", "already.lnk"],
       readShortcut: (shortcutPath) => {
         if (shortcutPath === "synara.lnk") {
           return {
             appUserModelId: SYNARA_PRODUCTION_BUNDLE_ID,
-            target: Path.join("Program Files", "Synara", "Synara.exe"),
-            icon: Path.join("Program Files", "Synara", "Synara.exe"),
+            target: Path.join("Program Files", "Spark", "Spark.exe"),
+            icon: Path.join("Program Files", "Spark", "Spark.exe"),
             iconIndex: 0,
           };
         }
@@ -179,7 +179,7 @@ describe("syncWindowsShortcutIcons", () => {
     const result = syncWindowsShortcutIcons({
       iconPath: Path.join("cache", "taskbar-icon.ico"),
       appId: SYNARA_PRODUCTION_BUNDLE_ID,
-      executablePath: Path.join("Program Files", "Synara", "Synara.exe"),
+      executablePath: Path.join("Program Files", "Spark", "Spark.exe"),
       shortcutPaths: ["already.lnk", "other.lnk"],
       readShortcut: (shortcutPath) => {
         if (shortcutPath === "already.lnk") {
@@ -211,7 +211,7 @@ describe("syncWindowsShortcutIcons", () => {
         "Local",
         "Programs",
         "synara-desktop",
-        "Synara.exe",
+        "Spark.exe",
       ),
       shortcutPaths: ["synara.lnk"],
       readShortcut: () => ({
@@ -223,7 +223,7 @@ describe("syncWindowsShortcutIcons", () => {
           "Local",
           "Programs",
           "synara-desktop",
-          "Synara.exe",
+          "Spark.exe",
         ),
       }),
       updateShortcut,

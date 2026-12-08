@@ -253,7 +253,7 @@ export function ExternalMcpSettingsPanel(props: { active: boolean }) {
           <SettingsRow
             id="setting-name"
             title="common:scripts_name"
-            description="settings:howThisConnectionAppearsInSynaraWorksWithCodex"
+            description="settings:howThisConnectionAppearsInSparkWorksWithCodex"
             control={
               <Input
                 className="w-full sm:w-64"
@@ -266,13 +266,13 @@ export function ExternalMcpSettingsPanel(props: { active: boolean }) {
           />
           <SettingsRow
             id="setting-access-all-of-synara"
-            title="settings:accessAllOfSynara"
+            title="settings:accessAllOfSpark"
             description="settings:theAgentCanDiscoverAndWorkInEveryProject"
             control={
               <Switch
                 checked={allProjects}
                 onCheckedChange={setAllProjects}
-                aria-label={t("settings:accessAllOfSynara")}
+                aria-label={t("settings:accessAllOfSpark")}
               />
             }
           >

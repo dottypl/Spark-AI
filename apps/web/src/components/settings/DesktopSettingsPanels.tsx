@@ -495,7 +495,7 @@ function LocalAppSnapSettingsPanel({
 }
 
 /**
- * Beta → stable: opens stable Synara and quits beta. Beta data is never copied
+ * Beta → stable: opens stable Spark and quits beta. Beta data is never copied
  * back because beta can hold data for features stable does not have yet.
  */
 function LeaveBetaDialog({
@@ -587,14 +587,14 @@ function BetaChannelMark() {
   return (
     <img
       src="/app-icons/beta.png"
-      alt="Synara Beta"
+      alt="Spark Beta"
       className="mt-0.5 size-9 shrink-0 rounded-xl"
     />
   );
 }
 
 /**
- * Stable → Synara Beta handoff. Rendered inside General settings; visible only
+ * Stable → Spark Beta handoff. Rendered inside General settings; visible only
  * on desktop builds, with the full action card on production and a status card
  * (plus diagnostics disclosure) on beta.
  */
@@ -768,7 +768,7 @@ export function BetaChannelSettingsPanel({ active }: { readonly active: boolean 
         <BetaChannelMark />
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex items-center gap-2">
-            <p className={SETTINGS_CARD_ROW_TITLE_CLASS_NAME}>Synara Beta</p>
+            <p className={SETTINGS_CARD_ROW_TITLE_CLASS_NAME}>Spark Beta</p>
             <span className="inline-flex items-center rounded-full bg-[var(--beta-pill)] px-1.5 py-0.5 text-ui-xs font-semibold leading-none text-[var(--beta-pill-ink)]">
               {t("workspace:beta")}
             </span>

@@ -1,5 +1,5 @@
 // FILE: data/testimonials.ts
-// Purpose: Canonical list of Synara testimonials sourced from X (Twitter) posts.
+// Purpose: Canonical list of Spark testimonials sourced from X (Twitter) posts.
 // Layer: Static data
 // Notes: Each entry is keyed by its tweet id. The live tweet (author, avatar,
 //        full text, likes, media) is fetched at render time via lib/tweets.ts —
@@ -37,10 +37,10 @@ export const TESTIMONIALS: TestimonialSeed[] = [
     tier: 1,
     fallbackHandle: "LinearUncle",
     fallbackText:
-      "Synara — a coding GUI whose interface closely resembles Codex. I tried it and it really is a lot like Codex, so there's no learning curve at all. A common setup in the Chinese dev community is pairing it with Deepseek; it supports 8 popular coding agents like Pi, Claude Code, and OpenCode. I tested it with Pi + Deepseek and it works great — there's even a kanban board mode.",
+      "Spark — a coding GUI whose interface closely resembles Codex. I tried it and it really is a lot like Codex, so there's no learning curve at all. A common setup in the Chinese dev community is pairing it with Deepseek; it supports 8 popular coding agents like Pi, Claude Code, and OpenCode. I tested it with Pi + Deepseek and it works great — there's even a kanban board mode.",
     fallbackUrl: "https://x.com/LinearUncle/status/2065270654019264867",
     translation:
-      "Synara — a coding GUI whose interface closely resembles Codex. I tried it and it really is a lot like Codex, so there's no learning curve at all. A common setup in the Chinese dev community is pairing it with Deepseek; it supports 8 popular coding agents like Pi, Claude Code, and OpenCode. I tested it with Pi + Deepseek and it works great — there's even a kanban board mode.",
+      "Spark — a coding GUI whose interface closely resembles Codex. I tried it and it really is a lot like Codex, so there's no learning curve at all. A common setup in the Chinese dev community is pairing it with Deepseek; it supports 8 popular coding agents like Pi, Claude Code, and OpenCode. I tested it with Pi + Deepseek and it works great — there's even a kanban board mode.",
     translationLang: "zh",
   },
   {
@@ -101,7 +101,7 @@ export const TESTIMONIALS: TestimonialSeed[] = [
     tier: 2,
     fallbackHandle: "TxoriAGI",
     fallbackText:
-      "I recommend @emanueledpt open sourced Synara app. Pretty good if you want something similar to codex but with claude :)",
+      "I recommend @emanueledpt open sourced Spark app. Pretty good if you want something similar to codex but with claude :)",
     fallbackUrl: "https://x.com/TxoriAGI/status/2065408122768814220",
   },
   {
@@ -123,7 +123,7 @@ export const TESTIMONIALS: TestimonialSeed[] = [
     tier: 3,
     fallbackHandle: "synara",
     fallbackText:
-      "@trySynara's way of working with agents is exactly what I need. Of course, the design is also much better than AionUI. I knew about Synara before, but now I can finally use it since it has a Linux version.",
+      "@trySynara's way of working with agents is exactly what I need. Of course, the design is also much better than AionUI. I knew about Spark before, but now I can finally use it since it has a Linux version.",
     fallbackUrl: "https://x.com/i/status/2066183684026417180",
   },
   {
@@ -137,14 +137,14 @@ export const TESTIMONIALS: TestimonialSeed[] = [
     id: "2064900969847300354",
     tier: 3,
     fallbackHandle: "synara",
-    fallbackText: "Synara looking absolutely beautiful to work with now",
+    fallbackText: "Spark looking absolutely beautiful to work with now",
     fallbackUrl: "https://x.com/i/status/2064900969847300354",
   },
   {
     id: "2066108708266869096",
     tier: 3,
     fallbackHandle: "synara",
-    fallbackText: "Synara keeps getting better",
+    fallbackText: "Spark keeps getting better",
     fallbackUrl: "https://x.com/i/status/2066108708266869096",
   },
 ];

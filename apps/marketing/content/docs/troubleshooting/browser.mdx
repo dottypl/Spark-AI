@@ -3,9 +3,9 @@ title: Browser troubleshooting
 description: Recover from unavailable runtimes, stale snapshots, ambiguous actions, OAuth popups, and browser-tool failures safely.
 ---
 
-The Synara browser is a shared Chromium surface scoped to the owning task. Browser failures are safest to handle with an observe–act–observe loop: inspect the current page, perform one bounded action, then inspect the resulting state.
+The Spark browser is a shared Chromium surface scoped to the owning task. Browser failures are safest to handle with an observe–act–observe loop: inspect the current page, perform one bounded action, then inspect the resulting state.
 
-Tabs and browser tool access belong to the task. Cookies and signed-in sessions are shared across Synara browser tabs and agent workflows; see [Browser logins & sessions](/docs/features/browser-sessions).
+Tabs and browser tool access belong to the task. Cookies and signed-in sessions are shared across Spark browser tabs and agent workflows; see [Browser logins & sessions](/docs/features/browser-sessions).
 
 ## Browser is unavailable
 
@@ -214,11 +214,11 @@ Use the message shown in **Saved logins → Import browser cookies** to choose t
 
 | Message or outcome                                | Next step                                                                                                                                                         |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Safari access denied on macOS                     | Enable the correct Synara app in Full Disk Access, quit and reopen it, then retry. Reopen **Settings → General → Safari import setup** to locate the running app. |
+| Safari access denied on macOS                     | Enable the correct Spark app in Full Disk Access, quit and reopen it, then retry. Reopen **Settings → General → Safari import setup** to locate the running app. |
 | Another browser’s cookie data is denied           | Review file access and any OS key-store prompt. Direct sign-in remains available.                                                                                 |
 | Reader timed out                                  | Close the source browser, then retry.                                                                                                                             |
 | Selected profile is unavailable                   | Select another available profile or open the source browser first.                                                                                                |
-| Native reader unavailable                         | Reinstall Synara with its optional native dependencies, or sign in directly.                                                                                      |
+| Native reader unavailable                         | Reinstall Spark with its optional native dependencies, or sign in directly.                                                                                      |
 | Cookie data could not be parsed or decoded        | This is a cookie-format failure, not a confirmed permission denial. Use another available profile or sign in directly.                                            |
 | Cookies could not be decrypted                    | Review the OS key-store prompt, or sign in directly.                                                                                                              |
 | Destination changed                               | Select the intended tab and reopen the import flow before retrying.                                                                                               |

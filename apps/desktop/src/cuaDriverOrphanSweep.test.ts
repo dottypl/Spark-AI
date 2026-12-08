@@ -28,7 +28,7 @@ const { sweepOrphanedCuaDriversInBackground } = await import("./cuaDriverHost");
 
 const LISTING = [
   "  PID ARGS",
-  " 4242 /Applications/Synara.app/cua-driver serve --embedded --socket /tmp/synara-cua-a/driver.sock",
+  " 4242 /Applications/Spark.app/cua-driver serve --embedded --socket /tmp/synara-cua-a/driver.sock",
   " 4343 /usr/bin/some-other-tool --flag",
 ].join("\n");
 

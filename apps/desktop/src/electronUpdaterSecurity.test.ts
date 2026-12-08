@@ -33,9 +33,9 @@ describe("electronUpdaterSecurity", () => {
     expect(
       resolveWindowsUpdatePublisherNames(
         ["CN=Feed Controlled, O=Unexpected"],
-        [" CN=Synara, O=Acme Tools ", "CN=Only", ""],
+        [" CN=Spark, O=Acme Tools ", "CN=Only", ""],
       ),
-    ).toEqual(["CN=Synara, O=Acme Tools"]);
+    ).toEqual(["CN=Spark, O=Acme Tools"]);
     expect(resolveWindowsUpdatePublisherNames(["CN=Feed Controlled, O=Unexpected"], null)).toEqual([
       "CN=Feed Controlled, O=Unexpected",
     ]);
@@ -49,7 +49,7 @@ describe("electronUpdaterSecurity", () => {
           Status: 0,
           Path: "C:\\Users\\test\\AppData\\Local\\Temp\\SynaraSetup.exe",
           SignerCertificate: {
-            Subject: "CN=Synara, O=Acme Tools",
+            Subject: "CN=Spark, O=Acme Tools",
           },
         }),
         "",
@@ -57,7 +57,7 @@ describe("electronUpdaterSecurity", () => {
     });
 
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara, O=Acme Tools"],
+      ["CN=Spark, O=Acme Tools"],
       "C:\\Users\\test\\AppData\\Local\\Temp\\SynaraSetup.exe",
       { info: vi.fn(), warn: vi.fn() },
       {
@@ -82,7 +82,7 @@ describe("electronUpdaterSecurity", () => {
   it("rejects a CN-only publisher allowlist", async () => {
     const logger = { info: vi.fn(), warn: vi.fn() };
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara"],
+      ["CN=Spark"],
       "C:\\Temp\\SynaraSetup.exe",
       logger,
       {
@@ -93,7 +93,7 @@ describe("electronUpdaterSecurity", () => {
             JSON.stringify({
               Status: 0,
               Path: "C:\\Temp\\SynaraSetup.exe",
-              SignerCertificate: { Subject: "CN=Synara, O=Acme Tools" },
+              SignerCertificate: { Subject: "CN=Spark, O=Acme Tools" },
             }),
             "",
           );
@@ -101,7 +101,7 @@ describe("electronUpdaterSecurity", () => {
       },
     );
 
-    expect(result).toContain("publisherNames: CN=Synara");
+    expect(result).toContain("publisherNames: CN=Spark");
     expect(logger.warn).toHaveBeenCalledWith(
       expect.stringContaining("signed with incorrect certificate"),
     );
@@ -109,7 +109,7 @@ describe("electronUpdaterSecurity", () => {
 
   it("fails closed when PowerShell cannot verify the signature", async () => {
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara, O=Acme Tools"],
+      ["CN=Spark, O=Acme Tools"],
       "C:\\Temp\\SynaraSetup.exe",
       { info: vi.fn(), warn: vi.fn() },
       {
@@ -126,7 +126,7 @@ describe("electronUpdaterSecurity", () => {
 
   it("fails closed when signature output is malformed", async () => {
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara, O=Acme Tools"],
+      ["CN=Spark, O=Acme Tools"],
       "C:\\Temp\\SynaraSetup.exe",
       { info: vi.fn(), warn: vi.fn() },
       {
@@ -142,7 +142,7 @@ describe("electronUpdaterSecurity", () => {
 
   it("fails closed when signature output omits the signed file path", async () => {
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara, O=Acme Tools"],
+      ["CN=Spark, O=Acme Tools"],
       "C:\\Temp\\SynaraSetup.exe",
       { info: vi.fn(), warn: vi.fn() },
       {
@@ -152,7 +152,7 @@ describe("electronUpdaterSecurity", () => {
             null,
             JSON.stringify({
               Status: 0,
-              SignerCertificate: { Subject: "CN=Synara, O=Acme Tools" },
+              SignerCertificate: { Subject: "CN=Spark, O=Acme Tools" },
             }),
             "",
           );
@@ -166,7 +166,7 @@ describe("electronUpdaterSecurity", () => {
 
   it("returns a mismatch summary for an unexpected publisher", async () => {
     const result = await verifyWindowsUpdateCodeSignature(
-      ["CN=Synara, O=Acme Tools"],
+      ["CN=Spark, O=Acme Tools"],
       "C:\\Temp\\SynaraSetup.exe",
       { info: vi.fn(), warn: vi.fn() },
       {
@@ -185,7 +185,7 @@ describe("electronUpdaterSecurity", () => {
       },
     );
 
-    expect(result).toContain("publisherNames: CN=Synara, O=Acme Tools");
+    expect(result).toContain("publisherNames: CN=Spark, O=Acme Tools");
     expect(result).toContain("Someone Else");
   });
 

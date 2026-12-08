@@ -383,7 +383,7 @@ function WorkspacePanel({
     >
       <iframe
         ref={bind}
-        title={`Synara workspace on ${host.hostName}`}
+        title={`Spark workspace on ${host.hostName}`}
         className="min-h-0 w-full flex-1 border-0"
         allow="clipboard-read; clipboard-write"
         // The bundled app needs its own storage and scripts. This isolates state, not security principals.

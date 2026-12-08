@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="./assets/prod/logo.svg" width="112" alt="Synara logo">
-  <h1>Synara</h1>
+  <img src="./assets/prod/logo.svg" width="112" alt="Spark logo">
+  <h1>Spark</h1>
   <p><strong>A focused workspace for coding agents.</strong><br>
   Projects, provider sessions, execution surfaces, and review tools in one local-first desktop application.</p>
   <p>
@@ -17,7 +17,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/prod/readme-workspace-light.png" width="1200" alt="Synara workspace with an agent conversation and pull request review side by side">
+  <img src="./assets/prod/readme-workspace-light.png" width="1200" alt="Spark workspace with an agent conversation and pull request review side by side">
 </p>
 
 <details open>
@@ -31,7 +31,7 @@
 | **Workspace tools**  | Changes, terminal, browser, files, editor, previews, and Git. |
 
 > [!NOTE]
-> Synara is early-stage software. APIs and interface details remain under active development.
+> Spark is early-stage software. APIs and interface details remain under active development.
 
 ## Capabilities
 
@@ -61,12 +61,12 @@ The tools surrounding an agent session remain available from the same task surfa
 Keep an active conversation alongside the surface it is changing. Split views, browser previews, and device previews make the result part of the working context.
 
 <p align="center">
-  <img src="./assets/prod/readme-split-view-dark.png" width="900" alt="Synara split view with an agent thread and iOS simulator preview">
+  <img src="./assets/prod/readme-split-view-dark.png" width="900" alt="Spark split view with an agent thread and iOS simulator preview">
 </p>
 
 ### 4. Provider-native integrations
 
-Synara connects to coding-agent runtimes that are installed and authenticated locally. The current development build includes the following integrations:
+Spark connects to coding-agent runtimes that are installed and authenticated locally. The current development build includes the following integrations:
 
 | Runtime         | Local integration                           |
 | --------------- | ------------------------------------------- |
@@ -100,7 +100,7 @@ See [External MCP integrations](./docs/external-mcp.md) for setup, pairing, proj
 Configure the shell to match the way you work with light and dark themes, typography controls, density preferences, and workspace settings.
 
 <p align="center">
-  <img src="./assets/prod/readme-appearance-dark.png" width="900" alt="Synara Appearance settings with theme, typography, and density controls">
+  <img src="./assets/prod/readme-appearance-dark.png" width="900" alt="Spark Appearance settings with theme, typography, and density controls">
 </p>
 
 ### Additional capabilities
@@ -125,7 +125,7 @@ Workspace Git features require [Git 2.29 or newer](https://github.com/git/git/bl
 
 ### Provider setup
 
-Synara uses the provider installations and subscriptions already configured on the local machine. Install and authenticate the runtime you intend to use before starting a session. For Codex sessions, follow the [Codex CLI setup](https://github.com/openai/codex).
+Spark uses the provider installations and subscriptions already configured on the local machine. Install and authenticate the runtime you intend to use before starting a session. For Codex sessions, follow the [Codex CLI setup](https://github.com/openai/codex).
 
 ### Run from source
 
@@ -156,8 +156,8 @@ the root `typecheck` command also ensures that patch is applied before checking.
 
 Bug fixes, reliability improvements, performance work, documentation, and maintenance changes are welcome.
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request. For a reproducible problem, [open an issue](https://github.com/Emanuele-web04/synara/issues/new/choose) with the Synara version, operating system, runtime, and relevant logs.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request. For a reproducible problem, [open an issue](https://github.com/Emanuele-web04/synara/issues/new/choose) with the Spark version, operating system, runtime, and relevant logs.
 
 ## License
 
-Synara is licensed under the [MIT License](./LICENSE).
+Spark is licensed under the [MIT License](./LICENSE).

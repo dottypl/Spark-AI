@@ -172,7 +172,7 @@ export const GENERATED_SETTINGS_SEARCH_ROWS: readonly GeneratedSettingsSearchRow
     target: "setting-app-icon",
     section: "appearance",
     title: "settings:appIcon",
-    description: "settings:chooseTheIconSynaraUsesInTheDockOr",
+    description: "settings:chooseTheIconSparkUsesInTheDockOr",
   },
   {
     target: "setting-use-custom-title-bar",
@@ -465,7 +465,7 @@ export const GENERATED_SETTINGS_SEARCH_ROWS: readonly GeneratedSettingsSearchRow
   {
     target: "setting-keep-synara-responsive",
     section: "providers",
-    title: "settings:keepSynaraResponsive",
+    title: "settings:keepSparkResponsive",
     description: "settings:giveAgentProcessesAndTheirCommandsAModeratelyLower",
   },
   {
@@ -478,7 +478,7 @@ export const GENERATED_SETTINGS_SEARCH_ROWS: readonly GeneratedSettingsSearchRow
     target: "setting-provider-updates",
     section: "providers",
     title: "settings:providerUpdates_providerUpdates",
-    description: "settings:reviewInstalledProviderToolsThatSynaraCanSafelyUpdate",
+    description: "settings:reviewInstalledProviderToolsThatSparkCanSafelyUpdate",
   },
   {
     target: "setting-resume-after-usage-limits",
@@ -495,8 +495,8 @@ export const GENERATED_SETTINGS_SEARCH_ROWS: readonly GeneratedSettingsSearchRow
   {
     target: "setting-synara-attribution",
     section: "models",
-    title: "settings:addSynaraAttribution",
-    description: "settings:addsCreatedWithSynaraToTheEndOfPullRequests",
+    title: "settings:addSparkAttribution",
+    description: "settings:addsCreatedWithSparkToTheEndOfPullRequests",
   },
   {
     target: "setting-git-writing-model",
@@ -538,12 +538,12 @@ export const GENERATED_SETTINGS_SEARCH_ROWS: readonly GeneratedSettingsSearchRow
     target: "setting-name",
     section: "integrations",
     title: "common:scripts_name",
-    description: "settings:howThisConnectionAppearsInSynaraWorksWithCodex",
+    description: "settings:howThisConnectionAppearsInSparkWorksWithCodex",
   },
   {
     target: "setting-access-all-of-synara",
     section: "integrations",
-    title: "settings:accessAllOfSynara",
+    title: "settings:accessAllOfSpark",
     description: "settings:theAgentCanDiscoverAndWorkInEveryProject",
   },
   {

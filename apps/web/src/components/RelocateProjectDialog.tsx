@@ -37,7 +37,7 @@ export function RelocateProjectDialog(props: {
     <RenameDialog
       open
       title={t("workspace:changeProjectPath")}
-      description={t("workspace:enterTheRestoredFolderSPathOnTheSynara")}
+      description={t("workspace:enterTheRestoredFolderSPathOnTheSpark")}
       initialValue={originalWorkspaceRoot}
       saveLabel={t("workspace:changePath")}
       onOpenChange={props.onOpenChange}

@@ -75,7 +75,7 @@ export function attachDesktopUpdateControl(
       send(request.id, { accepted: false, status: status(message) });
     if (!supported()) {
       refuse(
-        "Updates from iOS require the packaged Synara Desktop app on macOS with its updater enabled.",
+        "Updates from iOS require the packaged Spark Desktop app on macOS with its updater enabled.",
       );
       return;
     }
@@ -84,7 +84,7 @@ export function attachDesktopUpdateControl(
       return;
     }
     if (committed) {
-      refuse("Synara is already preparing to restart.");
+      refuse("Spark is already preparing to restart.");
       return;
     }
     if (request.action === "check" || request.action === "download") {
@@ -123,7 +123,7 @@ export function attachDesktopUpdateControl(
       send(request.id, {
         accepted: true,
         status: status(
-          "Synara will restart to install the update. This connection will disconnect.",
+          "Spark will restart to install the update. This connection will disconnect.",
         ),
         restartToken: ticket.token,
       });

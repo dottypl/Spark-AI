@@ -800,7 +800,7 @@ function withStudioProject(snapshot: OrchestrationReadModel): OrchestrationReadM
         id: STUDIO_PROJECT_ID,
         kind: "studio",
         title: "Studio",
-        workspaceRoot: "/Users/tester/Documents/Synara/Studio",
+        workspaceRoot: "/Users/tester/Documents/Spark/Studio",
         defaultModelSelection: {
           provider: "codex",
           model: "gpt-5",
@@ -3018,7 +3018,7 @@ describe("ChatView transcript geometry (full app)", () => {
         if (surface !== "hub discovery pending") return;
         nextFixture.welcome = {
           ...nextFixture.welcome,
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
         };
         const overview = createCoordinatorOverview(STUDIO_PROJECT_ID, THREAD_ID);
         nextFixture.projectAgentOverviews[STUDIO_PROJECT_ID] = overview;
@@ -3842,7 +3842,7 @@ describe("ChatView transcript geometry (full app)", () => {
           nextFixture.welcome = {
             ...nextFixture.welcome,
             homeDir: "/Users/tester",
-            chatWorkspaceRoot: "/Users/tester/Documents/Synara",
+            chatWorkspaceRoot: "/Users/tester/Documents/Spark",
           };
         },
       });
@@ -6485,7 +6485,7 @@ describe("ChatView transcript geometry (full app)", () => {
       const previousTop = scrollContainer.scrollTop;
       emitWsTransportState("connecting");
       await expect
-        .element(page.getByRole("status").filter({ hasText: "Reconnecting to Synara…" }), {
+        .element(page.getByRole("status").filter({ hasText: "Reconnecting to Spark…" }), {
           timeout: 4000,
         })
         .toBeVisible();
@@ -6493,7 +6493,7 @@ describe("ChatView transcript geometry (full app)", () => {
       expect(Math.abs(scrollContainer.scrollTop - previousTop)).toBeLessThanOrEqual(1);
       emitWsTransportState("open");
       await expect
-        .element(page.getByRole("status").filter({ hasText: "Reconnecting to Synara…" }))
+        .element(page.getByRole("status").filter({ hasText: "Reconnecting to Spark…" }))
         .not.toBeInTheDocument();
       await waitForLayout();
       expect(Math.abs(scrollContainer.scrollTop - previousTop)).toBeLessThanOrEqual(1);
@@ -11805,9 +11805,9 @@ describe("ChatView transcript geometry (full app)", () => {
           nextFixture.welcome = {
             ...nextFixture.welcome,
             homeDir: "/Users/tester",
-            chatWorkspaceRoot: "/Users/tester/Documents/Synara",
-            studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
-            groupsWorkspaceRoot: "/Users/tester/Documents/Synara/Groups",
+            chatWorkspaceRoot: "/Users/tester/Documents/Spark",
+            studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
+            groupsWorkspaceRoot: "/Users/tester/Documents/Spark/Groups",
           };
         },
       });
@@ -11930,7 +11930,7 @@ describe("ChatView transcript geometry (full app)", () => {
       configureFixture: (nextFixture) => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
         };
         nextFixture.projectAgentOverviews[STUDIO_PROJECT_ID] = createCoordinatorOverview(
           STUDIO_PROJECT_ID,
@@ -12031,8 +12031,8 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
         };
         nextFixture.projectAgentOverviews[STUDIO_PROJECT_ID] = createCoordinatorOverview(
           STUDIO_PROJECT_ID,
@@ -12108,8 +12108,8 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
           groupsWorkspaceRoot: "/Users/tester/Groups",
         };
       },
@@ -12147,7 +12147,7 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
         };
       },
     });
@@ -12232,7 +12232,7 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
         };
         nextFixture.gitBranchByCwd = {
           "/Users/tester": "home-main",
@@ -14545,8 +14545,8 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
         };
       },
     });
@@ -15731,7 +15731,7 @@ describe("ChatView transcript geometry (full app)", () => {
           nextFixture.welcome = {
             ...nextFixture.welcome,
             homeDir: "/Users/tester",
-            chatWorkspaceRoot: "/Users/tester/Documents/Synara",
+            chatWorkspaceRoot: "/Users/tester/Documents/Spark",
           };
         },
       });
@@ -15938,8 +15938,8 @@ describe("ChatView transcript geometry (full app)", () => {
         nextFixture.welcome = {
           ...nextFixture.welcome,
           homeDir: "/Users/tester",
-          chatWorkspaceRoot: "/Users/tester/Documents/Synara",
-          studioWorkspaceRoot: "/Users/tester/Documents/Synara/Studio",
+          chatWorkspaceRoot: "/Users/tester/Documents/Spark",
+          studioWorkspaceRoot: "/Users/tester/Documents/Spark/Studio",
         };
         nextFixture.serverConfig = {
           ...nextFixture.serverConfig,

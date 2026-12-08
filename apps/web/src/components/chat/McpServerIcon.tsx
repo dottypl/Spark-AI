@@ -1,6 +1,6 @@
 // FILE: McpServerIcon.tsx
 // Purpose: The leading icon of an MCP tool-call row: the connector's own icon (vendor mark
-//   or site favicon) for Synara connectors, the vendor mark for a server named after a known
+//   or site favicon) for Spark connectors, the vendor mark for a server named after a known
 //   brand (`stripe`, `notion`), and the generic MCP glyph otherwise.
 // Layer: Chat timeline UI
 // Exports: McpServerIcon

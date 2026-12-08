@@ -188,7 +188,7 @@ describe("CreateProjectDialog GitHub source", () => {
     expect(
       (page.getByRole("radio", { name: "GitHub" }).element() as HTMLButtonElement).disabled,
     ).toBe(true);
-    await expect.element(page.getByRole("status")).toHaveTextContent("Update the Synara server");
+    await expect.element(page.getByRole("status")).toHaveTextContent("Update the Spark server");
   });
 
   it("derives the clone folder from owner/repository and submits a parent directory", async () => {
@@ -456,7 +456,7 @@ describe("CreateProjectDialog connected-computer cloning", () => {
     await expect.element(page.getByRole("radio", { name: "GitHub" })).toBeDisabled();
     await expect
       .element(page.getByRole("status"))
-      .toHaveTextContent("Update Synara on the selected computer");
+      .toHaveTextContent("Update Spark on the selected computer");
   });
 
   it("reports remote clone errors and lets the user retry", async () => {

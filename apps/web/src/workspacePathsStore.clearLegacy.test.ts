@@ -40,7 +40,7 @@ describe("workspace path storage clearing", () => {
       JSON.stringify({
         state: {
           homeDir: "/Users/legacy",
-          chatWorkspaceRoot: "/Users/legacy/Documents/Synara",
+          chatWorkspaceRoot: "/Users/legacy/Documents/Spark",
         },
         version: 2,
       }),

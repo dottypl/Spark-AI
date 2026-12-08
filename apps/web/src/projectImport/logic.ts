@@ -84,7 +84,7 @@ export type ProjectImportView = "recent" | "all" | "archived";
 
 const PICK_ALL: ProjectImportPick = { all: true, keys: new Set() };
 
-/** A folder without conversations that is not in Synara yet: selecting it links the folder. */
+/** A folder without conversations that is not in Spark yet: selecting it links the folder. */
 export function isProjectImportLinkOnly(project: ProjectImportProject): boolean {
   return project.threadCount === 0 && project.existingProjectId === null;
 }

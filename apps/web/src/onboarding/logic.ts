@@ -191,7 +191,7 @@ export type ProviderSetupState =
   | "connected"
   | "needs-sign-in"
   | "not-installed"
-  /** The CLI is on this machine but Synara could not use it; the status says why. */
+  /** The CLI is on this machine but Spark could not use it; the status says why. */
   | "unavailable"
   | "detecting"
   | "check-failed"
@@ -216,7 +216,7 @@ export function classifyProviderSetup(input: {
     return input.status.installed === false ? "not-installed" : "unavailable";
   }
   // Providers whose auth is not probed report "unknown"; treat a detected binary as
-  // usable rather than nagging for a sign-in Synara cannot verify.
+  // usable rather than nagging for a sign-in Spark cannot verify.
   return input.status.authStatus === "unauthenticated" ? "needs-sign-in" : "connected";
 }
 

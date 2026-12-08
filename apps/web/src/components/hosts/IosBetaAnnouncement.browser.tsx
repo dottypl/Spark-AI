@@ -39,7 +39,7 @@ vi.mock("~/lib/hosts/executionContext", async (importOriginal) => ({
   }),
 }));
 
-const TITLE = "Introducing Synara for iPhone";
+const TITLE = "Introducing Spark for iPhone";
 const REMOTE_TITLE = "Introducing Remote Connections";
 const clients: QueryClient[] = [];
 const acknowledged = () =>

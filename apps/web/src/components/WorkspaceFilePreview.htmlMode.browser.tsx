@@ -196,7 +196,7 @@ it("shows a notice instead of rendering a truncated HTML file", async () => {
   }
 });
 
-it("shows a desktop-only notice when previewing HTML outside Synara desktop", async () => {
+it("shows a desktop-only notice when previewing HTML outside Spark desktop", async () => {
   const screen = await render(
     <HtmlFilePreview
       html={FILE_CONTENTS[FILE_A]!}
@@ -209,7 +209,7 @@ it("shows a desktop-only notice when previewing HTML outside Synara desktop", as
 
   try {
     await expect
-      .element(page.getByText("HTML preview is available in Synara desktop."))
+      .element(page.getByText("HTML preview is available in Spark desktop."))
       .toBeVisible();
     expect(queryHtmlPreviewFrame()).toBeNull();
   } finally {

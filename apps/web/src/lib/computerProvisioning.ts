@@ -94,7 +94,7 @@ export interface ComputerProvisionToast {
 
 /**
  * Raised as the call starts, because the call's visible effect is a macOS
- * dialog appearing over Synara and the user needs to know Synara asked for it.
+ * dialog appearing over Spark and the user needs to know Spark asked for it.
  *
  * The grants are named through `listComputerPermissions` rather than written
  * out, so this cannot drift out of the one fixed ordering every other surface

@@ -218,9 +218,9 @@ function releaseDependencies(entry: EditorModelEntry) {
 /**
  * Loads the models of other workspace files so the engine's peek views and
  * reference trees can show them from this document. Unsaved buffers are shown
- * as they are; clean files are re-read through Synara's file API so the peek
+ * as they are; clean files are re-read through Spark's file API so the peek
  * matches the disk state the language service located. The models stay held
- * until this document's last surface closes. Files Synara treats as read-only
+ * until this document's last surface closes. Files Spark treats as read-only
  * (truncated, symlinks, mixed line endings) are skipped.
  */
 export async function ensureEditorModels(

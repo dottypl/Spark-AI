@@ -1,5 +1,5 @@
 // FILE: SignInDialog.tsx
-// Purpose: "Sign in to Synara" modal — provider SSO through the
+// Purpose: "Sign in to Spark" modal — provider SSO through the
 // system browser (authorization code + PKCE with a loopback redirect,
 // server-brokered, deep-linked to Google/Apple/GitHub) and in-app email OTP:
 // the user enters their email, receives a 6-digit code, and enters it in the
@@ -340,7 +340,7 @@ export function SignInPanel({ onSignedIn, onDismiss, variant = "dialog" }: SignI
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2.5 pb-1">
           <img src="/app-icons/dark.png" alt="" className="size-7 shrink-0" draggable={false} />
-          <SignInPanelTitle variant={variant}>Sign in to Synara</SignInPanelTitle>
+          <SignInPanelTitle variant={variant}>Sign in to Spark</SignInPanelTitle>
         </div>
         {ssoWaiting ?? (
           <>
@@ -422,7 +422,7 @@ export function SignInPanel({ onSignedIn, onDismiss, variant = "dialog" }: SignI
       <SignInOrbit />
       <div className="flex flex-col gap-4 px-6 pb-5">
         <div className="flex flex-col items-center gap-1.5 pb-1 text-center">
-          <SignInPanelTitle variant={variant}>Sign in to Synara</SignInPanelTitle>
+          <SignInPanelTitle variant={variant}>Sign in to Spark</SignInPanelTitle>
           <p className="text-ui leading-snug text-muted-foreground">
             Your profile and workspace, on every device.
           </p>

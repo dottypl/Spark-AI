@@ -66,7 +66,7 @@ async function renderWith(access: Access, ui: ReactNode) {
 
 const thread = ThreadId.makeUnsafe("chat-locked");
 
-describe("design canvas without Synara Pro", () => {
+describe("design canvas without Spark Pro", () => {
   beforeEach(() => {
     navigate.mockReset();
     native.canvas.onEvent.mockClear();
@@ -89,7 +89,7 @@ describe("design canvas without Synara Pro", () => {
     );
     try {
       await expect
-        .element(page.getByText("Synara Design is part of Synara Alto (Pro)"))
+        .element(page.getByText("Spark Design is part of Spark Alto (Pro)"))
         .toBeVisible();
       expect(document.querySelector("[data-canvas-pro-locked]")).toBeTruthy();
       // Nothing of the canvas mounts or asks the host for data.
@@ -147,7 +147,7 @@ describe("design canvas without Synara Pro", () => {
     );
     try {
       await expect.element(page.getByText("Landing page")).toBeVisible();
-      await expect.element(page.getByText("Requires Synara Alto (Pro)")).toBeVisible();
+      await expect.element(page.getByText("Requires Spark Alto (Pro)")).toBeVisible();
       expect(native.canvas.get).not.toHaveBeenCalled();
       await userEvent.click(page.getByRole("button", { name: "Open", exact: true }));
       const pane = selectRightDockState(thread)(useRightDockStore.getState()).panes.find(
@@ -166,7 +166,7 @@ describe("design canvas without Synara Pro", () => {
     );
     try {
       await expect
-        .element(page.getByText("Synara Design is part of Synara Alto (Pro)"))
+        .element(page.getByText("Spark Design is part of Spark Alto (Pro)"))
         .toBeVisible();
       await userEvent.click(page.getByRole("button", { name: "Close panel" }));
       expect(

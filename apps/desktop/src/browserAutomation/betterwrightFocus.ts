@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { WebContents } from "electron";
 
-/** The manager only leases guests attached to Synara's trusted owning renderer. */
+/** The manager only leases guests attached to Spark's trusted owning renderer. */
 export async function withRendererGuestFocus<T>(
   contents: WebContents,
   operation: () => Promise<T>,

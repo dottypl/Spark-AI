@@ -18,7 +18,7 @@ export async function runCancellationFixture(
   // local broker — backend.stopInput() sends the same `stop` method over the
   // socket, exercising the identical cancellation wire path.
   const stop = () => (host ? host.stop() : backend.stopInput());
-  const title = `Synara Cua Fixture ${process.pid} C`;
+  const title = `Spark Cua Fixture ${process.pid} C`;
   const channel = `fixture-cancel-${randomUUID()}`;
   const window = new BrowserWindow({
     title,
@@ -172,7 +172,7 @@ export async function runCancellationFixture(
       outcome: keyOutcome,
     });
 
-    // Key-vocabulary probe: three names admitted only through Synara-side
+    // Key-vocabulary probe: three names admitted only through Spark-side
     // spelling aliases (page_up/pagedown→driver pageup/pagedown, shift_l→the
     // generic shift code) must still produce real balanced key transitions in
     // the owned window. caps_lock is deliberately absent — macOS reports the

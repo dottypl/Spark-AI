@@ -119,8 +119,8 @@ export function persistLinuxAppIcon(input: {
   return changed;
 }
 
-/** Marks the AppImage entry as Synara's own, so it is the only entry Synara rewrites or removes. */
-const APPIMAGE_ENTRY_MARKER_KEY = "X-Synara-AppImage-Entry";
+/** Marks the AppImage entry as Spark's own, so it is the only entry Spark rewrites or removes. */
+const APPIMAGE_ENTRY_MARKER_KEY = "X-Spark-AppImage-Entry";
 
 export type LinuxAppImageDesktopEntryResult =
   | { readonly status: "written" | "unchanged" | "removed"; readonly path: string }
@@ -134,9 +134,9 @@ export type LinuxAppImageDesktopEntryResult =
  * window's app_id and draws a generic icon. Write a hidden entry for this flavor into the
  * data home: same file name, `Icon=` and `StartupWMClass` as the packaged entry, `NoDisplay`
  * so no menu launcher appears. `resolveLinuxDesktopIconName` then finds it and the icon is
- * installed under that name. An entry Synara did not write, a user entry claiming the same
+ * installed under that name. An entry Spark did not write, a user entry claiming the same
  * window class (Gear Lever, AppImageLauncher) or the AppImageKit opt-out file always wins;
- * Synara then removes only its own entry.
+ * Spark then removes only its own entry.
  */
 export function syncLinuxAppImageDesktopEntry(input: {
   readonly env: NodeJS.ProcessEnv;
@@ -149,7 +149,7 @@ export function syncLinuxAppImageDesktopEntry(input: {
   if (!appImage || !appDir || !Path.isAbsolute(appImage) || !Path.isAbsolute(appDir)) {
     return { status: "skipped", reason: "not-appimage" };
   }
-  // An inherited APPIMAGE (Synara started from another AppImage's terminal) names another app.
+  // An inherited APPIMAGE (Spark started from another AppImage's terminal) names another app.
   const execRelative = Path.relative(appDir, input.execPath);
   if (execRelative === "" || execRelative.startsWith("..") || Path.isAbsolute(execRelative)) {
     return { status: "skipped", reason: "not-appimage" };

@@ -192,7 +192,7 @@ export function useSettingsRestoreDefaults({
       ? ["settings:changed_providerUpdateChecks"]
       : []),
     ...(settings.lowerProviderProcessPriority !== defaults.lowerProviderProcessPriority
-      ? ["settings:keepSynaraResponsive"]
+      ? ["settings:keepSparkResponsive"]
       : []),
     ...(defaultDiffRenderMode !== DEFAULT_DIFF_RENDER_MODE ? ["settings:diffLayout"] : []),
     ...(settings.diffWordWrap !== defaults.diffWordWrap
@@ -222,7 +222,7 @@ export function useSettingsRestoreDefaults({
       ? ["settings:sourceControlWritingStyle"]
       : []),
     ...(settings.gitAttributionEnabled !== defaults.gitAttributionEnabled
-      ? ["settings:addSynaraAttribution"]
+      ? ["settings:addSparkAttribution"]
       : []),
     ...(settings.customCodexModels.length > 0 ||
     settings.customClaudeModels.length > 0 ||

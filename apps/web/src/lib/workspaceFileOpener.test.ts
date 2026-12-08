@@ -85,7 +85,7 @@ describe("resolveWorkspaceFileOpenTarget", () => {
     );
   });
 
-  it("maps Synara public asset URLs to their workspace files", () => {
+  it("maps Spark public asset URLs to their workspace files", () => {
     expect(
       resolveWorkspaceFileOpenTarget("/central-icons-reversed/magnifying-glass.svg", "/repo/app"),
     ).toBe("apps/web/public/central-icons-reversed/magnifying-glass.svg");

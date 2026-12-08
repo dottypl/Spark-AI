@@ -186,7 +186,7 @@ export function GitHubIssueDetailPanel({
             commentCount={detail.commentCount}
           >
             {isGitLab ? (
-              // Read-only: GitLab comments are neither loaded nor posted from Synara.
+              // Read-only: GitLab comments are neither loaded nor posted from Spark.
               <PullRequestWarningNote>
                 {t("git:gitLabIssueCommentsInGitLab")}
               </PullRequestWarningNote>

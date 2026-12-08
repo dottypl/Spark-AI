@@ -49,7 +49,7 @@ export function ProjectImportProjectRow(props: {
   readonly selected: number;
   readonly scope: ProjectImportScope;
   readonly completed: ReadonlySet<string>;
-  /** Name of the Synara project this one adds to, when it exists. */
+  /** Name of the Spark project this one adds to, when it exists. */
   readonly existingProjectName: string | null;
   readonly relinkedRoot: string | undefined;
   readonly disabled: boolean;

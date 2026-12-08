@@ -169,7 +169,7 @@ const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const THEME_SHARE_PREFIX = "codex-theme-v1:";
 const CONTRAST_CURVE_BELOW_BASELINE = 0.7;
 const CONTRAST_CURVE_ABOVE_BASELINE = 2;
-// Keep Codex's original curve anchors even though Synara presets start at zero.
+// Keep Codex's original curve anchors even though Spark presets start at zero.
 // This makes the new default render exactly like manually moving the old slider to zero.
 const CONTRAST_CURVE_BASELINE: Record<ThemeVariant, number> = {
   dark: 60,
@@ -227,7 +227,7 @@ const CODE_THEME_SEED_PATCH_METADATA: Partial<
     light: { contrast: true, fonts: { code: true, ui: true }, opaqueWindows: true },
   },
   synara: {
-    // Selecting Synara explicitly applies the complete Codex-based preset, including
+    // Selecting Spark explicitly applies the complete Codex-based preset, including
     // its native fonts and translucent material, rather than retaining Linear's style.
     dark: { contrast: true, fonts: { code: true, ui: true }, opaqueWindows: true },
     light: { contrast: true, fonts: { code: true, ui: true }, opaqueWindows: true },
@@ -241,7 +241,7 @@ export const CODE_THEME_OPTIONS: readonly CodeThemeOption[] = [
   { id: "ayu", label: "Ayu", variants: ["dark"] },
   { id: "catppuccin", label: "Catppuccin", variants: ["light", "dark"] },
   { id: "codex", label: "Codex", variants: ["light", "dark"] },
-  { id: "synara", label: "Synara", variants: ["light", "dark"] },
+  { id: "synara", label: "Spark", variants: ["light", "dark"] },
   { id: "dracula", label: "Dracula", variants: ["dark"] },
   { id: "everforest", label: "Everforest", variants: ["light", "dark"] },
   { id: "github", label: "GitHub", variants: ["light", "dark"] },
@@ -473,7 +473,7 @@ function hasStoredCustomUiFont(state: Record<string, unknown>): boolean {
 
 export function normalizeThemeState(value: unknown): ThemeState {
   // Missing fields in an existing store keep the old Codex defaults. Only a missing
-  // store or an explicit reset opts into the new Synara defaults.
+  // store or an explicit reset opts into the new Spark defaults.
   const state = isRecord(value) ? value : {};
   const codeThemeIds = isRecord(state.codeThemeIds) ? state.codeThemeIds : {};
   const chromeThemes = isRecord(state.chromeThemes) ? state.chromeThemes : {};

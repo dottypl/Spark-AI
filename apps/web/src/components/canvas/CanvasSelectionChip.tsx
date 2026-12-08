@@ -146,7 +146,7 @@ const isRemoveButton = (target: EventTarget) =>
 export function CanvasSelectionCard({ card }: { card: CanvasSelectionCardData }) {
   const { t } = useTranslation();
   const anchor = useRef<HTMLSpanElement>(null);
-  // The remove button names what it does on hover, like Synara's other icon controls.
+  // The remove button names what it does on hover, like Spark's other icon controls.
   const [removeHint, setRemoveHint] = useState(false);
   const removeLabel = t("workspace:canvasSelectionRemove");
   return (

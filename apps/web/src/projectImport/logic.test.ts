@@ -45,7 +45,7 @@ function thread(
 
 const project: ProjectImportProject = {
   key: "folder:/code/synara",
-  title: "Synara",
+  title: "Spark",
   workspaceRoot: "/code/synara",
   directoryExists: true,
   existingProjectId: ProjectId.makeUnsafe("existing"),
@@ -211,10 +211,10 @@ describe("project import selection", () => {
       visibleProjectImports([project, older], { ...options, ...overrides }).map(
         (entry) => entry.title,
       );
-    expect(titles({})).toEqual(["Synara", "Older tool"]);
-    expect(titles({ view: "recent" })).toEqual(["Synara"]);
-    expect(titles({ view: "archived" })).toEqual(["Synara"]);
-    expect(titles({ sources: new Set(["codex"]) })).toEqual(["Synara"]);
+    expect(titles({})).toEqual(["Spark", "Older tool"]);
+    expect(titles({ view: "recent" })).toEqual(["Spark"]);
+    expect(titles({ view: "archived" })).toEqual(["Spark"]);
+    expect(titles({ sources: new Set(["codex"]) })).toEqual(["Spark"]);
     expect(titles({ query: "/CODE/older" })).toEqual(["Older tool"]);
     expect(titles({ matchedProjectKeys: new Set(["older"]) })).toEqual(["Older tool"]);
   });

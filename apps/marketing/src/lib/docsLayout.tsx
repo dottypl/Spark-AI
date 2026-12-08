@@ -20,7 +20,7 @@ export function docsLayoutOptions(): BaseLayoutProps {
             height={22}
             className="rounded-[5px] border border-[var(--divide)]"
           />
-          Synara
+          Spark
           <span className="rounded-full border border-[var(--divide)] px-2 py-px text-[11px] font-medium tracking-normal text-[var(--text-tertiary)]">
             Docs
           </span>

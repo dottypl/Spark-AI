@@ -46,9 +46,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!handle) return {};
   const profile = await fetchPublicProfile(handle).catch(() => null);
   if (!profile) return {};
-  const description = `${formatCompact(profile.lifetimeTokens)} tokens · ${formatCompact(profile.lifetimePrompts)} prompts on Synara`;
+  const description = `${formatCompact(profile.lifetimeTokens)} tokens · ${formatCompact(profile.lifetimePrompts)} prompts on Spark`;
   return {
-    title: `${profile.displayName} (@${profile.handle}) · Synara`,
+    title: `${profile.displayName} (@${profile.handle}) · Spark`,
     description,
     openGraph: {
       title: `${profile.displayName} (@${profile.handle})`,
@@ -121,7 +121,7 @@ export default async function ProfilePage({ params }: Params) {
               </div>
               <ShareProfileButton
                 handle={profile.handle}
-                title={`${profile.displayName} on Synara`}
+                title={`${profile.displayName} on Spark`}
               />
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:hidden">

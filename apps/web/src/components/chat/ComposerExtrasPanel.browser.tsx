@@ -41,7 +41,7 @@ const READY_STATE: DesktopAppSnapState = {
   inputMonitoringPermission: "granted",
   screenRecordingPermission: "granted",
   message: null,
-  appDisplayName: "Synara",
+  appDisplayName: "Spark",
 };
 
 const CAPTURE: DesktopAppSnapCapture = {

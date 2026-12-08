@@ -10,7 +10,7 @@ anything. Every step can be done by an agent except the ones marked
 
 ## What this is
 
-This repo is the Cloudflare Worker behind Synara Beta diagnostics. Beta builds
+This repo is the Cloudflare Worker behind Spark Beta diagnostics. Beta builds
 send crash and error reports to it; it stores them and serves a private
 dashboard.
 
@@ -20,17 +20,17 @@ dashboard.
 - **Secrets:** `DASHBOARD_PASSWORD`, optional `DASHBOARD_PASSWORD_2`,
   `DASHBOARD_SESSION_KEY`. Write-only in Cloudflare; they cannot be copied, only
   set again.
-- **Client side** lives in the Synara repo: `apps/desktop/src/betaDiagnostics.ts`
+- **Client side** lives in the Spark repo: `apps/desktop/src/betaDiagnostics.ts`
   (hardcoded endpoint) and `docs/diagnostics.md` (privacy notice).
 
 ## State as of 2026-09-28 (verified)
 
-- Everything runs in Cloudflare account **Synara**
+- Everything runs in Cloudflare account **Spark**
   (`9f9caeb268766deda99bc580c775d50c`), owned by Kartik. Emanuele is a Super
   Administrator there as `manu.development.app@gmail.com`.
 - **Kartik may rename that account to "Vex" at any time** and reuse it for his
   own projects. Same account ID, same data, same URL: renaming changes only
-  the display name. If you see "Vex" instead of "Synara" in `wrangler whoami`,
+  the display name. If you see "Vex" instead of "Spark" in `wrangler whoami`,
   it is the same OLD account. Until Part B is done, Kartik keeps the worker,
   D1 database, and R2 bucket named `synara-beta-diagnostics` /
   `synara-beta-crash-dumps` untouched and keeps you as a member.
@@ -39,9 +39,9 @@ dashboard.
 - Data: about 1,300 events, 30 usage rows, 1 R2 object (a 2 KB smoke-test dump).
   DB size under 1 MB.
 - **Retention: nothing is deleted.** No cron, no R2 expiry rule. This was a
-  deliberate decision; keep it that way. The privacy notice in the Synara repo
+  deliberate decision; keep it that way. The privacy notice in the Spark repo
   says so (Emanuele-web04/synara#1373).
-- The Synara account also holds Kartik's own experiments (`synara-cloud-agent`,
+- The Spark account also holds Kartik's own experiments (`synara-cloud-agent`,
   `trace`, their D1 and R2). They are **not** part of the handoff. Do not touch them.
 - Zero Trust is enabled on that account but no Access apps exist. The worker
   can verify Cloudflare Access JWTs (`TEAM_DOMAIN`, `POLICY_AUD`,
@@ -73,7 +73,7 @@ dashboard.
 
 1. Domain moves to Cloudflare (Part A).
 2. Data and worker move (Part B).
-3. Synara app points at the new URL and a Beta ships (Part C).
+3. Spark app points at the new URL and a Beta ships (Part C).
 4. Kartik cleans up his side (Part D).
 
 Do not skip ahead. Part B step 5 needs the domain live, and Part D needs Part C.
@@ -232,7 +232,7 @@ CLOUDFLARE_ACCOUNT_ID=$OLD npx wrangler rollback <version-id>
 After step 5, fix forward on NEW; the old D1 still has everything up to the
 freeze.
 
-## Part C: point Synara at the new URL
+## Part C: point Spark at the new URL
 
 In `Emanuele-web04/synara`:
 
@@ -287,5 +287,5 @@ verified: whether the rate-limit bindings (`[[ratelimits]]`) deploy on Free. If
 - [ ] Old URL returns `{"accepted":0,"received":0}` for an empty POST
 - [ ] Fresh events arrive on the new dashboard
 - [ ] `wrangler.toml` and `README.md` committed; local `export/` deleted
-- [ ] Synara endpoint changed and a Beta shipped
+- [ ] Spark endpoint changed and a Beta shipped
 - [ ] Kartik: account renamed, membership removed, repo transferred

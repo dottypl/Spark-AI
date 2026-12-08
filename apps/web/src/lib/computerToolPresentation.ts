@@ -5,7 +5,7 @@
 // Exports: COMPUTER_TOOL_TITLES, isComputerToolName, describeComputerToolCall
 //
 // Every browser tool has a curated presentation and every computer tool had
-// none, so an approval for the most consequential thing Synara can do — moving a
+// none, so an approval for the most consequential thing Spark can do — moving a
 // pointer on the user's own machine — read
 // `mcp__synara__computer_click  x 812  y 344`, which is the raw wire call. The
 // decision the user is being asked to make is "click *what*", and the answer is

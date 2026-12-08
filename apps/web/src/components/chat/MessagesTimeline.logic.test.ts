@@ -356,7 +356,7 @@ describe("computeStableMessagesTimelineRows", () => {
     [
       "automation card fields are added",
       { label: "Created automation", tone: "info" },
-      { automation: { id: "automation-7", name: "Watch Synara PR 231", cadenceLabel: "Every 5m" } },
+      { automation: { id: "automation-7", name: "Watch Spark PR 231", cadenceLabel: "Every 5m" } },
     ],
   ] as const)("replaces work rows when %s", (_case, base, patch) => {
     const firstRow = {

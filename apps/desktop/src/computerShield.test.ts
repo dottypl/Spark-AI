@@ -92,11 +92,11 @@ describe("ComputerShield", () => {
   it("engages on first use and confirms before resolving", async () => {
     const f = await fixture();
     await f.shield.engage(
-      { shieldId: "shield-1", frame: FRAME, windowId: 42, pid: 7, label: "Synara activating Calc" },
+      { shieldId: "shield-1", frame: FRAME, windowId: 42, pid: 7, label: "Spark activating Calc" },
       TASK,
     );
     const lines = (await f.commands()).map((row) => row.line);
-    expect(lines).toEqual(["engage shield-1 100 50 400 300 Synara activating Calc"]);
+    expect(lines).toEqual(["engage shield-1 100 50 400 300 Spark activating Calc"]);
   });
 
   it("releases a live shield by id", async () => {

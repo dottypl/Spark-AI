@@ -31,8 +31,8 @@ const actions: SidebarSearchAction[] = [
   },
   {
     id: "feedback",
-    label: "Feedback Synara",
-    description: "Send feedback or report an issue to the Synara team.",
+    label: "Feedback Spark",
+    description: "Send feedback or report an issue to the Spark team.",
     keywords: ["feedback", "bug", "issue", "report", "support"],
   },
   {

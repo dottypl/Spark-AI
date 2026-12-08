@@ -209,7 +209,7 @@ it.skipIf(!origin)(
       { name: "synara_put_canvas_view", arguments: { workId, pageId, frame: landing } },
       { name: "synara_put_canvas_view", arguments: { workId, pageId, frame: hostile } },
     ]);
-    expect(created[1]!.body.result.content[0]!.text).toContain("Synara Design design guide");
+    expect(created[1]!.body.result.content[0]!.text).toContain("Spark Design design guide");
     const put = json(created[3]!);
     expect(put.dropped.join("\n")).toContain(":hover");
     let work = await readWork(workId);
@@ -276,7 +276,7 @@ it.skipIf(!origin)(
       expect(isolation.links).toBe(0);
       expect(isolation.overlayWithinFrame).toBe(true);
       expect(isolation.outsideIsDesign).toBe(false);
-      // var(--background) from the design must not resolve to Synara's theme value.
+      // var(--background) from the design must not resolve to Spark's theme value.
       expect(isolation.paragraphColor).toBe("rgb(0, 0, 0)");
       expect(isolation.hostBackgroundVar).not.toBe("");
 
@@ -760,7 +760,7 @@ it.skipIf(!origin)(
       const treeBefore = treeOf(edited[1]!);
       const treeAfter = treeOf(edited[5]!);
       expect(treeBefore).toContain("revision 2, 12 layers");
-      expect(treeBefore).toContain("measured by an open Synara window");
+      expect(treeBefore).toContain("measured by an open Spark window");
       expect(treeBefore).toMatch(new RegExp(`button "Primary" ${primary.id} \\d+×\\d+`));
       expect(treeAfter).toContain("revision 3, 12 layers");
       // Same layers, IDs, order, parents and measured sizes: only the revision moved.

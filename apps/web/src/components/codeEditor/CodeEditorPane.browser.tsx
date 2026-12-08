@@ -1,4 +1,4 @@
-// The editable surface inside Synara: shared buffers, history, layout changes, and the native pickers.
+// The editable surface inside Spark: shared buffers, history, layout changes, and the native pickers.
 import "../../index.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useAppTypography } from "../../hooks/useAppTypography";
@@ -391,7 +391,7 @@ it("retains the same diff model, buffer and undo stack when switching split/unif
   await view.unmount();
 });
 
-it("opens Synara's native command picker without a workbench or second navigation", async () => {
+it("opens Spark's native command picker without a workbench or second navigation", async () => {
   const view = await mount();
   await ready();
   await userEvent.keyboard("{F1}");
@@ -511,7 +511,7 @@ it("collapses a long unchanged diff region behind a bar", async () => {
   client.clear();
 });
 
-it("goes to a typed line from Synara's picker and restores the viewport on cancel", async () => {
+it("goes to a typed line from Spark's picker and restores the viewport on cancel", async () => {
   const view = await mount(false, "const first = 1;\nconst second = 2;\nconst third = 3;\n");
   const editor = await ready();
   editor.setPosition({ lineNumber: 1, column: 1 });

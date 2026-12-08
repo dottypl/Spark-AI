@@ -15,12 +15,12 @@ describe("isGroupContainerProject when Hubs is disabled", () => {
     const project = {
       id: "project-group" as ProjectId,
       kind: "group",
-      cwd: "/Users/tester/Documents/Synara/Groups/release",
+      cwd: "/Users/tester/Documents/Spark/Groups/release",
     } as unknown as Project;
     expect(
       isGroupContainerProject(project, {
         homeDir: "/Users/tester",
-        groupsWorkspaceRoot: "/Users/tester/Documents/Synara/Groups",
+        groupsWorkspaceRoot: "/Users/tester/Documents/Spark/Groups",
       }),
     ).toBe(false);
   });

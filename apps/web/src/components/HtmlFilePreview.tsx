@@ -1,6 +1,6 @@
 // FILE: HtmlFilePreview.tsx
 // Purpose: Sandboxed rendered preview for standalone workspace HTML files inside
-//          WorkspaceFilePreview, reusing Synara's opaque-origin srcdoc + CSP model.
+//          WorkspaceFilePreview, reusing Spark's opaque-origin srcdoc + CSP model.
 // Layer: Web file-preview UI
 // Exports: HtmlFilePreview
 

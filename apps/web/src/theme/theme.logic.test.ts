@@ -28,7 +28,7 @@ const PROVIDED_THEME_STRING =
   'codex-theme-v1:{"codeThemeId":"linear","theme":{"accent":"#606acc","contrast":30,"fonts":{"code":"\\"Jetbrains Mono\\"","ui":"Inter"},"ink":"#e3e4e6","opaqueWindows":true,"semanticColors":{"diffAdded":"#69c967","diffRemoved":"#ff7e78","skill":"#c2a1ff"},"surface":"#0f0f11"},"variant":"dark"}';
 
 describe("parseStoredThemeState", () => {
-  it.each([null, undefined, ""])("uses Synara for an absent stored theme (%j)", (raw) => {
+  it.each([null, undefined, ""])("uses Spark for an absent stored theme (%j)", (raw) => {
     const state = parseStoredThemeState(raw);
     expect(state.codeThemeIds).toEqual({ dark: "synara", light: "synara" });
     expect(state.chromeThemes.dark.accent).toBe("#f2612d");
@@ -76,7 +76,7 @@ describe("parseStoredThemeState", () => {
     },
   );
 
-  it("resets only the selected variant to Synara when explicitly requested", () => {
+  it("resets only the selected variant to Spark when explicitly requested", () => {
     const saved = parseStoredThemeState("dark");
     const reset = resetThemeVariant(saved, "dark");
     expect(reset.codeThemeIds).toEqual({ dark: "synara", light: "codex" });

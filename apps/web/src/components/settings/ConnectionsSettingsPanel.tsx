@@ -143,9 +143,9 @@ function ConnectionsSsh() {
         title="Port forwarding"
         description={
           <>
-            Start Synara on the remote machine with{" "}
+            Start Spark on the remote machine with{" "}
             <code className="font-mono text-ui-sm text-foreground">--ssh-forward-port</code>, then
-            forward that port over SSH. Synara does not set up SSH keys or routes for you.
+            forward that port over SSH. Spark does not set up SSH keys or routes for you.
           </>
         }
       />

@@ -10,7 +10,7 @@ import {
 } from "./externalMcpSetup";
 
 const stdio = {
-  command: "/Applications/Synara.app/Contents/MacOS/Synara",
+  command: "/Applications/Spark.app/Contents/MacOS/Spark",
   args: [
     "server.js",
     "mcp",
@@ -18,7 +18,7 @@ const stdio = {
     "--integration",
     "mcp_int_example",
     "--home-dir",
-    "/tmp/Synara home",
+    "/tmp/Spark home",
   ],
   env: { ELECTRON_RUN_AS_NODE: "1" },
 };
@@ -29,10 +29,10 @@ describe("external MCP guided setup", () => {
     const claude = buildExternalMcpClientConfiguration("claudeCode", stdio);
 
     expect(codex.value).toBe(
-      `codex mcp add ${EXTERNAL_MCP_SERVER_NAME} --env ELECTRON_RUN_AS_NODE=1 -- /Applications/Synara.app/Contents/MacOS/Synara server.js mcp serve --integration mcp_int_example --home-dir '/tmp/Synara home'`,
+      `codex mcp add ${EXTERNAL_MCP_SERVER_NAME} --env ELECTRON_RUN_AS_NODE=1 -- /Applications/Spark.app/Contents/MacOS/Spark server.js mcp serve --integration mcp_int_example --home-dir '/tmp/Spark home'`,
     );
     expect(claude.value).toBe(
-      `claude mcp add --scope user ${EXTERNAL_MCP_SERVER_NAME} -e ELECTRON_RUN_AS_NODE=1 -- /Applications/Synara.app/Contents/MacOS/Synara server.js mcp serve --integration mcp_int_example --home-dir '/tmp/Synara home'`,
+      `claude mcp add --scope user ${EXTERNAL_MCP_SERVER_NAME} -e ELECTRON_RUN_AS_NODE=1 -- /Applications/Spark.app/Contents/MacOS/Spark server.js mcp serve --integration mcp_int_example --home-dir '/tmp/Spark home'`,
     );
     expect(codex.value).not.toContain("mcp add synara ");
     expect(claude.value).not.toContain(" user synara ");
@@ -53,15 +53,15 @@ describe("external MCP guided setup", () => {
   it("builds terminal commands for PowerShell on Windows", () => {
     const codex = buildExternalMcpClientConfiguration("codex", stdio, "Win32");
     expect(codex.value).toBe(
-      `& 'codex' 'mcp' 'add' '${EXTERNAL_MCP_SERVER_NAME}' '--env' 'ELECTRON_RUN_AS_NODE=1' '--' '/Applications/Synara.app/Contents/MacOS/Synara' 'server.js' 'mcp' 'serve' '--integration' 'mcp_int_example' '--home-dir' '/tmp/Synara home'`,
+      `& 'codex' 'mcp' 'add' '${EXTERNAL_MCP_SERVER_NAME}' '--env' 'ELECTRON_RUN_AS_NODE=1' '--' '/Applications/Spark.app/Contents/MacOS/Spark' 'server.js' 'mcp' 'serve' '--integration' 'mcp_int_example' '--home-dir' '/tmp/Spark home'`,
     );
     expect(codex.instruction).toContain("PowerShell");
   });
 
   it("builds a project-specific prompt without exposing implementation identifiers", () => {
-    const prompt = buildExternalMcpExamplePrompt("Synara app");
+    const prompt = buildExternalMcpExamplePrompt("Spark app");
 
-    expect(prompt).toContain('project named "Synara app"');
+    expect(prompt).toContain('project named "Spark app"');
     expect(prompt).toContain("managed worktree");
     expect(prompt).toContain("approval-required");
     expect(prompt).not.toContain("projectId");

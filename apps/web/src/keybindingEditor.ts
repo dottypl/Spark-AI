@@ -368,7 +368,7 @@ function collidingRules(
 
 /**
  * Why the first of `candidates` that lands on a fixed chord cannot have it: text
- * editing, the system, or one of Synara's own shortcuts takes that key first.
+ * editing, the system, or one of Spark's own shortcuts takes that key first.
  */
 function fixedShortcutReason(
   source: ShortcutEditorSource,

@@ -1,7 +1,7 @@
 // FILE: opengraph-image.tsx
 // Purpose: The social link preview for /@handle — the in-app ShareCard's design
 // (apps/web/src/components/profile/ShareCard.tsx) recomposed at 1200×630 with
-// next/og. Same white card, slate ink, identity header with the Synara brand on
+// next/og. Same white card, slate ink, identity header with the Spark brand on
 // the right, a trailing ~26-week heatmap strip, and a four-column stat row.
 // Unknown/private handles get a generic brand card, indistinguishable from one
 // another by design (like the page's 404).
@@ -15,7 +15,7 @@ import { fetchPublicProfile, type PublicProfile } from "../../lib/publicProfile"
 import { handleFromParam } from "../../lib/handleParam";
 import { drawableAvatar } from "../../lib/imageAvatar";
 
-export const alt = "Synara profile";
+export const alt = "Spark profile";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,7 +56,7 @@ function BrandCluster() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
       <SynaraMark edge={40} />
-      <span style={{ fontSize: 34, color: "#475569", letterSpacing: "-0.02em" }}>Synara</span>
+      <span style={{ fontSize: 34, color: "#475569", letterSpacing: "-0.02em" }}>Spark</span>
     </div>
   );
 }
@@ -76,7 +76,7 @@ function genericCard() {
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
         <SynaraMark edge={72} />
-        <span style={{ fontSize: 64, color: INK, letterSpacing: "-0.02em" }}>Synara</span>
+        <span style={{ fontSize: 64, color: INK, letterSpacing: "-0.02em" }}>Spark</span>
       </div>
     </div>,
     { ...size, headers: { "Cache-Control": "private, no-store" } },

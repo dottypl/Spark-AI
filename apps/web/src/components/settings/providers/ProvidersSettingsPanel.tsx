@@ -517,13 +517,13 @@ export function ProvidersSettingsPanel({
       <SettingsSection title="settings:performance">
         <SettingsRow
           id="setting-keep-synara-responsive"
-          title="settings:keepSynaraResponsive"
+          title="settings:keepSparkResponsive"
           description="settings:giveAgentProcessesAndTheirCommandsAModeratelyLower"
           status="Applies to newly launched agent processes. Restart existing sessions to apply consistently."
           resetAction={
             settings.lowerProviderProcessPriority !== defaults.lowerProviderProcessPriority ? (
               <SettingResetButton
-                label={t("settings:keepSynaraResponsive")}
+                label={t("settings:keepSparkResponsive")}
                 onClick={() =>
                   updateSettings({
                     lowerProviderProcessPriority: defaults.lowerProviderProcessPriority,
@@ -538,7 +538,7 @@ export function ProvidersSettingsPanel({
               onCheckedChange={(checked) =>
                 updateSettings({ lowerProviderProcessPriority: Boolean(checked) })
               }
-              aria-label={t("settings:keepSynaraResponsive")}
+              aria-label={t("settings:keepSparkResponsive")}
             />
           }
         />
@@ -576,7 +576,7 @@ export function ProvidersSettingsPanel({
           <SettingsRow
             id="setting-provider-updates"
             title="settings:providerUpdates_providerUpdates"
-            description="settings:reviewInstalledProviderToolsThatSynaraCanSafelyUpdate"
+            description="settings:reviewInstalledProviderToolsThatSparkCanSafelyUpdate"
             status={
               !settings.enableProviderUpdateChecks
                 ? "Automatic checks off"

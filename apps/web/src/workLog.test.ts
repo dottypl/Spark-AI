@@ -555,7 +555,7 @@ describe("deriveWorkLogEntries", () => {
           sequence: 2,
           kind: "user-input.resolved",
           summary: "User input submitted",
-          // Claude keys answers by question text; Codex and Synara by question id.
+          // Claude keys answers by question text; Codex and Spark by question id.
           payload: {
             requestId: "req-1",
             answers: {
@@ -1015,7 +1015,7 @@ describe("deriveWorkLogEntries", () => {
           id: "pi-unsupported",
           kind: "runtime.warning",
           summary: "Runtime warning",
-          payload: { message: "Pi extension UI API 'setWidget' is not supported in Synara yet." },
+          payload: { message: "Pi extension UI API 'setWidget' is not supported in Spark yet." },
         }),
         makeActivity({
           id: "pi-warning",
@@ -2231,12 +2231,12 @@ describe("deriveWorkLogEntries", () => {
         id: "automation-created",
         createdAt: "2026-02-23T00:00:05.000Z",
         kind: "automation.created",
-        summary: "Created automation: Watch Synara PR 231 - Every 5m",
+        summary: "Created automation: Watch Spark PR 231 - Every 5m",
         tone: "info",
         payload: {
           source: "chat-composer",
           automationId: "automation-7",
-          automationName: "Watch Synara PR 231",
+          automationName: "Watch Spark PR 231",
           cadenceLabel: "Every 5m",
         },
       }),
@@ -2250,7 +2250,7 @@ describe("deriveWorkLogEntries", () => {
     expect(automationEntry).toBeDefined();
     expect(automationEntry?.automation).toEqual({
       id: "automation-7",
-      name: "Watch Synara PR 231",
+      name: "Watch Spark PR 231",
       cadenceLabel: "Every 5m",
     });
   });
@@ -2301,7 +2301,7 @@ describe("deriveWorkLogEntries", () => {
     );
   });
 
-  it("exposes a provider-independent Synara thread creation recap", () => {
+  it("exposes a provider-independent Spark thread creation recap", () => {
     const threads = [
       {
         threadId: "thread-terra",
@@ -2327,7 +2327,7 @@ describe("deriveWorkLogEntries", () => {
           createdAt: "2026-02-23T00:00:05.000Z",
           turnId: "turn-1",
           kind: "synara.threads.created",
-          summary: "Created 2 Synara threads",
+          summary: "Created 2 Spark threads",
           tone: "info",
           payload: {
             operationId: "gateway:create:two-workers",
@@ -2347,7 +2347,7 @@ describe("deriveWorkLogEntries", () => {
     });
   });
 
-  it("keeps the owning computer of a remote Synara thread creation recap", () => {
+  it("keeps the owning computer of a remote Spark thread creation recap", () => {
     const thread = {
       threadId: "remote-thread",
       title: "Say hi",
@@ -2364,7 +2364,7 @@ describe("deriveWorkLogEntries", () => {
             createdAt: "2026-02-23T00:00:05.000Z",
             turnId: "turn-1",
             kind: "synara.threads.created",
-            summary: "Created 1 Synara thread",
+            summary: "Created 1 Spark thread",
             tone: "info",
             payload: { operationId: "gateway:create:remote", threads: [thread], ...payload },
           }),
@@ -2713,7 +2713,7 @@ describe("deriveWorkLogEntries", () => {
         id: "recovery-first",
         createdAt: "2026-02-23T00:00:01.000Z",
         kind: "provider.runtime.reconciled",
-        summary: "Synara recovered a stale running state",
+        summary: "Spark recovered a stale running state",
         turnId: "turn-stale",
         payload: recoveryPayload,
       }),
@@ -2727,7 +2727,7 @@ describe("deriveWorkLogEntries", () => {
         id: "recovery-repeat",
         createdAt: "2026-02-23T00:00:03.000Z",
         kind: "provider.runtime.reconciled",
-        summary: "Synara recovered a stale running state",
+        summary: "Spark recovered a stale running state",
         turnId: "turn-stale",
         payload: recoveryPayload,
       }),
@@ -4740,11 +4740,11 @@ describe("deriveWorkLogEntries", () => {
           id: "cancelled-synara-start",
           createdAt: "2026-02-23T00:00:01.000Z",
           kind: "tool.started",
-          summary: "Synara create thread",
+          summary: "Spark create thread",
           turnId,
           payload: {
             itemType: "mcp_tool_call",
-            title: "Synara create thread",
+            title: "Spark create thread",
             data: {
               toolCallId: "cancelled-synara-call",
               toolName: "mcp__synara__synara_create_thread",
@@ -4775,10 +4775,10 @@ describe("deriveWorkLogEntries", () => {
           id: "interrupted-tool",
           createdAt: "2026-02-23T00:00:01.000Z",
           kind: "tool.completed",
-          summary: "Synara create thread",
+          summary: "Spark create thread",
           payload: {
             itemType: "mcp_tool_call",
-            title: "Synara create thread",
+            title: "Spark create thread",
             status: "interrupted",
             data: {
               toolCallId: "interrupted-synara-call",
@@ -5074,7 +5074,7 @@ describe("deriveWorkLogEntries", () => {
     });
   });
 
-  it("presents Synara MCP activity consistently across provider item shapes", () => {
+  it("presents Spark MCP activity consistently across provider item shapes", () => {
     const activities: OrchestrationThreadActivity[] = [
       makeActivity({
         id: "synara-mcp-create-thread-progress",
@@ -5095,7 +5095,7 @@ describe("deriveWorkLogEntries", () => {
         summary: "Tool call",
         payload: {
           itemType: "dynamic_tool_call",
-          title: "Synara__synara_send_message",
+          title: "Spark__synara_send_message",
           data: {
             toolCallId: "synara-dynamic-send",
           },
@@ -5107,7 +5107,7 @@ describe("deriveWorkLogEntries", () => {
         summary: "File change",
         payload: {
           itemType: "file_change",
-          title: "mcp__Synara__synara_list_threads",
+          title: "mcp__Spark__synara_list_threads",
           data: {
             toolCallId: "synara-file-change-list",
           },
@@ -5118,15 +5118,15 @@ describe("deriveWorkLogEntries", () => {
     const entries = deriveWorkLogEntries(activities, undefined);
     expect(entries.map((entry) => [entry.itemType, entry.toolTitle])).toEqual(
       expect.arrayContaining([
-        ["mcp_tool_call", "Synara is creating a thread"],
-        ["dynamic_tool_call", "Synara is sending a message"],
-        ["file_change", "Synara is listing threads"],
+        ["mcp_tool_call", "Spark is creating a thread"],
+        ["dynamic_tool_call", "Spark is sending a message"],
+        ["file_change", "Spark is listing threads"],
       ]),
     );
     expect(entries).toHaveLength(3);
   });
 
-  it("preserves a failed Synara MCP result as a failed activity sentence", () => {
+  it("preserves a failed Spark MCP result as a failed activity sentence", () => {
     const [entry] = deriveWorkLogEntries(
       [
         makeActivity({
@@ -5152,7 +5152,7 @@ describe("deriveWorkLogEntries", () => {
 
     expect(entry).toMatchObject({
       toolStatus: "failed",
-      toolTitle: "Synara couldn't create threads",
+      toolTitle: "Spark couldn't create threads",
       detail: "Invalid target options",
     });
   });
@@ -5681,7 +5681,7 @@ describe("deriveWorkLogEntries", () => {
           id: "native-child-overflow",
           createdAt: "2026-02-23T00:00:01.000Z",
           kind: "subagent.materialization.capped",
-          summary: "Subagent limit reached: Synara shows up to 20 subagents per turn.",
+          summary: "Subagent limit reached: Spark shows up to 20 subagents per turn.",
           tone: "error",
           payload: { source: "provider_native", cap: 20 },
         }),
@@ -5749,11 +5749,11 @@ describe("deriveWorkLogEntries", () => {
             toolCallId: "toolu_012fsSN5hrdndPjxoWQjZswu",
             kind: "agent",
             tool: "task",
-            prompt: "Explore the Synara web app and report back with file paths.",
+            prompt: "Explore the Spark web app and report back with file paths.",
             rawInput: {
               _toolName: "task",
               description: "Explore composer model/effort UI",
-              prompt: "Explore the Synara web app and report back with file paths.",
+              prompt: "Explore the Spark web app and report back with file paths.",
             },
           },
         },
@@ -5768,7 +5768,7 @@ describe("deriveWorkLogEntries", () => {
         toolTitle: "Explore composer model/effort UI",
         subagentAction: expect.objectContaining({
           tool: "task",
-          prompt: "Explore the Synara web app and report back with file paths.",
+          prompt: "Explore the Spark web app and report back with file paths.",
         }),
         liveActivity: expect.objectContaining({ state: "running_tool" }),
       }),

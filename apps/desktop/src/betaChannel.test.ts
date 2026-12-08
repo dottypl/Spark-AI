@@ -16,7 +16,7 @@ vi.mock("node:fs", async (importOriginal) => {
   return {
     ...actual,
     existsSync: (path: Parameters<typeof actual.existsSync>[0]) =>
-      String(path) === "/Applications/Synara Beta.app" ? false : actual.existsSync(path),
+      String(path) === "/Applications/Spark Beta.app" ? false : actual.existsSync(path),
   };
 });
 
@@ -114,7 +114,7 @@ describe("DesktopBetaChannel", () => {
   it("keeps Remote's Beta handoff inert even with a running Beta install and import history", async () => {
     const root = makeRoot();
     const betaHome = join(root, ".synara-beta");
-    mkdirSync(join(root, "Applications", "Synara Beta.app"), { recursive: true });
+    mkdirSync(join(root, "Applications", "Spark Beta.app"), { recursive: true });
     mkdirSync(join(betaHome, "userdata"), { recursive: true });
     writeFileSync(
       join(betaHome, "userdata", "server-runtime.json"),
@@ -209,8 +209,8 @@ describe("DesktopBetaChannel", () => {
       betaUserDataDir: join(root, "beta-userdata"),
       install: async (onProgress) => {
         onProgress({ phase: "downloading", percent: 42 });
-        mkdirSync(join(installDir, "Synara Beta.app"), { recursive: true });
-        return join(installDir, "Synara Beta.app");
+        mkdirSync(join(installDir, "Spark Beta.app"), { recursive: true });
+        return join(installDir, "Spark Beta.app");
       },
     });
 
@@ -219,7 +219,7 @@ describe("DesktopBetaChannel", () => {
     expect(existsSync(join(betaHome, BETA_IMPORT_REQUEST_FILE_NAME))).toBe(true);
     const last = spawnCalls.at(-1);
     expect(last?.command).toBe(
-      join(installDir, "Synara Beta.app", "Contents", "MacOS", "Synara Beta"),
+      join(installDir, "Spark Beta.app", "Contents", "MacOS", "Spark Beta"),
     );
     // Beta gets its own home; stable's overrides must not leak through.
     expect(last?.env?.[SYNARA_BETA_HOME_ENV]).toBe(betaHome);
@@ -335,12 +335,12 @@ describe("environment overrides", () => {
   it("detectBetaInstall finds the app in SYNARA_BETA_INSTALL_DIR", () => {
     const root = makeRoot();
     const installDir = join(root, "DemoApps");
-    mkdirSync(join(installDir, "Synara Beta.app"), { recursive: true });
+    mkdirSync(join(installDir, "Spark Beta.app"), { recursive: true });
     const detection = detectBetaInstall("darwin", root, {
       [SYNARA_BETA_INSTALL_DIR_ENV]: installDir,
     });
     expect(detection.installed).toBe(true);
-    expect(detection.installPath).toBe(join(installDir, "Synara Beta.app"));
+    expect(detection.installPath).toBe(join(installDir, "Spark Beta.app"));
   });
 
   it("betaLaunchEnvironment strips stable's data overrides and sets beta's own", () => {
@@ -376,7 +376,7 @@ describe("environment overrides", () => {
 
 describe("switching back to stable", () => {
   function fakeStableExecutable(root: string): string {
-    const executable = join(root, "DemoApps", "Synara.app", "Contents", "MacOS", "Synara");
+    const executable = join(root, "DemoApps", "Spark.app", "Contents", "MacOS", "Spark");
     mkdirSync(join(executable, ".."), { recursive: true });
     writeFileSync(executable, "");
     return executable;
@@ -386,10 +386,10 @@ describe("switching back to stable", () => {
     const env = betaLaunchEnvironment({
       env: {},
       betaHomeDir: "/beta-home",
-      stableExecutablePath: "/Apps/Synara.app/Contents/MacOS/Synara",
+      stableExecutablePath: "/Apps/Spark.app/Contents/MacOS/Spark",
       stableHomeDir: "/stable-home",
     });
-    expect(env[SYNARA_STABLE_EXECUTABLE_ENV]).toBe("/Apps/Synara.app/Contents/MacOS/Synara");
+    expect(env[SYNARA_STABLE_EXECUTABLE_ENV]).toBe("/Apps/Spark.app/Contents/MacOS/Spark");
     expect(env[SYNARA_STABLE_HOME_ENV]).toBe("/stable-home");
     expect(env.SYNARA_HOME).toBeUndefined();
   });
@@ -428,22 +428,22 @@ describe("switching back to stable", () => {
     const root = makeRoot();
     expect(
       detectStableExecutable("linux", root, {
-        [SYNARA_STABLE_EXECUTABLE_ENV]: join(root, "gone", "Synara"),
+        [SYNARA_STABLE_EXECUTABLE_ENV]: join(root, "gone", "Spark"),
       }),
     ).toBeNull();
     expect(
-      detectStableExecutable("linux", root, { [SYNARA_STABLE_EXECUTABLE_ENV]: "Synara" }),
+      detectStableExecutable("linux", root, { [SYNARA_STABLE_EXECUTABLE_ENV]: "Spark" }),
     ).toBeNull();
   });
 
-  it("detectStableExecutable finds ~/Applications/Synara.app on macOS", () => {
+  it("detectStableExecutable finds ~/Applications/Spark.app on macOS", () => {
     const root = makeRoot();
-    const executable = join(root, "Applications", "Synara.app", "Contents", "MacOS", "Synara");
+    const executable = join(root, "Applications", "Spark.app", "Contents", "MacOS", "Spark");
     mkdirSync(join(executable, ".."), { recursive: true });
     writeFileSync(executable, "");
     const found = detectStableExecutable("darwin", root, {});
-    // /Applications/Synara.app wins when the machine running the test has it.
-    expect([executable, "/Applications/Synara.app/Contents/MacOS/Synara"]).toContain(found);
+    // /Applications/Spark.app wins when the machine running the test has it.
+    expect([executable, "/Applications/Spark.app/Contents/MacOS/Spark"]).toContain(found);
   });
 
   it("leave opens stable with its own home and reports it in state", async () => {

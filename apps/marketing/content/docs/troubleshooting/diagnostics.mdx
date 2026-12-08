@@ -9,7 +9,7 @@ Diagnostics should answer a specific question: what state was projected, what du
 
 The diagnostic tools below are explicit reads of workspace evidence. They are separate from automatic product analytics and Beta/Remote release diagnostics.
 
-Product analytics use a random installation identifier unrelated to login or billing. They exclude prompts, chat content, files, paths, project/repository names, credentials and free text. Stable and Beta default to off. Synara Remote from version **1.0.6-remote.18** and iPhone/iPad from **build 139** default to on, with a local **Share usage and diagnostics** switch; an existing off choice is preserved. Active counts represent installations in rolling 24-hour, 7-day and 30-day windows, not people or calendar periods.
+Product analytics use a random installation identifier unrelated to login or billing. They exclude prompts, chat content, files, paths, project/repository names, credentials and free text. Stable and Beta default to off. Spark Remote from version **1.0.6-remote.18** and iPhone/iPad from **build 139** default to on, with a local **Share usage and diagnostics** switch; an existing off choice is preserved. Active counts represent installations in rolling 24-hour, 7-day and 30-day windows, not people or calendar periods.
 
 Turning product sharing off stops collection, cancels active sends and deletes unsent events and the local analytics identifier. Re-enabling creates a fresh random identifier without linking it through an account. Switching off cannot recall events already received. Raw product events are scheduled for deletion 30 days after receipt; capped daily cleanup can take longer when there is a large backlog.
 
@@ -24,7 +24,7 @@ Authorized Agent Gateway sessions can expose four complementary tools:
 | Tool                                | Source                                           | Best for                                                 |
 | ----------------------------------- | ------------------------------------------------ | -------------------------------------------------------- |
 | `synara_diagnose_thread`            | Bounded forensic snapshot across several sources | First-pass triage of a stuck or inconsistent task        |
-| `synara_read_thread_activity`       | Projected task activity                          | What Synara presented as user-facing task activity       |
+| `synara_read_thread_activity`       | Projected task activity                          | What Spark presented as user-facing task activity       |
 | `synara_read_thread_events`         | Durable orchestration event journal              | Authoritative ordering of persisted orchestration events |
 | `synara_read_thread_runtime_events` | Retained provider-runtime events                 | What the provider adapter emitted before projection      |
 
@@ -135,7 +135,7 @@ Keep the smallest useful page and filter to a relevant turn or event type.
 
 ## Built-in redaction and bounds
 
-Synara’s diagnostic sanitizer:
+Spark’s diagnostic sanitizer:
 
 - Redacts fields whose keys resemble authorization, cookies, credentials, passwords, secrets, tokens, or API keys
 - Redacts common secret assignments, authorization headers, credential-bearing URLs, and sensitive query parameters
@@ -191,7 +191,7 @@ Do not “reconcile” the evidence by inventing a missing event.
 
 For most task-runtime problems, collect:
 
-1. Synara version and build type
+1. Spark version and build type
 2. Operating system
 3. Provider executable path and version
 4. Provider/model/options

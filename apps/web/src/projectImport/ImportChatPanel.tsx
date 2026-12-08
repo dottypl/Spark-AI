@@ -1,7 +1,7 @@
 // FILE: ImportChatPanel.tsx
 // Purpose: "Import a chat" inside the command palette. One field takes a conversation
 //          ID, `claude --resume <id>`, `codex resume <id>`, a transcript path or title
-//          text; Synara finds the account, store and project folder by itself and shows
+//          text; Spark finds the account, store and project folder by itself and shows
 //          them before copying. Empty input lists recent conversations from other tools.
 // Layer: Web UI (project import)
 
@@ -541,7 +541,7 @@ function ImportChatCard(props: {
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 text-ui-sm text-muted-foreground">
           {thread.alreadyImported
-            ? t("workspace:projectImport_alreadyInSynara")
+            ? t("workspace:projectImport_alreadyInSpark")
             : t("workspace:projectImport_independentCopy")}
         </p>
         <Button

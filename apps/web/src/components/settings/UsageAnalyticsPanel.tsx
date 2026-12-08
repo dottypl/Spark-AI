@@ -1,7 +1,7 @@
 // FILE: UsageAnalyticsPanel.tsx
 // Purpose: The Usage Analytics tab: cost and tokens by day, provider, model, and
-//          project, plus cache use, turn origin, and weekly rhythm. "In Synara" uses
-//          Synara's own records; "This Mac" / "This Device" also reads Claude Code and
+//          project, plus cache use, turn origin, and weekly rhythm. "In Spark" uses
+//          Spark's own records; "This Mac" / "This Device" also reads Claude Code and
 //          Codex session files. Cost is at API rates: the provider's own figure when it
 //          reports one, else the tokens at API list prices.
 // Layer: Web settings feature
@@ -188,7 +188,7 @@ export function UsageAnalyticsPanel({
           value={scope}
           onValueChange={setScope}
           options={[
-            { value: "synara", label: "In Synara" },
+            { value: "synara", label: "In Spark" },
             { value: "mac", label: deviceScope.pickerLabel },
           ]}
         />
@@ -214,8 +214,8 @@ export function UsageAnalyticsPanel({
             title="No usage in this period"
             description={
               scope === "mac"
-                ? `Chats in Synara and Claude Code or Codex sessions on ${deviceScope.inlineLabel} show up here.`
-                : "Chats you run in Synara show up here as they use tokens."
+                ? `Chats in Spark and Claude Code or Codex sessions on ${deviceScope.inlineLabel} show up here.`
+                : "Chats you run in Spark show up here as they use tokens."
             }
           />
         </SettingsCard>
@@ -499,7 +499,7 @@ function UsageAnalyticsBody(props: {
               title="Who started the work"
               detail={
                 view.scope === "mac"
-                  ? "Tokens by turn origin, in Synara chats."
+                  ? "Tokens by turn origin, in Spark chats."
                   : "Tokens by turn origin."
               }
             />
@@ -565,11 +565,11 @@ function UsageAnalyticsBody(props: {
               <li>
                 {view.sessionFileProviders.map((provider) => providerLabel(provider)).join(", ")}:
                 every session on {props.deviceScopeInlineLabel}, read from their own session files.
-                Other providers: chats run in Synara.
+                Other providers: chats run in Spark.
               </li>
             ) : (
               <li>
-                Only chats run in Synara are counted. Deleted chats keep the turns you started.
+                Only chats run in Spark are counted. Deleted chats keep the turns you started.
               </li>
             )}
             {view.scope === "mac" && view.sessionFileProviders.includes("claudeAgent") ? (

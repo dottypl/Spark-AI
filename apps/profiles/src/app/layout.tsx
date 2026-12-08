@@ -5,8 +5,8 @@ import "./globals.css";
 export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(process.env.PROFILES_PUBLIC_ORIGIN ?? "https://trysynara.com"),
-    title: "Synara",
-    description: "Public Synara profiles",
+    title: "Spark",
+    description: "Public Spark profiles",
     icons: {
       icon: `${process.env.PROFILES_ASSET_PREFIX ?? ""}/favicon.ico`,
     },

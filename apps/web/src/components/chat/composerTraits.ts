@@ -157,7 +157,7 @@ const SOURCE_TRAIT_LABELS: Readonly<Record<string, string>> = {
   fastMode: "Fast Mode",
 };
 
-// Localize Synara's standard presentation, including canonical labels built by
+// Localize Spark's standard presentation, including canonical labels built by
 // its adapters. Explicit labels from other providers and custom overrides stay data.
 function presentTraitDescriptor(
   descriptor: ProviderOptionDescriptor,

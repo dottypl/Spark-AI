@@ -134,10 +134,10 @@ export interface WorkLogComputerSetupRequired {
    */
   buildSignature?: ComputerBuildSignature;
   /**
-   * The app macOS files this Synara's grants against, when a desktop shell told
+   * The app macOS files this Spark's grants against, when a desktop shell told
    * the server which flavor it is. The card's `tccutil` advice names it, and
    * absent means that advice is withheld rather than guessed — a guessed
-   * identifier resets a different Synara's grants.
+   * identifier resets a different Spark's grants.
    */
   bundleId?: string;
 }
@@ -355,7 +355,7 @@ export interface WorkLogSynaraWorkerNotice {
   marker: string | null;
   phrase: string | null;
   threads: ReadonlyArray<WorkLogSynaraWorkerNoticeThread>;
-  /** Synara-native action ids on a needs-you card (retry / stop / open). */
+  /** Spark-native action ids on a needs-you card (retry / stop / open). */
   actions?: ReadonlyArray<"retry" | "stop" | "open">;
 }
 
@@ -560,7 +560,7 @@ export function isMissingCheckpointBaselineActivity(
 
 // Pi unsupported-UI notices are log-only now; hide the rows old hosts stored.
 // Extension notifications themselves (mode changes, saved settings) stay visible.
-const PI_UNSUPPORTED_UI_WARNING = /^Pi extension UI API '[^']+' is not supported in Synara yet\.$/;
+const PI_UNSUPPORTED_UI_WARNING = /^Pi extension UI API '[^']+' is not supported in Spark yet\.$/;
 function isLogOnlyPiWarning(activity: OrchestrationThreadActivity): boolean {
   if (activity.kind !== "runtime.warning") return false;
   return PI_UNSUPPORTED_UI_WARNING.test(asTrimmedString(asRecord(activity.payload)?.message) ?? "");
@@ -1942,7 +1942,7 @@ export function parseUserInputQuestions(
   return parsed.length > 0 ? parsed : null;
 }
 
-// Answers arrive keyed by question id (Codex, Synara UI) or by question text
+// Answers arrive keyed by question id (Codex, Spark UI) or by question text
 // (Claude's AskUserQuestion), as a string, a list, or `{ answers: [...] }`.
 function formatUserInputAnswer(
   answers: Record<string, unknown> | null,
@@ -2287,7 +2287,7 @@ function toDerivedWorkLogEntry(activity: OrchestrationThreadActivity): DerivedWo
       entry.inlineVisual = inlineVisual;
     }
   }
-  // Canvas ships in Stable and Beta; without Synara Pro the card renders locked (CanvasTurnCard).
+  // Canvas ships in Stable and Beta; without Spark Pro the card renders locked (CanvasTurnCard).
   if (activity.kind === CANVAS_TURN_ACTIVITY_KIND) {
     const workId = asTrimmedString(payload?.workId);
     const pageId = asTrimmedString(payload?.pageId);

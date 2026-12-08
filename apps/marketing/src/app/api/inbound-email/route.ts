@@ -8,7 +8,7 @@ import { Resend } from "resend";
 export const runtime = "nodejs";
 
 const FEEDBACK_ADDRESS = "feedback@trysynara.com";
-const FORWARD_FROM = `Synara Feedback <${FEEDBACK_ADDRESS}>`;
+const FORWARD_FROM = `Spark Feedback <${FEEDBACK_ADDRESS}>`;
 
 function jsonResponse(body: unknown, status: number): Response {
   return Response.json(body, {

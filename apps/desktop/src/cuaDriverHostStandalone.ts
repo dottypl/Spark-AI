@@ -2,7 +2,7 @@
 /**
  * Standalone Cua driver host — runs the same {@link CuaDriverHost} the macOS
  * desktop embeds, outside Electron, against a provisioned
- * `cua-driver`. This is the Windows/Linux deployment path: the Synara server
+ * `cua-driver`. This is the Windows/Linux deployment path: the Spark server
  * reaches the socket this host listens on through `SYNARA_CUA_HOST_SOCKET`
  * and authenticates every request with the shared capability
  * (`SYNARA_BROWSER_HOST_CAPABILITY`).

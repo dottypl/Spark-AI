@@ -126,7 +126,7 @@ export function pullRequestRepositoryConfigFingerprint(
 /**
  * Shared project roots can serve several threads, so their live Git status is environment state,
  * not thread ownership. Only a materialized worktree is thread-scoped: coding agents may checkout
- * or create a new branch there without going through Synara's branch picker, so its checked-out
+ * or create a new branch there without going through Spark's branch picker, so its checked-out
  * branch is authoritative even when the persisted branch metadata is stale.
  */
 export function shouldUseLivePullRequestForSidebarThread(input: {
@@ -237,7 +237,7 @@ export function resolveThreadProjectLabel(
   project: Pick<Project, "kind" | "name" | "folderName"> | null | undefined,
 ): string {
   if (!project || project.kind !== "project") {
-    return "Synara";
+    return "Spark";
   }
   return nonEmptyDisplayValue(project.name) ?? project.folderName;
 }

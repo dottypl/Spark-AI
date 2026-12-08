@@ -1,6 +1,6 @@
 // FILE: PairingQrCode.tsx
 // Purpose: The pairing link as a QR code drawn with round modules, rounded finder
-//          squares and the Synara mark in its centre.
+//          squares and the Spark mark in its centre.
 // Layer: Settings UI components
 // Exports: PairingQrCode
 

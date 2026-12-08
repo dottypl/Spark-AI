@@ -82,7 +82,7 @@ it("previews an inactive light preset and applies it only when the user chooses 
 });
 
 it.each(["dark", "light"] as const)(
-  "replaces Linear completely with Codex and an orange accent when selecting Synara (%s)",
+  "replaces Linear completely with Codex and an orange accent when selecting Spark (%s)",
   async (variant) => {
     const title = variant === "dark" ? "Dark" : "Light";
     const accent = variant === "dark" ? "#f2612d" : "#c74614";
@@ -107,7 +107,7 @@ it.each(["dark", "light"] as const)(
     await expect.poll(() => root.getAttribute("data-code-theme-id")).toBe("linear");
 
     await page.getByRole("combobox", { name: `${title} theme code theme` }).click();
-    await page.getByRole("option", { name: "Synara", exact: true }).click();
+    await page.getByRole("option", { name: "Spark", exact: true }).click();
     await expect.poll(() => root.getAttribute("data-code-theme-id")).toBe("synara");
 
     const saved = parseStoredThemeState(localStorage.getItem("synara:theme"));

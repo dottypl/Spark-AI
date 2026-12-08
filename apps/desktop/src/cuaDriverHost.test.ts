@@ -148,7 +148,7 @@ if(!options.unpatched){
   if(!process.argv.includes('--compact-cursor')) throw new Error('Missing compact cursor profile');
   if(process.argv[process.argv.indexOf('--idle-hide-ms')+1]!=='60000') throw new Error('Missing cursor idle deadline');
 }
-if(options.unpatched&&(process.argv.includes('--compact-cursor')||process.argv.includes('--idle-hide-ms'))) throw new Error('Upstream driver cannot parse Synara cursor flags');
+if(options.unpatched&&(process.argv.includes('--compact-cursor')||process.argv.includes('--idle-hide-ms'))) throw new Error('Upstream driver cannot parse Spark cursor flags');
 const socket=process.argv[process.argv.indexOf('--socket')+1];
 let action, timer, inputEpoch=0, interruptions=0, browserCleanupPending=false, cursorEnables=0, cursorHides=0, clipboardRestores=0;
 net.createServer(s=>{
@@ -1177,7 +1177,7 @@ describe("Cua macOS host retirement", () => {
   it("rejects an upstream binary before native input is admitted", async () => {
     const f = await fixture(capability, { unpatched: true });
     // The default host still expects the patched build, so it passes the
-    // Synara cursor flags — a faithful upstream binary exits on arguments it
+    // Spark cursor flags — a faithful upstream binary exits on arguments it
     // cannot parse, which refuses the call before any input is dispatched.
     // Even a binary that tolerated them would fail the revision handshake.
     await expect(
@@ -1194,7 +1194,7 @@ describe("Cua macOS host retirement", () => {
       unpatched: true,
       nativeRevision: null,
     });
-    // The upstream spawn omits the Synara cursor flags (the fake would exit
+    // The upstream spawn omits the Spark cursor flags (the fake would exit
     // on them), the handshake accepts the absent revision field, and replies
     // report the observed driver as unpatched — the backend's cue to narrow
     // advertised capabilities.
@@ -3720,7 +3720,7 @@ describe("activation shield host method", () => {
     frame: { x: 100, y: 50, width: 400, height: 300 },
     window_id: 4242,
     pid: 777,
-    label: "Synara activating Calculator",
+    label: "Spark activating Calculator",
   };
   const recordingShield = () => {
     const calls: Array<{ method: string; args: unknown[] }> = [];
@@ -3769,7 +3769,7 @@ describe("activation shield host method", () => {
       frame: { x: 100, y: 50, width: 400, height: 300 },
       windowId: 4242,
       pid: 777,
-      label: "Synara activating Calculator",
+      label: "Spark activating Calculator",
     });
     expect(call.args[1]).toEqual(task);
     // A shield engage is host-local: no driver generation was ever started.

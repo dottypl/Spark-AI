@@ -280,7 +280,7 @@ export function AppearanceSettingsView(binding: AppSettingsBinding) {
           <SettingsRow
             id="setting-app-icon"
             title="settings:appIcon"
-            description="settings:chooseTheIconSynaraUsesInTheDockOr"
+            description="settings:chooseTheIconSparkUsesInTheDockOr"
             resetAction={
               settings.desktopAppIcon !== defaultDesktopAppIcon ? (
                 <SettingResetButton

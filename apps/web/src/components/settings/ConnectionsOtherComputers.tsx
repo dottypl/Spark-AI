@@ -168,14 +168,14 @@ export function ConnectionsOtherComputers() {
               description={
                 <span className="text-destructive">
                   {hostsError instanceof HostsUnsupportedError
-                    ? "This Synara server is too old to manage hosts. Update it and try again."
+                    ? "This Spark server is too old to manage hosts. Update it and try again."
                     : accountErrorMessage(hostsError, "Could not load your computers.")}
                 </span>
               }
             />
           ) : pairedHosts === undefined ? (
             <SettingsListRow
-              title="Update Synara on this computer"
+              title="Update Spark on this computer"
               description="Update and restart the app to list your paired computers."
             />
           ) : hosts.length === 0 ? (

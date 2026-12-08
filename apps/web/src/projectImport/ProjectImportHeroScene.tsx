@@ -1,6 +1,6 @@
 // FILE: ProjectImportHeroScene.tsx
 // Purpose: The import announcement's hero scene: Claude Code and Codex projects travelling
-//          into Synara's project list. Decorative (the band is aria-hidden).
+//          into Spark's project list. Decorative (the band is aria-hidden).
 // Layer: Web project-import UI
 // Exports: ProjectImportHeroScene
 

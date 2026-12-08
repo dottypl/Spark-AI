@@ -1,5 +1,5 @@
 // FILE: IosBetaAnnouncement.tsx
-// Purpose: Shows at most one connection launch sheet per startup and links to Synara for iPhone.
+// Purpose: Shows at most one connection launch sheet per startup and links to Spark for iPhone.
 // Layer: Root web overlay
 // Exports: ConnectionLaunchAnnouncements, IOS_BETA_ANNOUNCEMENT_STORAGE_KEY
 //

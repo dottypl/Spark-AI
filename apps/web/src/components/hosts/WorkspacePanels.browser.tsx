@@ -85,7 +85,7 @@ it("remounts a failed remote frame after an unchanged controller response", asyn
   };
   const frame = () =>
     screen.container.querySelector<WorkspaceFrameElement>(
-      'iframe[title="Synara workspace on Mini"]',
+      'iframe[title="Spark workspace on Mini"]',
     );
   try {
     const initialTime = Date.now();
